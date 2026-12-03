@@ -15,9 +15,17 @@ import {
   PanelRightClose,
   PanelRightOpen,
   Columns,
-  Rows
+  Rows,
+  SlidersHorizontal,
+  GraduationCap,
+  ExternalLink
 } from 'lucide-react';
-import { KeywordItem, PlayerEngineMode, SubtitleItem } from '../types';
+import {
+  KeywordItem,
+  PlayerEngineMode,
+  SubtitleDisplayMode,
+  SubtitleItem
+} from '../types';
 import { InlineKeywordHighlighter } from './InlineKeywordHighlighter';
 
 declare global {
@@ -44,20 +52,33 @@ interface DualEnginePlayerProps {
   engineMode: PlayerEngineMode;
   playbackRate: number;
   activeSubtitle: SubtitleItem | undefined;
+  latchedSubtitle: SubtitleItem | undefined;
   savedWordSet: Set<string>;
   cinemaMode: CinemaLayoutMode;
   showSidebarInCinema: boolean;
-  showCompactSubtitleBar: boolean;
+  subtitleOffset: number;
+  showSubtitleDock: boolean;
+  autoPauseOnLookup: boolean;
+  subtitleMode: SubtitleDisplayMode;
+  subtitleFontScale: 'normal' | 'large' | 'xl';
   onCinemaModeChange: (mode: CinemaLayoutMode) => void;
   onToggleSidebarInCinema: () => void;
+  onChangeSubtitleOffset: (offset: number) => void;
+  onToggleSubtitleDock: () => void;
+  onToggleAutoPauseOnLookup: () => void;
   onTimeUpdate: (time: number) => void;
   onPlayStateChange: (playing: boolean) => void;
   onToggleSentenceLoop: () => void;
   onEngineModeChange: (mode: PlayerEngineMode) => void;
   onPlaybackRateChange: (rate: number) => void;
   onSelectKeyword: (keyword: KeywordItem, sentence: SubtitleItem) => void;
+  onLookupAnyWord: (word: string, sentence: SubtitleItem) => void;
+  onOpenTutorDialog: (sentence: SubtitleItem) => void;
   seekRequest: { time: number; seq: number } | null;
 }
+
+const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
+const OFFSET_PRESETS = [-0.5, -0.2, 0, 0.2, 0.5];
 
 export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   videoId,
@@ -70,18 +91,28 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   engineMode,
   playbackRate,
   activeSubtitle,
+  latchedSubtitle,
   savedWordSet,
   cinemaMode,
   showSidebarInCinema,
-  showCompactSubtitleBar,
+  subtitleOffset,
+  showSubtitleDock,
+  autoPauseOnLookup,
+  subtitleMode,
+  subtitleFontScale,
   onCinemaModeChange,
   onToggleSidebarInCinema,
+  onChangeSubtitleOffset,
+  onToggleSubtitleDock,
+  onToggleAutoPauseOnLookup,
   onTimeUpdate,
   onPlayStateChange,
   onToggleSentenceLoop,
   onEngineModeChange,
   onPlaybackRateChange,
   onSelectKeyword,
+  onLookupAnyWord,
+  onOpenTutorDialog,
   seekRequest
 }) => {
   const playerContainerId = useRef(`yt-player-${Math.random().toString(36).slice(2, 8)}`);
@@ -90,14 +121,37 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   const [ytDuration, setYtDuration] = useState(0);
   const [ytError, setYtError] = useState<string | null>(null);
   const lastSpokenSubIdRef = useRef<number | null>(null);
+  const syncDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  // Sync & anti-drift refs
+  const seekGraceRef = useRef<{ target: number; until: number } | null>(null);
+  const switchingVideoRef = useRef<boolean>(false);
+  const switchingTimerRef = useRef<number | null>(null);
+  const loopTargetRef = useRef<SubtitleItem | null>(null);
 
   const currentTimeRef = useRef(currentTime);
   const activeSubtitleRef = useRef(activeSubtitle);
+  const latchedSubtitleRef = useRef(latchedSubtitle);
   const sentenceLoopRef = useRef(sentenceLoop);
   const engineModeRef = useRef(engineMode);
   const playbackRateRef = useRef(playbackRate);
   const subtitlesRef = useRef(subtitles);
   const durationRef = useRef(duration);
+  const subtitleOffsetRef = useRef(subtitleOffset);
+
+  // Keep callbacks fresh inside YouTube IFrame event listeners to eliminate stale closure bugs
+  const callbacksRef = useRef({
+    onTimeUpdate,
+    onPlayStateChange,
+    onEngineModeChange,
+    onPlaybackRateChange
+  });
+  callbacksRef.current = {
+    onTimeUpdate,
+    onPlayStateChange,
+    onEngineModeChange,
+    onPlaybackRateChange
+  };
 
   useEffect(() => {
     currentTimeRef.current = currentTime;
@@ -108,7 +162,16 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   }, [activeSubtitle]);
 
   useEffect(() => {
+    latchedSubtitleRef.current = latchedSubtitle;
+  }, [latchedSubtitle]);
+
+  useEffect(() => {
     sentenceLoopRef.current = sentenceLoop;
+    if (sentenceLoop) {
+      loopTargetRef.current = activeSubtitleRef.current || latchedSubtitleRef.current || subtitlesRef.current[0] || null;
+    } else {
+      loopTargetRef.current = null;
+    }
   }, [sentenceLoop]);
 
   useEffect(() => {
@@ -126,6 +189,33 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   useEffect(() => {
     durationRef.current = duration;
   }, [duration]);
+
+  useEffect(() => {
+    subtitleOffsetRef.current = subtitleOffset;
+  }, [subtitleOffset]);
+
+  // Close compact <details> settings popover on outside click or Escape
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        syncDetailsRef.current?.open &&
+        !syncDetailsRef.current.contains(e.target as Node)
+      ) {
+        syncDetailsRef.current.open = false;
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && syncDetailsRef.current?.open) {
+        syncDetailsRef.current.open = false;
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   // Load YouTube IFrame API script once
   useEffect(() => {
@@ -150,11 +240,22 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     };
   }, []);
 
-  // Re-initialize or cue video when videoId changes
+  // Re-initialize or cue video cleanly when videoId changes (guarding against stale old timestamps)
   useEffect(() => {
     setYtError(null);
     setYtDuration(0);
     lastSpokenSubIdRef.current = null;
+    loopTargetRef.current = null;
+    switchingVideoRef.current = true;
+    seekGraceRef.current = { target: 0, until: Date.now() + 900 };
+
+    if (switchingTimerRef.current) {
+      window.clearTimeout(switchingTimerRef.current);
+    }
+    switchingTimerRef.current = window.setTimeout(() => {
+      switchingVideoRef.current = false;
+    }, 1200);
+
     if (
       ytPlayerRef.current &&
       ytReady &&
@@ -168,6 +269,12 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     } else if (window.YT && window.YT.Player) {
       initPlayer();
     }
+
+    return () => {
+      if (switchingTimerRef.current) {
+        window.clearTimeout(switchingTimerRef.current);
+      }
+    };
   }, [videoId]);
 
   const initPlayer = () => {
@@ -191,6 +298,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
         controls: 1,
         fs: 1,
         cc_load_policy: 0,
+        iv_load_policy: 3,
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
@@ -199,6 +307,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
       events: {
         onReady: (event: any) => {
           setYtReady(true);
+          switchingVideoRef.current = false;
           try {
             const d = event.target.getDuration?.();
             if (typeof d === 'number' && d > 0) setYtDuration(d);
@@ -216,29 +325,42 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
           }
         },
         onStateChange: (event: any) => {
+          if (event.data === 5 || event.data === 3 || event.data === 1) {
+            switchingVideoRef.current = false;
+          }
           if (engineModeRef.current !== 'youtube') return;
           try {
             const d = event.target.getDuration?.();
             if (typeof d === 'number' && d > 0) setYtDuration(d);
             const t = event.target.getCurrentTime?.();
             if (typeof t === 'number' && !Number.isNaN(t)) {
-              currentTimeRef.current = t;
-              onTimeUpdate(t);
+              const grace = seekGraceRef.current;
+              if (!(grace && Date.now() < grace.until && Math.abs(t - grace.target) > 1.5)) {
+                currentTimeRef.current = t;
+                callbacksRef.current.onTimeUpdate(t);
+              }
             }
           } catch {
             // ignore
           }
           if (event.data === 1) {
-            onPlayStateChange(true);
+            callbacksRef.current.onPlayStateChange(true);
           } else if (event.data === 2 || event.data === 0) {
-            onPlayStateChange(false);
+            callbacksRef.current.onPlayStateChange(false);
+          }
+        },
+        onPlaybackRateChange: (event: any) => {
+          const newRate = Number(event?.data);
+          if (newRate && !Number.isNaN(newRate) && newRate !== playbackRateRef.current) {
+            callbacksRef.current.onPlaybackRateChange(newRate);
           }
         },
         onError: (event: any) => {
+          switchingVideoRef.current = false;
           setYtError(
-            `YouTube 嵌入受限 (Error ${event.data})，已自動切換至 AI 語音播講引擎`
+            `YouTube 內嵌播放受限 (錯誤代碼 ${event.data})，已自動切換為 AI 語音播講模式。`
           );
-          onEngineModeChange('tts-simulator');
+          callbacksRef.current.onEngineModeChange('tts-simulator');
         }
       }
     });
@@ -259,17 +381,27 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     }
   }, [isPlaying, engineMode, ytReady]);
 
-  // Handle external seek requests
+  // Handle external seek requests (with 650ms grace window so slow buffering doesn't bounce back)
   useEffect(() => {
     if (!seekRequest) return;
-    const targetTime = Math.max(0, seekRequest.time);
-    currentTimeRef.current = targetTime;
-    onTimeUpdate(targetTime);
+    const rawSeek = Math.max(0, seekRequest.time);
+    seekGraceRef.current = { target: rawSeek, until: Date.now() + 650 };
+    currentTimeRef.current = rawSeek;
+    callbacksRef.current.onTimeUpdate(rawSeek);
     lastSpokenSubIdRef.current = null;
+
+    if (sentenceLoopRef.current) {
+      const eff = rawSeek + subtitleOffsetRef.current;
+      const targetSub =
+        subtitlesRef.current.find((s) => eff >= s.start - 0.15 && eff < s.end) ||
+        subtitlesRef.current.find((s) => s.start >= eff - 0.5) ||
+        null;
+      loopTargetRef.current = targetSub;
+    }
 
     if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
       try {
-        ytPlayerRef.current.seekTo(targetTime, true);
+        ytPlayerRef.current.seekTo(rawSeek, true);
         if (isPlaying) {
           ytPlayerRef.current.playVideo?.();
         }
@@ -281,18 +413,20 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     }
   }, [seekRequest]);
 
-  // Sync playback rate
+  // Sync playback rate to YouTube IFrame
   useEffect(() => {
     if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
       try {
-        ytPlayerRef.current.setPlaybackRate(playbackRate);
+        if (ytPlayerRef.current.getPlaybackRate?.() !== playbackRate) {
+          ytPlayerRef.current.setPlaybackRate(playbackRate);
+        }
       } catch {
         // ignore
       }
     }
   }, [playbackRate, engineMode, ytReady]);
 
-  // High-precision 100ms Polling Engine (also tracks native YouTube seekbar scrubbing while paused)
+  // High-precision 100ms Polling Engine (also tracks native YouTube scrubber when paused)
   useEffect(() => {
     if (!isPlaying && engineMode === 'tts-simulator') {
       window.speechSynthesis?.cancel();
@@ -302,13 +436,16 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
       return;
     }
 
-    const pollMs = isPlaying ? 100 : 350;
+    const pollMs = isPlaying ? 100 : 300;
 
     const interval = window.setInterval(() => {
+      if (switchingVideoRef.current) return;
+
       const mode = engineModeRef.current;
       const rate = playbackRateRef.current;
       const loop = sentenceLoopRef.current;
-      const activeSub = activeSubtitleRef.current;
+      const offset = subtitleOffsetRef.current;
+      const loopSub = loopTargetRef.current || activeSubtitleRef.current;
       const subs = subtitlesRef.current;
       let nextTime = currentTimeRef.current;
 
@@ -316,6 +453,13 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
         try {
           const t = ytPlayerRef.current.getCurrentTime?.();
           if (typeof t === 'number' && !Number.isNaN(t)) {
+            const grace = seekGraceRef.current;
+            if (grace && Date.now() < grace.until && Math.abs(t - grace.target) > 1.5) {
+              return;
+            }
+            if (grace && Math.abs(t - grace.target) <= 0.8) {
+              seekGraceRef.current = null;
+            }
             nextTime = t;
           }
           const d = ytPlayerRef.current.getDuration?.();
@@ -329,13 +473,15 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
         nextTime = Number((nextTime + 0.1 * rate).toFixed(2));
       }
 
-      if (isPlaying && loop && activeSub) {
-        if (nextTime >= activeSub.end - 0.06) {
-          nextTime = activeSub.start;
+      if (isPlaying && loop && loopSub) {
+        if (nextTime + offset >= loopSub.end - 0.05) {
+          const seekBackSec = Math.max(0, Number((loopSub.start - offset).toFixed(2)));
+          nextTime = seekBackSec;
+          seekGraceRef.current = { target: seekBackSec, until: Date.now() + 650 };
           lastSpokenSubIdRef.current = null;
           if (mode === 'youtube' && ytPlayerRef.current && ytReady) {
             try {
-              ytPlayerRef.current.seekTo(activeSub.start, true);
+              ytPlayerRef.current.seekTo(seekBackSec, true);
             } catch {
               // ignore
             }
@@ -349,16 +495,16 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
           subs[subs.length - 1]?.end || 60
         );
         if (nextTime >= maxSubEnd) {
-          onPlayStateChange(false);
+          callbacksRef.current.onPlayStateChange(false);
           currentTimeRef.current = 0;
-          onTimeUpdate(0);
+          callbacksRef.current.onTimeUpdate(0);
           return;
         }
       }
 
       if (Math.abs(nextTime - currentTimeRef.current) >= 0.03) {
         currentTimeRef.current = nextTime;
-        onTimeUpdate(nextTime);
+        callbacksRef.current.onTimeUpdate(nextTime);
       }
     }, pollMs);
 
@@ -380,9 +526,31 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     }
   }, [engineMode, isPlaying, activeSubtitle?.id, playbackRate]);
 
+  const performSeek = (videoSeconds: number, autoPlay = false, lockLoopSub?: SubtitleItem | null) => {
+    const safeSec = Math.max(0, Number(videoSeconds.toFixed(2)));
+    seekGraceRef.current = { target: safeSec, until: Date.now() + 650 };
+    lastSpokenSubIdRef.current = null;
+    if (lockLoopSub !== undefined) {
+      loopTargetRef.current = lockLoopSub;
+    }
+    currentTimeRef.current = safeSec;
+    callbacksRef.current.onTimeUpdate(safeSec);
+    if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
+      try {
+        ytPlayerRef.current.seekTo(safeSec, true);
+        if (autoPlay) ytPlayerRef.current.playVideo?.();
+      } catch {
+        // ignore
+      }
+    } else if (engineMode === 'tts-simulator') {
+      window.speechSynthesis?.cancel();
+    }
+    if (autoPlay) callbacksRef.current.onPlayStateChange(true);
+  };
+
   const togglePlayPause = () => {
     const nextPlaying = !isPlaying;
-    onPlayStateChange(nextPlaying);
+    callbacksRef.current.onPlayStateChange(nextPlaying);
 
     if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
       try {
@@ -401,58 +569,61 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
 
   const jumpToPrevSentence = () => {
     if (subtitles.length === 0) return;
-    const currentIdx = activeSubtitle
-      ? subtitles.findIndex((s) => s.id === activeSubtitle.id)
-      : subtitles.findIndex((s) => s.start >= currentTime);
+    const effTime = currentTime + subtitleOffset;
+    const refSub = activeSubtitle || latchedSubtitle;
+    const currentIdx = refSub
+      ? subtitles.findIndex((s) => s.id === refSub.id)
+      : subtitles.findIndex((s) => s.start >= effTime);
     const targetIdx = Math.max(
       0,
       (currentIdx === -1 ? subtitles.length - 1 : currentIdx) - 1
     );
     const target = subtitles[targetIdx];
     if (target) {
-      lastSpokenSubIdRef.current = null;
-      currentTimeRef.current = target.start;
-      onTimeUpdate(target.start);
-      if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
-        ytPlayerRef.current.seekTo(target.start, true);
-      }
+      performSeek(
+        Math.max(0, target.start - subtitleOffset),
+        false,
+        sentenceLoop ? target : undefined
+      );
     }
   };
 
   const jumpToNextSentence = () => {
     if (subtitles.length === 0) return;
-    const currentIdx = activeSubtitle
-      ? subtitles.findIndex((s) => s.id === activeSubtitle.id)
-      : subtitles.findIndex((s) => s.start > currentTime) - 1;
+    const effTime = currentTime + subtitleOffset;
+    const refSub = activeSubtitle || latchedSubtitle;
+    const currentIdx = refSub
+      ? subtitles.findIndex((s) => s.id === refSub.id)
+      : subtitles.findIndex((s) => s.start > effTime) - 1;
     const targetIdx = Math.min(subtitles.length - 1, Math.max(0, currentIdx + 1));
     const target = subtitles[targetIdx];
     if (target) {
-      lastSpokenSubIdRef.current = null;
-      currentTimeRef.current = target.start;
-      onTimeUpdate(target.start);
-      if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
-        ytPlayerRef.current.seekTo(target.start, true);
-      }
+      performSeek(
+        Math.max(0, target.start - subtitleOffset),
+        false,
+        sentenceLoop ? target : undefined
+      );
     }
   };
 
   const replayCurrentSentence = () => {
-    const target = activeSubtitle || subtitles[0];
+    const target = activeSubtitle || latchedSubtitle || subtitles[0];
     if (!target) return;
-    lastSpokenSubIdRef.current = null;
-    currentTimeRef.current = target.start;
-    onTimeUpdate(target.start);
-    if (engineMode === 'youtube' && ytPlayerRef.current && ytReady) {
-      ytPlayerRef.current.seekTo(target.start, true);
-      ytPlayerRef.current.playVideo();
-    }
-    onPlayStateChange(true);
+    performSeek(
+      Math.max(0, target.start - subtitleOffset),
+      true,
+      sentenceLoop ? target : undefined
+    );
   };
 
   const formatTime = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    const t = Math.max(0, Math.floor(sec));
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const s = t % 60;
+    return h > 0
+      ? `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+      : `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
   const maxTimeline = Math.max(
@@ -479,16 +650,33 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   const iconBtn =
     'p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer';
 
+  // Determine what to display in the Cinema Bilingual Subtitle Dock right below the player
+  const firstSub = subtitles[0];
+  const isBeforeFirstSub =
+    Boolean(firstSub) && currentTime + subtitleOffset < firstSub.start - 0.35;
+  const dockSub = isBeforeFirstSub ? undefined : activeSubtitle || latchedSubtitle;
+
+  const dockEnClass =
+    subtitleFontScale === 'xl'
+      ? 'text-base sm:text-xl'
+      : subtitleFontScale === 'large'
+        ? 'text-[15px] sm:text-lg'
+        : 'text-sm sm:text-base';
+  const dockZhClass =
+    subtitleFontScale === 'xl'
+      ? 'text-sm sm:text-base'
+      : 'text-xs sm:text-sm';
+
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col shrink-0">
-      {/* Unobstructed Video Stage — no overlays on top of the video */}
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col shrink-0">
+      {/* Unobstructed Video Stage — zero overlays on top of YouTube video */}
       <div
-        className={`relative w-full bg-black overflow-hidden aspect-video ${
+        className={`relative w-full bg-black overflow-hidden rounded-t-2xl aspect-video ${
           cinemaMode === 'fullscreen-cinema'
-            ? 'max-h-[72dvh]'
+            ? 'max-h-[70dvh]'
             : cinemaMode === 'standard'
               ? ''
-              : 'max-h-[62dvh] mx-auto'
+              : 'max-h-[60dvh] mx-auto'
         }`}
       >
         <div className={`w-full h-full ${engineMode === 'youtube' ? 'block' : 'hidden'}`}>
@@ -517,24 +705,81 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
         )}
       </div>
 
-      {/* Compact subtitle line — only when no other subtitle view is visible */}
-      {showCompactSubtitleBar && activeSubtitle && (
-        <div className="px-4 py-2.5 bg-slate-950 text-white border-t border-slate-800 space-y-0.5">
-          <div className="text-sm sm:text-base font-medium leading-snug text-slate-100">
-            <InlineKeywordHighlighter
-              sentence={activeSubtitle}
-              savedWordSet={savedWordSet}
-              onSelectKeyword={onSelectKeyword}
-              darkOverlay
-            />
-          </div>
-          <p className="text-xs sm:text-sm text-indigo-300">{activeSubtitle.zh}</p>
+      {/* Cinema Bilingual Subtitle Dock — positioned cleanly directly below the video */}
+      {showSubtitleDock && subtitles.length > 0 && (
+        <div className="px-4 py-3 bg-slate-950 text-white border-t border-slate-800/90">
+          {isBeforeFirstSub && firstSub ? (
+            <div className="flex items-center justify-between gap-3 py-1 text-xs sm:text-sm text-slate-400">
+              <span>
+                ♪ 前奏／開場畫面中 · 首句字幕將於{' '}
+                <strong className="font-mono text-indigo-300">
+                  {formatTime(Math.max(0, firstSub.start - subtitleOffset))}
+                </strong>{' '}
+                開始
+              </span>
+              <button
+                type="button"
+                onClick={() => performSeek(Math.max(0, firstSub.start - subtitleOffset), true)}
+                className="shrink-0 text-xs font-semibold text-indigo-300 hover:text-indigo-200 hover:underline cursor-pointer"
+              >
+                直接跳至第一句 →
+              </button>
+            </div>
+          ) : dockSub ? (
+            <div className={`space-y-1.5 transition-opacity ${activeSubtitle ? 'opacity-100' : 'opacity-80'}`}>
+              <div className="flex items-start justify-between gap-3">
+                <div
+                  className={`group/dock ${dockEnClass} font-semibold leading-snug text-slate-100 ${
+                    subtitleMode === 'blind-listen'
+                      ? 'blur-md select-none hover:blur-none transition'
+                      : subtitleMode === 'cloze-blur'
+                        ? 'blur-[3px] hover:blur-none transition'
+                        : ''
+                  }`}
+                >
+                  <InlineKeywordHighlighter
+                    sentence={dockSub}
+                    savedWordSet={savedWordSet}
+                    onSelectKeyword={onSelectKeyword}
+                    onLookupAnyWord={onLookupAnyWord}
+                    darkOverlay
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenTutorDialog(dockSub)}
+                  title="AI 家教深度拆解這句話"
+                  aria-label="AI 拆解當前字幕"
+                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/8 hover:bg-indigo-500/25 text-indigo-300 transition cursor-pointer"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">拆解</span>
+                </button>
+              </div>
+
+              {(subtitleMode === 'bilingual' || subtitleMode === 'cloze-blur') && (
+                <p
+                  className={`${dockZhClass} text-indigo-200/90 leading-snug ${
+                    subtitleMode === 'cloze-blur' ? 'blur-xs hover:blur-none transition' : ''
+                  }`}
+                >
+                  {dockSub.zh}
+                </p>
+              )}
+
+              {dockSub.grammarNote && subtitleMode !== 'blind-listen' && (
+                <p className="text-[11px] sm:text-xs text-emerald-300/90 leading-snug line-clamp-1">
+                  {dockSub.grammarNote}
+                </p>
+              )}
+            </div>
+          ) : null}
         </div>
       )}
 
-      {/* Single control bar */}
-      <div className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-2">
-        {/* Custom scrubber only in AI voice mode (YouTube already has its own progress bar) */}
+      {/* Single compact control bar */}
+      <div className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-b-2xl space-y-2">
+        {/* Custom scrubber in AI voice simulator mode */}
         {engineMode === 'tts-simulator' && (
           <div className="flex items-center gap-2.5 text-xs font-mono text-slate-500 dark:text-slate-400">
             <span className="w-11 text-right">{formatTime(currentTime)}</span>
@@ -548,17 +793,19 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
               onChange={(e) => {
                 const val = parseFloat(e.target.value);
                 currentTimeRef.current = val;
-                onTimeUpdate(val);
+                callbacksRef.current.onTimeUpdate(val);
+                lastSpokenSubIdRef.current = null;
+                window.speechSynthesis?.cancel();
               }}
-              className="flex-1 h-1.5 rounded-lg cursor-pointer"
+              className="flex-1 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full accent-indigo-600 cursor-pointer"
             />
             <span className="w-11">{formatTime(maxTimeline)}</span>
           </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* Sentence transport */}
-          <div className="flex items-center gap-0.5">
+          {/* Playback controls */}
+          <div className="flex items-center gap-1 flex-wrap">
             <button
               type="button"
               onClick={jumpToPrevSentence}
@@ -568,19 +815,21 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             >
               <SkipBack className="w-4 h-4" aria-hidden="true" />
             </button>
+
             <button
               type="button"
               onClick={togglePlayPause}
-              aria-label={isPlaying ? '暫停' : '播放'}
-              title="播放 / 暫停 (空白鍵)"
-              className="mx-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs transition cursor-pointer"
+              aria-label={isPlaying ? '暫停 (空白鍵)' : '播放 (空白鍵)'}
+              title={isPlaying ? '暫停 (Space)' : '播放 (Space)'}
+              className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition cursor-pointer"
             >
               {isPlaying ? (
                 <Pause className="w-4 h-4" aria-hidden="true" />
               ) : (
-                <Play className="w-4 h-4 translate-x-px" aria-hidden="true" />
+                <Play className="w-4 h-4 ml-0.5" aria-hidden="true" />
               )}
             </button>
+
             <button
               type="button"
               onClick={jumpToNextSentence}
@@ -590,21 +839,23 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             >
               <SkipForward className="w-4 h-4" aria-hidden="true" />
             </button>
+
             <button
               type="button"
               onClick={replayCurrentSentence}
-              aria-label="重播本句"
+              aria-label="重播當前句 (R)"
               title="重播本句 (R)"
               className={iconBtn}
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
             </button>
+
             <button
               type="button"
               onClick={onToggleSentenceLoop}
               aria-pressed={sentenceLoop}
               title="單句循環 (L)"
-              className={`ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              className={`ml-0.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                 sentenceLoop
                   ? 'bg-amber-500/15 border-amber-500/50 text-amber-700 dark:text-amber-300'
                   : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -614,14 +865,14 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
               循環
             </button>
 
-            {/* Speed */}
-            <div className="ml-1 inline-flex items-center gap-0.5 text-xs" role="group" aria-label="播放速度">
+            {/* Speed selector */}
+            <div className="ml-1 hidden sm:inline-flex items-center gap-0.5 text-xs" role="group" aria-label="播放速度">
               <Gauge className="w-3.5 h-3.5 text-slate-400 mr-0.5" aria-hidden="true" />
-              {[0.75, 1, 1.25].map((rate) => (
+              {SPEED_OPTIONS.map((rate) => (
                 <button
                   key={rate}
                   type="button"
-                  onClick={() => onPlaybackRateChange(rate)}
+                  onClick={() => callbacksRef.current.onPlaybackRateChange(rate)}
                   aria-pressed={playbackRate === rate}
                   className={`px-1.5 py-0.5 rounded-md font-medium cursor-pointer ${
                     playbackRate === rate
@@ -635,8 +886,79 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             </div>
           </div>
 
-          {/* View controls */}
+          {/* Right side: Sync <details> menu, Engine switch, Layout modes */}
           <div className="flex items-center gap-1 text-xs">
+            {/* Compact native <details> sync & preference disclosure (content-first noise reduction) */}
+            <details ref={syncDetailsRef} className="relative">
+              <summary
+                title="字幕時間軸微調與觀影偏好"
+                className={`list-none inline-flex items-center gap-1 px-2 py-1 rounded-lg font-semibold transition cursor-pointer select-none ${
+                  subtitleOffset !== 0
+                    ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  {subtitleOffset === 0
+                    ? '微調'
+                    : `${subtitleOffset > 0 ? '+' : ''}${subtitleOffset.toFixed(1)}s`}
+                </span>
+              </summary>
+              <div className="absolute right-0 bottom-full mb-2 w-64 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl z-50 space-y-3 text-xs">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    <span>字幕時間軸微調</span>
+                    <span className="font-mono text-indigo-600 dark:text-indigo-400">
+                      {subtitleOffset > 0 ? '+' : ''}
+                      {subtitleOffset.toFixed(1)}s
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-1">
+                    {OFFSET_PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => onChangeSubtitleOffset(preset)}
+                        className={`py-1 rounded-md font-mono text-[11px] font-semibold transition cursor-pointer ${
+                          Math.abs(subtitleOffset - preset) < 0.05
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-500/15'
+                        }`}
+                      >
+                        {preset > 0 ? `+${preset}` : preset === 0 ? '0s' : preset}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <label className="flex items-center justify-between gap-2 cursor-pointer">
+                    <span className="text-slate-700 dark:text-slate-200 font-medium">
+                      點字查詞時自動暫停
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={autoPauseOnLookup}
+                      onChange={onToggleAutoPauseOnLookup}
+                      className="rounded accent-indigo-600 cursor-pointer"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-2 cursor-pointer">
+                    <span className="text-slate-700 dark:text-slate-200 font-medium">
+                      影片下方互動字幕列
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={showSubtitleDock}
+                      onChange={onToggleSubtitleDock}
+                      className="rounded accent-indigo-600 cursor-pointer"
+                    />
+                  </label>
+                </div>
+              </div>
+            </details>
+
             <button
               type="button"
               onClick={() => {
@@ -646,13 +968,17 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                   } catch {
                     // ignore
                   }
-                  onEngineModeChange('tts-simulator');
+                  callbacksRef.current.onEngineModeChange('tts-simulator');
                 } else {
-                  onEngineModeChange('youtube');
+                  callbacksRef.current.onEngineModeChange('youtube');
                 }
               }}
               aria-label={engineMode === 'youtube' ? '切換為 AI 語音播講' : '切換回 YouTube 原音'}
-              title={engineMode === 'youtube' ? '目前：YouTube 原音（點擊切換 AI 播講）' : '目前：AI 播講（點擊切換 YouTube 原音）'}
+              title={
+                engineMode === 'youtube'
+                  ? '目前：YouTube 原音（點擊切換 AI 播講）'
+                  : '目前：AI 播講（點擊切換 YouTube 原音）'
+              }
               className={iconBtn}
             >
               {engineMode === 'youtube' ? (
@@ -720,8 +1046,17 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
       </div>
 
       {ytError && (
-        <div className="px-3.5 py-1.5 bg-amber-500/10 border-t border-amber-500/20 text-amber-600 dark:text-amber-300 text-xs">
-          {ytError}
+        <div className="px-3.5 py-2 bg-amber-500/10 border-t border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs flex flex-wrap items-center justify-between gap-2 rounded-b-2xl">
+          <span>{ytError}</span>
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-bold underline hover:text-amber-500"
+          >
+            在 YouTube 開啟原片
+            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+          </a>
         </div>
       )}
     </div>

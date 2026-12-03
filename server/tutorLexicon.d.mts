@@ -15,3 +15,5 @@ export function buildTutorGrammarNote(
   zhText: string,
   keywords?: KeywordItem[]
 ): string;
+
+export function resolveCanonicalLemma(word: string): string;

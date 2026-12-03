@@ -4,6 +4,40 @@ import {
   buildTutorGrammarNote
 } from './tutorLexicon.mjs';
 
+function escapeRegExp(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function polishZhTranslation(en, zh, videoTitle = '') {
+  let out = (zh || '')
+    .replace(/[\uFEFF\u200B-\u200D]/g, '')
+    .replace(/\u00A0/g, ' ')
+    .replace(/^\s*(?:\[[^\]]{1,35}\]|JENSEN(?:\s+HUANG)?|詹森|SPEAKER\s*\d*|INTRO VIDEO)[:：]?\s*/i, '')
+    .replace(/^\s*[:：]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!out) return '';
+
+  const isTechContext =
+    /(?:AI|GPU|NVIDIA|GTC|neural|model|token|inference|LLM|agent)/i.test(videoTitle) ||
+    /\b(?:token|tokens|AI|model|models|inference|GPU|LLM|transformer)\b/i.test(en);
+
+  if (isTechContext && /代幣/.test(out)) {
+    out = out.replace(/代幣/g, '詞元 (Token)');
+  }
+
+  if (/\bconnect(?:s|ed|ing)?\s+the\s+dots\b/i.test(en) && /連結點|連接點/.test(out)) {
+    out = out.replace(/關於(?:連結點|連接點)/g, '關於把人生的點滴串連起來').replace(/連結點|連接點/g, '把人生的點滴串連起來');
+  }
+
+  out = out
+    .replace(/上述程序的版權/g, '以上節目版權')
+    .replace(/有一個很棒的\s*GTC/g, '祝大家有個精彩的 GTC 大會');
+
+  return out;
+}
+
 const FOCUS_PROMPTS = {
   'tech-interview':
     '重點挑選「科技外商面試、產品開發、AI架構、跨部門協作與工程職場」高頻單字與片語，延伸例句請設定在科技公司會議、System Design 或外商面試情境。',
@@ -148,10 +182,10 @@ ${JSON.stringify(sentences.filter((_, i) => i % Math.max(1, Math.floor(sentences
 【專項學習模式】：${focusInstruction}
 【嚴格家教標準】：
 1. 必須嚴格保留輸入陣列中每一句的 id、start、end 與 en，絕對不可遺漏、合併或更改 id！輸出陣列長度必須與輸入完全相同（共 ${batch.length} 句）。
-2. 為每一句提供自然流暢且精準對應該句 en 的繁體中文翻譯 (zh)。
-3. 為每一句提供像真人英文家教般的「隨堂導讀 (grammarNote)」，專門點出「該句本身」的關鍵句型結構、母語語感轉折、或連音（Linking）跟讀技巧。
-4. 每句挑選 0~2 個真正出現在「該句 en 中」的「實用道地片語／慣用語 (pos 標為 phr.)」或「B2–C2 進階／專業單字」放入 keywords（word 必須是該句 en 中實際出現的完整子字串！）。若該句極短且全為國小國中基礎字（如 Hi everyone / Thank you），keywords 請給空陣列 []，絕不要亂標簡單字！
-5. 每個 keyword 的 meaning 請提供「該單字／片語本身的語境精準中文解釋＋搭配詞或字根記憶提示」，絕不可直接複製整句中文字幕！
+2. 為每一句提供自然流暢且精準對應該句 en 的繁體中文翻譯 (zh)。若涉及 AI/運算語境，token 請譯為「詞元 (Token)」，切勿譯為代幣。
+3. 為「確實有學習價值的句子」撰寫精簡的隨堂導讀 (grammarNote)，明確引用這句話中的子句、句型結構或實際連音表現（例如 want to -> wanna）；若是純問候語或短句寒暄（如 Thank you. / Hi everyone. / All right.），grammarNote 請直接給空字串 ""，絕不可硬塞「簡潔有力」「輕讀弱化為 /ə/」等套版廢話！
+4. 每句挑選 0~2 個真正出現在「該句 en 中」的「實用道地片語／慣用語 (pos 標為 phr.)」、一詞多義陷阱字或 B2–C2 專業字彙放入 keywords（word 必須是該句 en 中完整出現的子詞彙！）；國小國中基礎字（如 thank / people / world / year / good / nice）嚴禁標記。
+5. 每個 keyword 的 meaning 請提供「該單字／片語本身的語境精準繁中解釋＋搭配詞或字根記憶提示」，絕不可直接複製整句中文字幕！
 
 待解析批次 JSON：
 ${JSON.stringify(batch)}`;
@@ -182,17 +216,23 @@ ${JSON.stringify(batch)}`;
         aiSubs[idx] ||
         {};
 
-      const zhText = (matched.zh || orig.en).trim();
+      const zhText = polishZhTranslation(orig.en, matched.zh || orig.en, videoTitle) || orig.en;
       const rawKws = Array.isArray(matched.keywords) ? matched.keywords : [];
       const validKeywords = rawKws.filter((kw) => {
         if (!kw || !kw.word || !kw.meaning) return false;
         const w = kw.word.trim();
-        return orig.en.toLowerCase().includes(w.toLowerCase()) && kw.meaning.trim() !== zhText;
+        if (!w || kw.meaning.trim() === zhText) return false;
+        const boundaryRegex = new RegExp(`(?<![A-Za-z])${escapeRegExp(w)}(?![A-Za-z])`, 'i');
+        return boundaryRegex.test(orig.en);
       });
 
+      const rawNote = (matched.grammarNote || '').trim();
+      const isGenericBoilerplate =
+        rawNote.includes('簡潔有力的短句更能創造演講節奏感') ||
+        rawNote.includes('朗讀時請將介系詞與冠詞（to, of, the, in）');
       const grammarNote =
-        matched.grammarNote && matched.grammarNote.trim().length > 6
-          ? matched.grammarNote.trim()
+        rawNote.length > 6 && !isGenericBoilerplate
+          ? rawNote
           : buildTutorGrammarNote(orig.en, zhText, validKeywords);
 
       return {
@@ -601,19 +641,29 @@ async function lookupWordDictionary(word) {
 
 /**
  * Full-Video Zero-Key Cloud Bilingual & Dictionary AI Analysis Pipeline
- * Translates 100% of sentences and 100% of extracted keywords across the entire video!
+ * Prefers aligned human ZH-TW captions when provided and translates only remaining gaps.
  */
 export async function buildSmartLocalAnalysis(
   sentences,
   videoTitle,
-  focusMode = 'tech-interview'
+  focusMode = 'tech-interview',
+  humanZhArray = []
 ) {
-  // 1. Select tutor-grade phrases (Idioms / Phrasal Verbs) & B2-C2 advanced vocabulary per sentence
+  // 1. Select tutor-grade phrases (Idioms / Phrasal Verbs) & Curated B2-C2 vocabulary per sentence
   const sentenceTutorKeywords = sentences.map((s) =>
     selectTutorKeywordsForSentence(s.en, focusMode)
   );
 
-  // Collect uncurated B2-C2 lemmas that need translation
+  // Determine which sentences still need machine translation (skip if human/existing ZH is already present)
+  const resolvedRawZh = sentences.map((_, idx) =>
+    typeof humanZhArray?.[idx] === 'string' ? humanZhArray[idx].trim() : ''
+  );
+  const missingIndices = [];
+  for (let i = 0; i < sentences.length; i++) {
+    if (!resolvedRawZh[i]) missingIndices.push(i);
+  }
+
+  // Collect any uncurated lemmas (normally 0 since selectTutorKeywordsForSentence uses curated entries)
   const uncuratedLemmas = Array.from(
     new Set(
       sentenceTutorKeywords
@@ -624,16 +674,26 @@ export async function buildSmartLocalAnalysis(
   );
 
   const topWordsForDict = uncuratedLemmas.slice(0, 35);
-  const [sentenceTranslations, translatedUncuratedMeanings, dictEntries] = await Promise.all([
-    translateBatchToZhTW(sentences.map((s) => s.en)),
-    translateBatchToZhTW(uncuratedLemmas),
-    Promise.all(
-      topWordsForDict.map(async (w) => {
-        const info = await lookupWordDictionary(w);
-        return [w, info];
-      })
-    )
+  const [missingTranslations, translatedUncuratedMeanings, dictEntries] = await Promise.all([
+    missingIndices.length > 0
+      ? translateBatchToZhTW(missingIndices.map((idx) => sentences[idx].en))
+      : Promise.resolve([]),
+    uncuratedLemmas.length > 0
+      ? translateBatchToZhTW(uncuratedLemmas)
+      : Promise.resolve([]),
+    topWordsForDict.length > 0
+      ? Promise.all(
+          topWordsForDict.map(async (w) => {
+            const info = await lookupWordDictionary(w);
+            return [w, info];
+          })
+        )
+      : Promise.resolve([])
   ]);
+
+  missingIndices.forEach((origIdx, pos) => {
+    resolvedRawZh[origIdx] = missingTranslations[pos] || '';
+  });
 
   const dictMap = Object.fromEntries(dictEntries);
   const uncuratedMeaningMap = new Map();
@@ -678,7 +738,7 @@ export async function buildSmartLocalAnalysis(
       };
     });
 
-    const zhText = sentenceTranslations[idx] || s.en;
+    const zhText = polishZhTranslation(s.en, resolvedRawZh[idx] || s.en, videoTitle) || s.en;
     const grammarNote = buildTutorGrammarNote(s.en, zhText, keywords);
 
     return {
@@ -696,6 +756,7 @@ export async function buildSmartLocalAnalysis(
   const allUniqueWords = Array.from(
     new Set(subsWithKw.flatMap((s) => s.keywords.map((k) => k.word)))
   );
+  const humanAlignedCount = humanZhArray.filter((x) => typeof x === 'string' && x.trim().length > 0).length;
 
   // Build 5 comprehension questions from sentences with tutor-selected phrases or advanced words
   const quiz = [];
@@ -711,7 +772,7 @@ export async function buildSmartLocalAnalysis(
     if (!targetSub || !targetKw) continue;
 
     const blankedEn = targetSub.en.replace(
-      new RegExp(targetKw.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+      new RegExp(escapeRegExp(targetKw.word), 'i'),
       '________'
     );
 
@@ -760,11 +821,11 @@ export async function buildSmartLocalAnalysis(
     summary: {
       overviewZh: `已完整解析全片「${videoTitle}」（片長約 ${totalDurMin} 分鐘，共 ${enrichedSubtitles.length} 個完整語句、${allUniqueWords.length} 個精選字詞與片語）。全片脈絡從「${introZh.slice(0, 45)}⋯」展開，中段探討「${midZh.slice(0, 45)}⋯」，最終收斂於「${endZh.slice(0, 45)}」。`,
       keyTakeaways: [
-        `全片 100% 雙語時間軸同步：共 ${enrichedSubtitles.length} 句中英對照字幕（${enrichedSubtitles[0]?.start || 0}s 至 ${
+        `全片雙語時間軸精準同步：共 ${enrichedSubtitles.length} 句中英對照字幕（${enrichedSubtitles[0]?.start || 0}s 至 ${
           enrichedSubtitles[enrichedSubtitles.length - 1]?.end || 0
-        }s）`,
-        `真人感家教精選：標記 ${totalPhrases} 處道地片語（Phrasal Verbs / Idioms）與 ${totalVocab} 個 B2–C2 專業字彙，自動過濾簡單基礎字`,
-        `每句皆附「家教隨堂導讀（句型解析 × 母語語感 × 連音技巧）」與 ${quiz.length} 題時間軸實戰測驗`
+        }s）${humanAlignedCount > 0 ? `，其中 ${humanAlignedCount} 句對齊官方繁中譯文` : ''}`,
+        `線上家教精準標記：挑選 ${totalPhrases} 處道地片語／搭配詞與 ${totalVocab} 個 B2–C2 核心專業字彙，自動排除簡單基礎字`,
+        `精煉隨堂導讀（實際句型結構 × 母語連音 IPA）與 ${quiz.length} 題時間軸實戰測驗`
       ],
       difficultyLevel: 'B2–C1 線上家教精講版',
       topicTags: ['線上家教導讀', `共 ${enrichedSubtitles.length} 句`, '道地片語＋進階字彙']

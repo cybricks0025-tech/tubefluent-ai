@@ -8,46 +8,48 @@
   "focusMode": "tech-interview",
   "transcriptSource": "youtube-innertube-android",
   "analysisSource": "cloud-bilingual-engine",
-  "cached": false,
-  "cachedAt": "2026-11-09T02:46:52.157Z",
+  "cached": true,
+  "cachedAt": "2026-12-01T09:00:23.564Z",
   "summary": {
-    "overviewZh": "已完整解析全片「Inside the Mind of a Master Procrastinator | Tim Urban | TED」（片長約 14 分鐘，共 180 個完整語句、223 個不重複核心字彙）。全片脈絡從「所以在大學裡。 我是政府專業的，這意味著我必須寫很多論文。⋯」展開，中段探討「但其他時候，做更困難、更不愉快的事更有意義。⋯」，最終收斂於「謝謝。」。",
+    "overviewZh": "已完整解析全片「Inside the Mind of a Master Procrastinator | Tim Urban | TED」（片長約 14 分鐘，共 180 個完整語句、32 個精選字詞與片語）。全片脈絡從「所以在大學裡。 我是政府專業的，這意味著我必須寫很多論文。⋯」展開，中段探討「但其他時候，做更困難、更不愉快的事更有意義。⋯」，最終收斂於「謝謝。」。",
     "keyTakeaways": [
-      "全片 100% 雙語時間軸同步：共 180 句中英對照字幕（12.6s 至 834.6s）",
-      "真人感家教精選：標記 10 處道地片語（Phrasal Verbs / Idioms）與 127 個 B2–C2 專業字彙，自動過濾簡單基礎字",
-      "每句皆附「家教隨堂導讀（句型解析 × 母語語感 × 連音技巧）」與 5 題時間軸實戰測驗"
+      "全片雙語時間軸精準同步：共 180 句中英對照字幕（12.6s 至 834.6s），其中 180 句對齊官方繁中譯文",
+      "線上家教精準標記：挑選 15 處道地片語／搭配詞與 52 個 B2–C2 核心專業字彙，自動排除簡單基礎字",
+      "精煉隨堂導讀（實際句型結構 × 母語連音 IPA）與 5 題時間軸實戰測驗"
     ],
-    "difficultyLevel": "B2 中高級 (全片完整版)",
+    "difficultyLevel": "B2–C1 線上家教精講版",
     "topicTags": [
-      "全片完整解析",
+      "線上家教導讀",
       "共 180 句",
-      "雙語時間軸同步"
+      "道地片語＋進階字彙"
     ]
   },
   "subtitles": [
     {
+      "id": 1,
       "start": 12.6,
       "end": 14,
       "en": "So in college.",
       "zh": "所以在大學裡。",
-      "keywords": [],
-      "id": 1,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 2,
       "start": 15.3,
       "end": 19.4,
       "en": "I was a government major, which means I had to write a lot of papers.",
       "zh": "我是政府專業的，這意味著我必須寫很多論文。",
-      "keywords": [],
-      "id": 2,
-      "grammarNote": "📐 句型解析：逗號後接「which + 動詞」為非限定關係子句，用來順勢補充「前面整句話所帶來的結果」；🔊 連音跟讀：注意句中「a lot of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "📐 關係子句：「, which means I had to write a lot of pap...」為非限定用法，順勢補充前面整個子句所帶來的結果或評價 ｜ 🔊 連音技巧：「a lot of」常連成單一語塊 /əˈlɑɾəv/（of 輕弱化）",
+      "keywords": []
     },
     {
+      "id": 3,
       "start": 19.4,
       "end": 23.9,
       "en": "Now, when a normal student writes a paper, they might spread the work out a little like this.",
       "zh": "現在，當一個普通學生寫論文時，他們可能會像這樣展開工作。",
+      "grammarNote": "🎯 片語搭配：「spread the work out」意為「平均分配、分散開來」，建議整組打包記憶套用 ｜ 💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "spread the work out",
@@ -59,24 +61,24 @@
           "exampleEn": "Instead of cramming at the last minute, try to spread the workload out evenly across the sprint.",
           "exampleZh": "與其在最後一刻臨時抱佛腳，不如把工作量平均分攤到整個開發衝刺期。"
         }
-      ],
-      "id": 3,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「spread (something) out」（平均分配、分散開來），建議整組打包記憶，口說時直接套用；💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 4,
       "start": 23.9,
       "end": 25,
       "en": "So, you know --.",
       "zh": "所以，你知道——。",
-      "keywords": [],
-      "id": 4,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「So」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 5,
       "start": 26.8,
       "end": 32.4,
       "en": "You get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on.",
       "zh": "你開始的時候可能會有點慢，但你在第一週就完成了足夠的工作，之後的幾天會更繁重。",
+      "grammarNote": "🎯 片語搭配：「get started」意為「開始動工、著手進行」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "get started",
@@ -88,102 +90,102 @@
           "exampleEn": "The hardest part of any complex project is simply sitting down to get started.",
           "exampleZh": "任何複雜專案最困難的部分，往往只是坐下來開始動工的那一刻。"
         }
-      ],
-      "id": 5,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「get started」（開始動工、著手進行），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 6,
       "start": 32.5,
       "end": 34.6,
       "en": "Everything gets done, things stay civil.",
       "zh": "一切都完成了，一切都保持文明。",
+      "grammarNote": "💡 核心用字：「civil」（civil adj.）在此表達「體面的、文明有秩序的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "civil",
           "lemma": "civil",
           "pos": "adj.",
           "phonetic": "/ˈsɪvəl/",
-          "meaning": "體面的、文明有秩序的（除「公民的」之外，口語說 things stay civil 幽默指「生活還維持著體面與秩序，尚未陷入熬夜崩潰」）",
+          "meaning": "體面的、文明有秩序的（除「公民的」之外，things stay civil 指「生活仍維持體面秩序，尚未熬夜崩潰」）",
           "level": "B2 多義高雅字彙",
           "exampleEn": "When we distribute tasks evenly across the sprint, everything gets done and things stay civil.",
-          "exampleZh": "當我們把任務平均分配到衝刺週期中，所有事情都能順利完成，工作節奏也依然從容體面。"
+          "exampleZh": "當我們把任務平均分配到衝刺週期中，工作節奏依然從容「體面」。"
         }
-      ],
-      "id": 6,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「civil (adj. 體面的、文明有秩序的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 7,
       "start": 35.9,
       "end": 38.1,
       "en": "And I would want to do that like that.",
       "zh": "我也想那樣做。",
-      "keywords": [],
-      "id": 7,
-      "grammarNote": "🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 8,
       "start": 38.1,
       "end": 39.3,
       "en": "That would be the plan.",
       "zh": "這就是計劃。",
-      "keywords": [],
-      "id": 8,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 9,
       "start": 39.4,
       "end": 46.3,
       "en": "I would have it all ready to go, but then, actually, the paper would come along, and then I would kind of do this.",
       "zh": "我會把一切準備好，然後，實際上，論文會出現，然後我會這樣做。",
+      "grammarNote": "🎯 片語搭配：「come along」意為「出現、隨之到來」，建議整組打包記憶套用 ｜ 🔊 連音與弱讀：「kind of」在自然對話常連讀縮約為 kinda /ˈkaɪndə/",
       "keywords": [
         {
           "word": "come along",
           "lemma": "come along",
           "pos": "phr.",
           "phonetic": "/kʌm əˈlɔŋ/",
-          "meaning": "（機會、挑戰或任務）出現、隨之到來；亦可指「進展順利」或「同行」",
+          "meaning": "出現、隨之到來（機會、挑戰或任務）；亦可指「進展順利」或「同行」",
           "level": "道地口語動詞片語",
           "exampleEn": "Whenever a major project came along, my carefully planned schedule went out the window.",
           "exampleZh": "每當有大型專案出現時，我原本精心規劃的時程表就會瞬間破功。"
         }
-      ],
-      "id": 9,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「come along」（），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「kind of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 10,
       "start": 48.8,
       "end": 50.9,
       "en": "And that would happen every single paper.",
       "zh": "每一篇論文都會發生這種情況。",
-      "keywords": [],
-      "id": 10,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 11,
       "start": 51.6,
       "end": 57.8,
       "en": "But then came my 90-page senior thesis, a paper you're supposed to spend a year on.",
       "zh": "但接下來是我 90 頁的高級論文，這篇論文你應該花一年的時間。",
+      "grammarNote": "🎯 片語搭配：「senior thesis」意為「大四畢業論文」，建議整組打包記憶套用 ｜ 🔊 連音與弱讀：「supposed to」尾音 d 常與 t 同化合併，連讀為 /səˈpoʊstə/",
       "keywords": [
         {
           "word": "senior thesis",
           "lemma": "senior thesis",
-          "pos": "n.",
+          "pos": "phr.",
           "phonetic": "/ˈsinjɚ ˈθisɪs/",
           "meaning": "大四畢業論文（美國大學稱大四為 senior year，畢業大型研究論文即為 senior thesis）",
           "level": "校園與學術核心詞組",
           "exampleEn": "Writing a ninety-page senior thesis requires months of structured research and outlining.",
           "exampleZh": "撰寫一篇長達九十頁的大四畢業論文，需要數個月有系統的研究與大綱規劃。"
         }
-      ],
-      "id": 11,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「senior thesis (n. 大四畢業論文)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 12,
       "start": 57.9,
       "end": 61.5,
       "en": "And I knew for a paper like that, my normal work flow was not an option.",
       "zh": "我知道對於這樣的論文，我的正常工作流程不是一個選擇。",
+      "grammarNote": "🎯 片語搭配：「not an option」意為「絕不可行、不在考慮範圍內」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "not an option",
@@ -195,69 +197,69 @@
           "exampleEn": "For a mission-critical system, downtime is simply not an option.",
           "exampleZh": "對於關鍵任務系統而言，停機是絕對不可行的。"
         }
-      ],
-      "id": 12,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「not an option」（絕不可行、不在考慮範圍內），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 13,
       "start": 61.5,
       "end": 62.9,
       "en": "It was way too big a project.",
       "zh": "這是一個太大的項目。",
-      "keywords": [],
-      "id": 13,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 14,
       "start": 62.9,
       "end": 67.3,
       "en": "So I planned things out, and I decided I kind of had to go something like this.",
       "zh": "所以我計劃好了事情，我決定我必須這樣做。",
-      "keywords": [],
-      "id": 14,
-      "grammarNote": "🔊 連音跟讀：注意句中「kind of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：「kind of」在自然對話常連讀縮約為 kinda /ˈkaɪndə/",
+      "keywords": []
     },
     {
+      "id": 15,
       "start": 67.8,
       "end": 69.2,
       "en": "This is how the year would go.",
       "zh": "這一年就這樣過去了。",
-      "keywords": [],
-      "id": 15,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 16,
       "start": 69.3,
       "end": 73.6,
       "en": "So I'd start off light, and I'd bump it up in the middle months.",
       "zh": "所以我會從輕的開始，然後在中間的幾個月裡加大力度。",
-      "keywords": [],
-      "id": 16,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 17,
       "start": 73.6,
       "end": 77.7,
       "en": "And then at the end, I would kick it up into high gear just like a little staircase.",
       "zh": "然後在最後，我會把它踢到高速檔，就像一個小樓梯一樣。",
-      "keywords": [],
-      "id": 17,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 18,
       "start": 77.7,
       "end": 79.8,
       "en": "How hard could it be to walk up the stairs?",
       "zh": "走上樓梯有多難？",
-      "keywords": [],
-      "id": 18,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 19,
       "start": 80.2,
       "end": 81.5,
       "en": "No big deal, right?",
       "zh": "沒什麼大不了的，對吧？",
+      "grammarNote": "🎯 片語搭配：「No big deal」意為「沒什麼大不了、小事一樁」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "No big deal",
@@ -269,231 +271,253 @@
           "exampleEn": "Mistakes during rehearsals are no big deal as long as we learn from them.",
           "exampleZh": "彩排時出錯沒什麼大不了，只要我們能從中汲取經驗。"
         }
-      ],
-      "id": 19,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「no big deal」（沒什麼大不了、小事一樁），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 20,
       "start": 83.1,
       "end": 84.9,
       "en": "But then, the funniest thing happened.",
       "zh": "但隨後，最有趣的事情發生了。",
-      "keywords": [],
-      "id": 20,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 21,
       "start": 84.9,
       "end": 86.2,
       "en": "Those first few months?",
       "zh": "最初的幾個月？",
-      "keywords": [],
-      "id": 21,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 22,
       "start": 86.8,
       "end": 89.6,
       "en": "They came and went, and I couldn't quite do stuff.",
       "zh": "他們來來去去，我卻無能為力。",
-      "keywords": [],
-      "id": 22,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 23,
       "start": 89.6,
       "end": 91.4,
       "en": "So we had an awesome new revised plan.",
       "zh": "所以我們有了一個很棒的新修訂計劃。",
-      "keywords": [],
-      "id": 23,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 24,
       "start": 92.7,
       "end": 93.8,
       "en": "And then --.",
       "zh": "然後——。",
-      "keywords": [],
-      "id": 24,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 25,
       "start": 95.7,
       "end": 102.6,
       "en": "But then those middle months actually went by, and I didn't really write words, and so we were here.",
       "zh": "但中間的幾個月實際上過去了，我並沒有真正寫過文字，所以我們就在這裡。",
-      "keywords": [],
-      "id": 25,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 26,
       "start": 103.5,
       "end": 107.7,
       "en": "And then two months turned into one month, which turned into two weeks.",
       "zh": "然後兩個月變成了一個月，又變成了兩週。",
-      "keywords": [],
-      "id": 26,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 關係子句：「, which turned into two weeks....」為非限定用法，順勢補充前面整個子句所帶來的結果或評價",
+      "keywords": []
     },
     {
+      "id": 27,
       "start": 107.8,
       "end": 112.3,
       "en": "And one day I woke up with three days until the deadline.",
       "zh": "有一天，我醒來，距離截止日期還有三天。",
-      "keywords": [],
-      "id": 27,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadline」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadline",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 28,
       "start": 113.5,
       "end": 120.2,
       "en": "Still not having written a word, and so I did the only thing I could: I wrote 90 pages over 72 hours.",
       "zh": "還是沒有寫出一個字，所以我做了我唯一能做的事：我在 72 小時內寫了 90 頁。",
-      "keywords": [],
-      "id": 28,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 29,
       "start": 120.2,
       "end": 125,
       "en": "Pulling not one but two all-nighters -- humans are not supposed to pull two all-nighters --.",
       "zh": "不是一個人，而是兩個人通宵——人類不該通宵兩個人——。",
-      "keywords": [],
-      "id": 29,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🔊 連音與弱讀：「supposed to」尾音 d 常與 t 同化合併，連讀為 /səˈpoʊstə/",
+      "keywords": []
     },
     {
+      "id": 30,
       "start": 126.4,
       "end": 132,
       "en": "Sprinted across campus, dove in slow motion, and got it in just at the deadline.",
       "zh": "衝刺穿過校園，以慢動作潛入，並在截止日期前完成。",
-      "keywords": [],
-      "id": 30,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadline」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadline",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 31,
       "start": 132,
       "end": 134,
       "en": "I thought that was the end of everything.",
       "zh": "我以為一切都結束了。",
-      "keywords": [],
-      "id": 31,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 32,
       "start": 134,
       "end": 137.1,
       "en": "But a week later I get a call, and it's the school.",
       "zh": "但一週後我接到電話，是學校打來的。",
-      "keywords": [],
-      "id": 32,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 33,
       "start": 137.8,
       "end": 139.4,
       "en": "And they say, \"Is this Tim Urban?\"",
       "zh": "他們說，“這是蒂姆·厄本嗎？”",
-      "keywords": [],
-      "id": 33,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 34,
       "start": 139.4,
       "end": 140.9,
       "en": "And I say, \"Yeah.\"",
       "zh": "我說：“是的。”",
-      "keywords": [],
-      "id": 34,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 35,
       "start": 140.9,
       "end": 143.3,
       "en": "And they say, \"We need to talk about your thesis.\"",
       "zh": "他們說，“我們需要談談你的論文。”",
-      "keywords": [],
-      "id": 35,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 36,
       "start": 143.3,
       "end": 144.5,
       "en": "And I say, \"OK.\"",
       "zh": "我說：“好吧。”",
-      "keywords": [],
-      "id": 36,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 37,
       "start": 145.5,
       "end": 149.1,
       "en": "And they say, \"It's the best one we've ever seen.\"",
       "zh": "他們說：“這是我們見過的最好的一個。”",
-      "keywords": [],
-      "id": 37,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 句型結構：「the best one we've ever seen」以最高級搭配現在完成式＋ever，用來生動強調「有史以來最⋯的一次」",
+      "keywords": []
     },
     {
+      "id": 38,
       "start": 156.9,
       "end": 158.3,
       "en": "That did not happen.",
       "zh": "但那並沒有發生。",
-      "keywords": [],
-      "id": 38,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 39,
       "start": 160.4,
       "end": 163.1,
       "en": "It was a very, very bad thesis.",
       "zh": "這是一篇非常非常糟糕的論文。",
-      "keywords": [],
-      "id": 39,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 40,
       "start": 165.4,
       "end": 171.4,
       "en": "I just wanted to enjoy that one moment when all of you thought, \"This guy is amazing!\"",
       "zh": "我只是想享受那一刻，當你們所有人都想，“這傢伙太棒了！”",
-      "keywords": [],
-      "id": 40,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 41,
       "start": 172.8,
       "end": 174.5,
       "en": "No, no, it was very, very bad.",
       "zh": "不，不，這非常非常糟糕。",
-      "keywords": [],
-      "id": 41,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 42,
       "start": 175.3,
       "end": 178.8,
       "en": "Anyway, today I'm a writer-blogger guy.",
       "zh": "無論如何，今天我是一名作家兼部落客。",
-      "keywords": [],
-      "id": 42,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 43,
       "start": 178.8,
       "end": 180.5,
       "en": "I write the blog Wait But Why.",
       "zh": "我寫部落格 Wait But Why。",
-      "keywords": [],
-      "id": 43,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 44,
       "start": 180.5,
       "end": 184.3,
       "en": "And a couple of years ago, I decided to write about procrastination.",
       "zh": "幾年前，我決定寫一篇關於拖延症的文章。",
+      "grammarNote": "💡 核心用字：「procrastination」（procrastination n.）在此表達「拖延、拖延症」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastination",
@@ -503,154 +527,175 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 44,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastination (n. 拖延、拖延症)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 45,
       "start": 184.3,
       "end": 191.3,
       "en": "My behavior has always perplexed the non-procrastinators around me, and I wanted to explain to the non-procrastinators of the world.",
       "zh": "我的行為一直讓我周圍的非拖延者感到困惑，我想向全世界的非拖延者做出解釋。",
-      "keywords": [],
-      "id": 45,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「perplexed」（perplexed adj.）在此表達「大惑不解的、困惑不已的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "perplexed",
+          "lemma": "perplexed",
+          "pos": "adj.",
+          "phonetic": "/pɚˈplɛkst/",
+          "meaning": "大惑不解的、困惑不已的（比 confused 更正式生動，常用來描寫教授盯著反常數據或拖延症大腦看呆的表情）",
+          "level": "C1 高雅描寫字彙",
+          "exampleEn": "Brain imaging researchers looked genuinely perplexed when they compared normal brains with chronic procrastinators.",
+          "exampleZh": "腦部影像研究人員對比正常大腦與重度拖延者時，顯得「大惑不解」。"
+        }
+      ]
     },
     {
+      "id": 46,
       "start": 191.3,
       "end": 194.9,
       "en": "What goes on in the heads of procrastinators, and why we are the way we are.",
       "zh": "拖延者的腦子裡在想什麼，以及為什麼我們會是現在這個樣子。",
+      "grammarNote": "💡 核心用字：「procrastinators」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinators",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 46,
-      "grammarNote": "📐 句型解析：以名詞子句「What + S + V」作為主詞的強調句型，母語講者常用來把核心結論推向動詞後方聚焦"
+      ]
     },
     {
+      "id": 47,
       "start": 194.9,
       "end": 200.9,
       "en": "Now, I had a hypothesis that the brains of procrastinators were actually different than the brains of other people.",
       "zh": "現在，我有一個假設：拖延者的大腦實際上與其他人的大腦不同。",
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
+        {
+          "word": "hypothesis",
+          "lemma": "hypothesis",
+          "pos": "n.",
+          "phonetic": "/haɪˈpɑθəsɪs/",
+          "meaning": "假說、未經實證的推論（複數為 hypotheses /-ˌsiz/；常搭配 test a hypothesis「驗證假說」）",
+          "level": "B2 科學思維必備字",
+          "exampleEn": "That surprising outcome pushed us to formulate a completely new hypothesis.",
+          "exampleZh": "這個出乎意料的結果促使我們提出了全新的「假說」。"
+        },
         {
           "word": "procrastinators",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 47,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 48,
       "start": 201.7,
       "end": 209,
       "en": "And to test this, I found an MRI lab that actually let me scan both my brain and the brain of a proven non-procrastinator.",
       "zh": "為了測試這一點，我找到了一個 MRI 實驗室，它實際上可以讓我掃描我的大腦和經過驗證的非拖延者的大腦。",
-      "keywords": [],
-      "id": 48,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 49,
       "start": 209.1,
       "end": 210.5,
       "en": "So I could compare them.",
       "zh": "這樣我就可以比較它們。",
-      "keywords": [],
-      "id": 49,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 50,
       "start": 210.5,
       "end": 212.7,
       "en": "I actually brought them here to show you today.",
       "zh": "我今天實際上把它們帶到這裡來給你們看。",
-      "keywords": [],
-      "id": 50,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 51,
       "start": 212.7,
       "end": 216.3,
       "en": "I want you to take a look carefully to see if you can notice a difference.",
       "zh": "希望你仔細看看是否能注意到差異。",
-      "keywords": [],
-      "id": 51,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 52,
       "start": 216.3,
       "end": 220.9,
       "en": "I know that if you're not a trained brain expert, it's not that obvious, but just take a look, OK?",
       "zh": "我知道，如果你不是受過訓練的大腦專家，這不是那麼明顯，但看看吧，好嗎？",
-      "keywords": [],
-      "id": 52,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 53,
       "start": 220.9,
       "end": 223.1,
       "en": "So here's the brain of a non-procrastinator.",
       "zh": "這是一個不拖延者的大腦。",
-      "keywords": [],
-      "id": 53,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 54,
       "start": 226.1,
       "end": 227.3,
       "en": "Now .",
       "zh": "現在。",
-      "keywords": [],
-      "id": 54,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 55,
       "start": 228.3,
       "end": 229.6,
       "en": "Here's my brain.",
       "zh": "這是我的大腦。",
-      "keywords": [],
-      "id": 55,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 56,
       "start": 235.7,
       "end": 237.3,
       "en": "There is a difference.",
       "zh": "兩者是有差別的。",
-      "keywords": [],
-      "id": 56,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 57,
       "start": 237.9,
       "end": 245,
       "en": "Both brains have a Rational Decision-Maker in them, but the procrastinator's brain also has an Instant Gratification Monkey.",
       "zh": "兩個大腦中都有一個理性決策者，但拖延者的大腦中也有一個即時滿足猴。",
+      "grammarNote": "🎯 片語搭配：「Instant Gratification」意為「即時享樂、立即滿足感」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "Instant Gratification",
           "lemma": "instant gratification",
           "pos": "phr.",
           "phonetic": "/ˈɪnstənt ˌɡrætəfəˈkeɪʃən/",
-          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻能獲得快感的事，而逃避長期目標）",
+          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻獲得快感的事，而逃避長期目標）",
           "level": "C1 心理與行為詞組",
           "exampleEn": "Social media algorithms are engineered to hijack our desire for instant gratification.",
           "exampleZh": "社群媒體演算法的設計目的，就是綁架我們對「即時滿足感」的渴望。"
@@ -660,513 +705,599 @@
           "lemma": "rational",
           "pos": "adj.",
           "phonetic": "/ˈræʃənəl/",
-          "meaning": "理性的、合理的（具備邏輯規劃與長遠判斷能力的；反義詞為 irrational「非理性的」）",
+          "meaning": "理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）",
           "level": "B2 邏輯與思辨核心",
           "exampleEn": "A rational decision-maker evaluates long-term impact rather than reacting to immediate impulses.",
-          "exampleZh": "理性的決策者會評估長期影響，而非受眼前的衝動左右。"
+          "exampleZh": "「理性」的決策者會評估長期影響，而非受眼前的衝動左右。"
         }
-      ],
-      "id": 57,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「instant gratification」（即時享樂、立即滿足感），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 58,
       "start": 245,
       "end": 247.3,
       "en": "Now, what does this mean for the procrastinator?",
       "zh": "現在，這對拖延者意味著什麼？",
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 58,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 59,
       "start": 247.3,
       "end": 249.8,
       "en": "Well, it means everything's fine until this happens.",
       "zh": "嗯，這意味著在這件事發生之前一切都很好。",
-      "keywords": [],
-      "id": 59,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Well」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 60,
       "start": 252.4,
       "end": 259.3,
       "en": "So the Rational Decision-Maker will make the rational decision to do something productive, but the Monkey doesn't like that plan.",
       "zh": "所以理性決策者會做出理性的決定去做一些有生產力的事情，但猴子不喜歡這個計畫。",
+      "grammarNote": "💡 核心用字：「Rational」（rational adj.）在此表達「理性的、合理的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "Rational",
           "lemma": "rational",
           "pos": "adj.",
           "phonetic": "/ˈræʃənəl/",
-          "meaning": "理性的、合理的（具備邏輯規劃與長遠判斷能力的；反義詞為 irrational「非理性的」）",
+          "meaning": "理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）",
           "level": "B2 邏輯與思辨核心",
           "exampleEn": "A rational decision-maker evaluates long-term impact rather than reacting to immediate impulses.",
-          "exampleZh": "理性的決策者會評估長期影響，而非受眼前的衝動左右。"
+          "exampleZh": "「理性」的決策者會評估長期影響，而非受眼前的衝動左右。"
         }
-      ],
-      "id": 60,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「rational (adj. 理性的、合理的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 61,
       "start": 259.3,
       "end": 265.9,
       "en": "So he actually takes the wheel, and he says, \"Actually, let's read the entire Wikipedia page of the Nancy Kerrigan/ Tonya Harding scandal.",
       "zh": "所以他實際上掌握了方向盤，他說：「實際上，讓我們閱讀南希·克里根/托尼亞·哈丁醜聞的整個維基百科頁面。",
-      "keywords": [],
-      "id": 61,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 62,
       "start": 265.9,
       "end": 268,
       "en": "Because I just remembered that that happened.",
       "zh": "因為我剛剛記得那件事發生了。",
-      "keywords": [],
-      "id": 62,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 63,
       "start": 269.1,
       "end": 270.2,
       "en": "Then --.",
       "zh": "然後——。",
-      "keywords": [],
-      "id": 63,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 64,
       "start": 271.6,
       "end": 276.5,
       "en": "Then we're going to go over to the fridge, to see if there's anything new in there since 10 minutes ago.",
       "zh": "然後我們要去冰箱看看，看看裡面有沒有 10 分鐘前的新東西。",
-      "keywords": [],
-      "id": 64,
-      "grammarNote": "🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 65,
       "start": 276.5,
       "end": 282.4,
       "en": "After that, we're going to go on a YouTube spiral that starts with videos of Richard Feynman talking about magnets.",
       "zh": "之後，我們將進入 YouTube 螺旋，從理查德費曼 (Richard Feynman) 談論磁鐵的影片開始。",
-      "keywords": [],
-      "id": 65,
-      "grammarNote": "🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 66,
       "start": 282.4,
       "end": 287.1,
       "en": "And ends much, much later with us watching interviews with Justin Bieber's mom.",
       "zh": "很久很久以後，我們才觀看賈斯汀·比伯媽媽的訪問。",
-      "keywords": [],
-      "id": 66,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 67,
       "start": 289.3,
       "end": 294.6,
       "en": "\"All of that's going to take a while, so we're not going to really have room on the schedule for any work today.",
       "zh": "「所有這些都需要一段時間，所以我們今天的日程安排不會真正有空間進行任何工作。",
-      "keywords": [],
-      "id": 67,
-      "grammarNote": "🔊 連音跟讀：注意句中「All of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 68,
       "start": 294.6,
       "end": 295.8,
       "en": "Sorry!\"",
       "zh": "對不起！ 」",
-      "keywords": [],
-      "id": 68,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 69,
       "start": 298.3,
       "end": 301.7,
       "en": "Now, what is going on here?",
       "zh": "現在，這裡發生了什麼事？",
-      "keywords": [],
-      "id": 69,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 70,
       "start": 303.5,
       "end": 307.4,
       "en": "The Instant Gratification Monkey does not seem like a guy you want behind the wheel.",
       "zh": "即時滿足猴子看起來不像是你想要的駕駛者。",
+      "grammarNote": "🎯 片語搭配：「Instant Gratification」意為「即時享樂、立即滿足感」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "Instant Gratification",
           "lemma": "instant gratification",
           "pos": "phr.",
           "phonetic": "/ˈɪnstənt ˌɡrætəfəˈkeɪʃən/",
-          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻能獲得快感的事，而逃避長期目標）",
+          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻獲得快感的事，而逃避長期目標）",
           "level": "C1 心理與行為詞組",
           "exampleEn": "Social media algorithms are engineered to hijack our desire for instant gratification.",
           "exampleZh": "社群媒體演算法的設計目的，就是綁架我們對「即時滿足感」的渴望。"
         }
-      ],
-      "id": 70,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「instant gratification」（即時享樂、立即滿足感），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 71,
       "start": 307.5,
       "end": 309.4,
       "en": "He lives entirely in the present moment.",
       "zh": "祂完全活在當下。",
-      "keywords": [],
-      "id": 71,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 72,
       "start": 309.4,
       "end": 315.7,
       "en": "He has no memory of the past, no knowledge of the future, and he only cares about two things: easy and fun.",
       "zh": "他對過去沒有記憶，對未來一無所知，他只關心兩件事：輕鬆有趣。",
-      "keywords": [],
-      "id": 72,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 73,
       "start": 316.3,
       "end": 319.4,
       "en": "Now, in the animal world, that works fine.",
       "zh": "現在，在動物世界中，這很好用。",
-      "keywords": [],
-      "id": 73,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 74,
       "start": 319.4,
       "end": 325.4,
       "en": "If you're a dog and you spend your whole life doing nothing other than easy and fun things, you're a huge success!",
       "zh": "如果你是一隻狗，一生只做簡單有趣的事情，那麼你就取得了巨大的成功！",
-      "keywords": [],
-      "id": 74,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 75,
       "start": 327.4,
       "end": 328.7,
       "en": "And to the Monkey.",
       "zh": "還有猴子。",
-      "keywords": [],
-      "id": 75,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 76,
       "start": 330,
       "end": 332.1,
       "en": "Humans are just another animal species.",
       "zh": "人類只是另一種動物物種。",
-      "keywords": [],
-      "id": 76,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 77,
       "start": 332.1,
       "end": 338.9,
       "en": "You have to keep well-slept, well-fed and propagating into the next generation, which in tribal times might have worked OK.",
       "zh": "你必須保持良好的睡眠、良好的飲食並繁衍下一代，這在部落時代可能會很有效。",
-      "keywords": [],
-      "id": 77,
-      "grammarNote": "🔊 連音跟讀：注意句中「have to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "📐 關係子句：「, which in tribal times might have wor...」為非限定用法，順勢補充前面整個子句所帶來的結果或評價 ｜ 🔊 連音與弱讀：表「必須」時「have to」常清音化連讀為 hafta /ˈhæftə/",
+      "keywords": []
     },
     {
+      "id": 78,
       "start": 338.9,
       "end": 341.8,
       "en": "But, if you haven't noticed, now we're not in tribal times.",
       "zh": "但是，如果你沒有註意到，現在我們並不是處於部落時代。",
-      "keywords": [],
-      "id": 78,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 79,
       "start": 341.8,
       "end": 345.9,
       "en": "We're in an advanced civilization, and the Monkey does not know what that is.",
       "zh": "我們處在一個先進的文明中，而猴子不知道那是什麼。",
-      "keywords": [],
-      "id": 79,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 80,
       "start": 346,
       "end": 350.6,
       "en": "Which is why we have another guy in our brain, the Rational Decision-Maker.",
       "zh": "這就是為什麼我們的大腦中有另一個人，理性決策者。",
+      "grammarNote": "💡 核心用字：「Rational」（rational adj.）在此表達「理性的、合理的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "Rational",
           "lemma": "rational",
           "pos": "adj.",
           "phonetic": "/ˈræʃənəl/",
-          "meaning": "理性的、合理的（具備邏輯規劃與長遠判斷能力的；反義詞為 irrational「非理性的」）",
+          "meaning": "理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）",
           "level": "B2 邏輯與思辨核心",
           "exampleEn": "A rational decision-maker evaluates long-term impact rather than reacting to immediate impulses.",
-          "exampleZh": "理性的決策者會評估長期影響，而非受眼前的衝動左右。"
+          "exampleZh": "「理性」的決策者會評估長期影響，而非受眼前的衝動左右。"
         }
-      ],
-      "id": 80,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「rational (adj. 理性的、合理的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 81,
       "start": 350.6,
       "end": 353.7,
       "en": "Who gives us the ability to do things no other animal can do.",
       "zh": "誰賦予我們做其他動物做不到的事的能力。",
-      "keywords": [],
-      "id": 81,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 82,
       "start": 353.7,
       "end": 355.6,
       "en": "We can visualize the future.",
       "zh": "我們可以想像未來。",
-      "keywords": [],
-      "id": 82,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 83,
       "start": 355.6,
       "end": 357.4,
       "en": "We can see the big picture.",
       "zh": "我們可以看到大局。",
-      "keywords": [],
-      "id": 83,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 84,
       "start": 357.4,
       "end": 358.8,
       "en": "We can make long-term plans.",
       "zh": "我們可以製定長期計劃。",
-      "keywords": [],
-      "id": 84,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 85,
       "start": 358.8,
       "end": 361.3,
       "en": "And he wants to take all of that into account.",
       "zh": "他想考慮這一切。",
-      "keywords": [],
-      "id": 85,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 86,
       "start": 362.1,
       "end": 366.8,
       "en": "And he wants to just have us do whatever makes sense to be doing right now.",
       "zh": "祂要我們做任何現在有意義的事。",
-      "keywords": [],
-      "id": 86,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🎯 片語搭配：「makes sense」意為「合乎邏輯、有道理、講得通」，建議整組打包記憶套用",
+      "keywords": [
+        {
+          "word": "makes sense",
+          "lemma": "make sense",
+          "pos": "phr.",
+          "phonetic": "/meɪk sɛns/",
+          "meaning": "合乎邏輯、有道理、講得通（It makes sense to + V 表示「做⋯才合理」）",
+          "level": "口語必備高頻片語",
+          "exampleEn": "Sometimes it makes far more sense to spend time on hard, foundational work than on distractions.",
+          "exampleZh": "有時把時間花在困難但打基礎的事上，遠比沉浸於即時享樂更有意義。"
+        }
+      ]
     },
     {
+      "id": 87,
       "start": 366.8,
       "end": 372.4,
       "en": "Now, sometimes it makes sense to be doing things that are easy and fun, like when you're having dinner or going to bed.",
       "zh": "現在，有時做一些簡單有趣的事情是有意義的，例如當你吃晚餐或睡覺時。",
-      "keywords": [],
-      "id": 87,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」；🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🎯 片語搭配：「makes sense」意為「合乎邏輯、有道理、講得通」，建議整組打包記憶套用 ｜ 💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": [
+        {
+          "word": "makes sense",
+          "lemma": "make sense",
+          "pos": "phr.",
+          "phonetic": "/meɪk sɛns/",
+          "meaning": "合乎邏輯、有道理、講得通（It makes sense to + V 表示「做⋯才合理」）",
+          "level": "口語必備高頻片語",
+          "exampleEn": "Sometimes it makes far more sense to spend time on hard, foundational work than on distractions.",
+          "exampleZh": "有時把時間花在困難但打基礎的事上，遠比沉浸於即時享樂更有意義。"
+        }
+      ]
     },
     {
+      "id": 88,
       "start": 372.5,
       "end": 374.3,
       "en": "Or enjoying well-earned leisure time.",
       "zh": "或享受應得的休閒時間。",
-      "keywords": [],
-      "id": 88,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 89,
       "start": 374.3,
       "end": 375.8,
       "en": "That's why there's an overlap.",
       "zh": "這就是存在重疊的原因。",
-      "keywords": [],
-      "id": 89,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 90,
       "start": 375.8,
       "end": 377.5,
       "en": "Sometimes they agree.",
       "zh": "有時他們會同意。",
-      "keywords": [],
-      "id": 90,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 91,
       "start": 377.6,
       "end": 384,
       "en": "But other times, it makes much more sense to be doing things that are harder and less pleasant.",
       "zh": "但其他時候，做更困難、更不愉快的事更有意義。",
-      "keywords": [],
-      "id": 91,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 92,
       "start": 384,
       "end": 385.6,
       "en": "For the sake of the big picture.",
       "zh": "著眼大局。",
-      "keywords": [],
-      "id": 92,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🎯 片語搭配：「For the sake of」意為「為了⋯的緣故、著眼於⋯」，建議整組打包記憶套用",
+      "keywords": [
+        {
+          "word": "For the sake of",
+          "lemma": "for the sake of",
+          "pos": "phr.",
+          "phonetic": "/fɔr ðə seɪk əv/",
+          "meaning": "為了⋯的緣故、著眼於⋯（強調為了更高層次的目標而做出取捨）",
+          "level": "B2 論理高頻片語",
+          "exampleEn": "Sometimes you must sacrifice short-term comfort for the sake of the big picture.",
+          "exampleZh": "有時候你必須為了大局而犧牲眼前的安逸。"
+        }
+      ]
     },
     {
+      "id": 93,
       "start": 385.6,
       "end": 387.5,
       "en": "And that's when we have a conflict.",
       "zh": "這就是我們發生衝突的時候。",
-      "keywords": [],
-      "id": 93,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「conflict」（conflict n./v.）在此表達「內心掙扎衝突」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "conflict",
+          "lemma": "conflict",
+          "pos": "n./v.",
+          "phonetic": "/ˈkɑnflɪkt/",
+          "meaning": "內心掙扎衝突；立場歧異矛盾（作名詞重音在前 /ˈkɑn-/；作動詞重音在後 /kənˈflɪkt/）",
+          "level": "B2 職場與心理核心",
+          "exampleEn": "Procrastinators constantly live with an internal conflict between present comfort and long-term regret.",
+          "exampleZh": "拖延者長期活在眼前安逸與長遠懊悔之間的內心「衝突」。"
+        }
+      ]
     },
     {
+      "id": 94,
       "start": 388,
       "end": 391.9,
       "en": "And for the procrastinator, that conflict tends to end a certain way every time.",
       "zh": "對拖延者來說，這種衝突每次都會以某種方式結束。",
+      "grammarNote": "💡 核心用字：「procrastinator」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
+        },
+        {
+          "word": "conflict",
+          "lemma": "conflict",
+          "pos": "n./v.",
+          "phonetic": "/ˈkɑnflɪkt/",
+          "meaning": "內心掙扎衝突；立場歧異矛盾（作名詞重音在前 /ˈkɑn-/；作動詞重音在後 /kənˈflɪkt/）",
+          "level": "B2 職場與心理核心",
+          "exampleEn": "Procrastinators constantly live with an internal conflict between present comfort and long-term regret.",
+          "exampleZh": "拖延者長期活在眼前安逸與長遠懊悔之間的內心「衝突」。"
         }
-      ],
-      "id": 94,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastinator (n. 拖延症患者、習慣拖延的人)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 95,
       "start": 391.9,
       "end": 400,
       "en": "Leaving him spending a lot of time in this orange zone, an easy and fun place that's entirely out of the Makes Sense circle.",
       "zh": "讓他在這個橙色區域度過了很多時間，這是一個簡單而有趣的地方，完全超越了「有意義」圈子。",
-      "keywords": [],
-      "id": 95,
-      "grammarNote": "🔊 連音跟讀：注意句中「a lot of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🎯 片語搭配：「Makes Sense」意為「合乎邏輯、有道理、講得通」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「out of」在美式口語中常拍音連讀作 /ˈaʊɾəv/",
+      "keywords": [
+        {
+          "word": "Makes Sense",
+          "lemma": "make sense",
+          "pos": "phr.",
+          "phonetic": "/meɪk sɛns/",
+          "meaning": "合乎邏輯、有道理、講得通（It makes sense to + V 表示「做⋯才合理」）",
+          "level": "口語必備高頻片語",
+          "exampleEn": "Sometimes it makes far more sense to spend time on hard, foundational work than on distractions.",
+          "exampleZh": "有時把時間花在困難但打基礎的事上，遠比沉浸於即時享樂更有意義。"
+        }
+      ]
     },
     {
+      "id": 96,
       "start": 400,
       "end": 402.3,
       "en": "I call it the Dark Playground.",
       "zh": "我稱之為黑暗遊樂場。",
-      "keywords": [],
-      "id": 96,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 97,
       "start": 403.9,
       "end": 410.3,
       "en": "Now, the Dark Playground is a place that all of you procrastinators out there know very well.",
       "zh": "現在，黑暗遊樂場是你們所有拖延者都非常熟悉的地方。",
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標 ｜ 🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
       "keywords": [
         {
           "word": "procrastinators",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 97,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」；🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 98,
       "start": 410.9,
       "end": 416,
       "en": "It's where leisure activities happen at times when leisure activities are not supposed to be happening.",
       "zh": "這是休閒活動在不該發生的時候發生的地方。",
-      "keywords": [],
-      "id": 98,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🔊 連音與弱讀：「supposed to」尾音 d 常與 t 同化合併，連讀為 /səˈpoʊstə/",
+      "keywords": []
     },
     {
+      "id": 99,
       "start": 416.4,
       "end": 420.8,
       "en": "The fun you have in the Dark Playground isn't actually fun, because it's completely unearned.",
       "zh": "你在黑暗遊樂場中獲得的樂趣其實並不有趣，因為它完全是不勞而獲的。",
-      "keywords": [],
-      "id": 99,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「unearned」（unearned adj.）在此表達「不勞而獲的、尚不配擁有的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "unearned",
+          "lemma": "unearned",
+          "pos": "adj.",
+          "phonetic": "/ʌnˈɝnd/",
+          "meaning": "不勞而獲的、尚不配擁有的（例如拖延症者在「黑暗遊樂場」偷來的放鬆時間其實毫無罪惡豁免權）",
+          "level": "C1 心理與道德詞彙",
+          "exampleEn": "Leisure time stolen before finishing critical work feels anxious because it is completely unearned.",
+          "exampleZh": "完成關鍵任務前偷來的休閒總讓人焦慮不安，因為那份放鬆是「心裡踏實感欠奉（不應得）的」。"
+        }
+      ]
     },
     {
+      "id": 100,
       "start": 420.8,
       "end": 426.2,
       "en": "And the air is filled with guilt, dread, anxiety, self-hatred -- all of those good procrastinator feelings.",
       "zh": "空氣中充滿了罪惡感、恐懼、焦慮、自我憎恨——所有這些都是拖延者的良好感受。",
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
       "keywords": [
         {
-          "word": "procrastinator",
-          "lemma": "procrastinator",
+          "word": "dread",
+          "lemma": "dread",
+          "pos": "n./v.",
+          "phonetic": "/drɛd/",
+          "meaning": "極度畏懼、漫長的不安預感（比 fear 更側重「明知某件事要來卻一直隱隱發愁的壓力」）",
+          "level": "C1 深層心理名詞",
+          "exampleEn": "The air in the dark playground is thick with unspoken guilt, dread, and self-criticism.",
+          "exampleZh": "黑暗遊樂場的空氣裡瀰漫著無聲的罪惡感、「焦慮畏懼」與自我否定。"
+        },
+        {
+          "word": "anxiety",
+          "lemma": "anxiety",
           "pos": "n.",
-          "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
-          "level": "C1 心理與行為字彙",
-          "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "phonetic": "/æŋˈzaɪəti/",
+          "meaning": "焦慮、緊張不安（形容詞為 anxious，注意發音與「急切/擔憂」兩重語意）",
+          "level": "B2 心理健康高頻字",
+          "exampleEn": "Hidden career regrets create far deeper anxiety than short-term deadline stress ever does.",
+          "exampleZh": "無期限的人生遺憾所帶來的「焦慮」，遠比有明確截止日的短期壓力深層得多。"
         }
-      ],
-      "id": 100,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 101,
       "start": 426.7,
       "end": 430.2,
       "en": "And the question is, in this situation, with the Monkey behind the wheel.",
       "zh": "問題是，在這種情況下，由猴子駕駛。",
-      "keywords": [],
-      "id": 101,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 102,
       "start": 430.2,
       "end": 437.1,
       "en": "How does the procrastinator ever get himself over here to this blue zone, a less pleasant place, but where really important things happen?",
       "zh": "拖延者如何讓自己來到這個藍色區域，一個不太令人愉快的地方，但真正重要的事情發生的地方？",
+      "grammarNote": "💡 核心用字：「procrastinator」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 102,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastinator (n. 拖延症患者、習慣拖延的人)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 103,
       "start": 437.1,
       "end": 445.4,
       "en": "Well, turns out the procrastinator has a guardian angel, someone who's always looking down on him and watching over him.",
       "zh": "嗯，事實證明，拖延者有一個守護天使，一個總是瞧不起他、守護著他的人。",
+      "grammarNote": "🎯 片語搭配：「turns out」意為「結果卻是⋯、後來證明是⋯」，建議整組打包記憶套用 ｜ 💬 口語轉折：句首「Well」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "turns out",
@@ -1183,389 +1314,444 @@
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 103,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「turn out (to be)」（結果卻是⋯、後來證明是⋯），建議整組打包記憶，口說時直接套用；💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 104,
       "start": 445.4,
       "end": 449,
       "en": "In his darkest moments -- someone called the Panic Monster.",
       "zh": "在他最黑暗的時刻－有人稱之為恐慌怪物。",
-      "keywords": [],
-      "id": 104,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 105,
       "start": 454.4,
       "end": 459.3,
       "en": "Now, the Panic Monster is dormant most of the time.",
       "zh": "現在，恐慌怪物大部分時間都處於休眠狀態。",
-      "keywords": [],
-      "id": 105,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」；🔊 連音跟讀：注意句中「most of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標 ｜ 🔊 連音技巧：「most of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": [
+        {
+          "word": "dormant",
+          "lemma": "dormant",
+          "pos": "adj.",
+          "phonetic": "/ˈdɔrmənt/",
+          "meaning": "休眠中的、暫時蟄伏不動的（源自拉丁文 dormire「睡覺」，可形容火山休眠或大腦裡平時沉睡的警覺系統）",
+          "level": "C1 進階高雅形容詞",
+          "exampleEn": "The panic monster stays dormant most of the year until a hard deadline suddenly looms.",
+          "exampleZh": "恐慌怪獸一年中多數時候都處於「休眠」狀態，直到緊迫期限逼近才醒來。"
+        }
+      ]
     },
     {
+      "id": 106,
       "start": 459.3,
       "end": 465.2,
       "en": "But he suddenly wakes up anytime a deadline gets too close or there's danger of public embarrassment.",
       "zh": "但每當截止日期太近或有公眾尷尬的危險時，他就會突然醒來。",
-      "keywords": [],
-      "id": 106,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadline」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadline",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 107,
       "start": 465.3,
       "end": 467.8,
       "en": "A career disaster or some other scary consequence.",
       "zh": "職業災難或其他一些可怕的後果。",
-      "keywords": [],
-      "id": 107,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 108,
       "start": 467.8,
       "end": 472,
       "en": "And importantly, he's the only thing the Monkey is terrified of.",
       "zh": "重要的是，他是猴子唯一害怕的東西。",
-      "keywords": [],
-      "id": 108,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「terrified」（terrified adj.）在此表達「驚恐萬分的、嚇呆的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "terrified",
+          "lemma": "terrified",
+          "pos": "adj.",
+          "phonetic": "/ˈtɛrəˌfaɪd/",
+          "meaning": "驚恐萬分的、嚇呆的（程度遠強於 scared / afraid，常搭配 be terrified of）",
+          "level": "B2 強烈恐懼形容詞",
+          "exampleEn": "Even the instant-gratification monkey is completely terrified of the panic monster.",
+          "exampleZh": "就連即時享樂猴，也對恐慌怪獸「驚恐萬分」。"
+        }
+      ]
     },
     {
+      "id": 109,
       "start": 472,
       "end": 479.8,
       "en": "Now, he became very relevant in my life pretty recently, because the people of TED reached out to me about six months ago.",
       "zh": "現在，他最近在我的生活中變得非常重要，因為大約六個月前 TED 的人聯繫了我。",
-      "keywords": [],
-      "id": 109,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": [
+        {
+          "word": "relevant",
+          "lemma": "relevant",
+          "pos": "adj.",
+          "phonetic": "/ˈrɛləvənt/",
+          "meaning": "切題的、有實質關聯的（名詞 relevance，反義 irrelevant 表「無關緊要的」）",
+          "level": "B2 職場討論高頻字",
+          "exampleEn": "The model learns to keep positive weights on relevant pixels and ignore irrelevant background.",
+          "exampleZh": "模型會學會在「關鍵相關」的像素上保留正權重，並忽略無關的背景。"
+        }
+      ]
     },
     {
+      "id": 110,
       "start": 479.9,
       "end": 481.9,
       "en": "And invited me to do a TED Talk.",
       "zh": "並邀請我做一場 TED 演講。",
-      "keywords": [],
-      "id": 110,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 111,
       "start": 487.1,
       "end": 489,
       "en": "Now, of course, I said yes.",
       "zh": "現在，我當然答應了。",
-      "keywords": [],
-      "id": 111,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 112,
       "start": 489,
       "end": 492.8,
       "en": "It's always been a dream of mine to have done a TED Talk in the past.",
       "zh": "過去我一直夢想能做一次 TED 演講。",
-      "keywords": [],
-      "id": 112,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 113,
       "start": 504.2,
       "end": 509.5,
       "en": "But in the middle of all this excitement, the Rational Decision-Maker seemed to have something else on his mind.",
       "zh": "但在這一切興奮之中，理性決策者似乎有別的想法。",
+      "grammarNote": "💡 核心用字：「Rational」（rational adj.）在此表達「理性的、合理的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "Rational",
           "lemma": "rational",
           "pos": "adj.",
           "phonetic": "/ˈræʃənəl/",
-          "meaning": "理性的、合理的（具備邏輯規劃與長遠判斷能力的；反義詞為 irrational「非理性的」）",
+          "meaning": "理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）",
           "level": "B2 邏輯與思辨核心",
           "exampleEn": "A rational decision-maker evaluates long-term impact rather than reacting to immediate impulses.",
-          "exampleZh": "理性的決策者會評估長期影響，而非受眼前的衝動左右。"
+          "exampleZh": "「理性」的決策者會評估長期影響，而非受眼前的衝動左右。"
         }
-      ],
-      "id": 113,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「rational (adj. 理性的、合理的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 114,
       "start": 509.5,
       "end": 512.1,
       "en": "He was saying, \"Are we clear on what we just accepted?",
       "zh": "他說：「我們清楚我們剛剛接受的是什麼嗎？",
-      "keywords": [],
-      "id": 114,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 115,
       "start": 512.1,
       "end": 515.3,
       "en": "Do we get what's going to be now happening one day in the future?",
       "zh": "我們知道未來某一天會發生什麼事嗎？",
-      "keywords": [],
-      "id": 115,
-      "grammarNote": "🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 116,
       "start": 515.4,
       "end": 517.6,
       "en": "We need to sit down and work on this right now.\"",
       "zh": "我們現在需要坐下來解決這個問題。 」",
-      "keywords": [],
-      "id": 116,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 117,
       "start": 517.7,
       "end": 520.9,
       "en": "And the Monkey said, \"Totally agree, but let's just open Google Earth.",
       "zh": "猴子說：「完全同意，但我們打開 Google 地球吧。",
-      "keywords": [],
-      "id": 117,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 118,
       "start": 521,
       "end": 524.1,
       "en": "And zoom in to the bottom of India, like 200 feet above the ground.",
       "zh": "放大到印度底部，距離地面 200 英尺。",
-      "keywords": [],
-      "id": 118,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 119,
       "start": 524.1,
       "end": 527.8,
       "en": "And scroll up for two and a half hours til we get to the top of the country.",
       "zh": "向上滾動兩個半小時，直到我們到達該國的頂部。",
-      "keywords": [],
-      "id": 119,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 120,
       "start": 527.8,
       "end": 529.8,
       "en": "So we can get a better feel for India.\"",
       "zh": "這樣我們就能更了解印度。 」",
-      "keywords": [],
-      "id": 120,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 121,
       "start": 535.1,
       "end": 536.6,
       "en": "So that's what we did that day.",
       "zh": "這就是我們那天所做的。",
-      "keywords": [],
-      "id": 121,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 122,
       "start": 540.6,
       "end": 547.6,
       "en": "As six months turned into four and then two and then one, the people of TED decided to release the speakers.",
       "zh": "隨著六個月變成了四個月，然後是兩個月，然後是一年，TED 的人們決定釋放揚聲器。",
-      "keywords": [],
-      "id": 122,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 123,
       "start": 547.6,
       "end": 551.6,
       "en": "And I opened up the website, and there was my face staring right back at me.",
       "zh": "我打開了網站，我的臉正盯著我。",
-      "keywords": [],
-      "id": 123,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 124,
       "start": 551.7,
       "end": 553.3,
       "en": "And guess who woke up?",
       "zh": "猜猜誰醒了？",
-      "keywords": [],
-      "id": 124,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 125,
       "start": 557.4,
       "end": 562.6,
       "en": "So the Panic Monster starts losing his mind, and a few seconds later, the whole system's in mayhem.",
       "zh": "所以恐慌怪物開始失去理智，幾秒鐘後，整個系統陷入混亂。",
-      "keywords": [],
-      "id": 125,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 126,
       "start": 567.5,
       "end": 571.8,
       "en": "And the Monkey -- remember, he's terrified of the Panic Monster -- boom, he's up the tree!",
       "zh": "還有猴子──記住，他害怕恐慌怪物──砰，他爬上了樹！",
-      "keywords": [],
-      "id": 126,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「terrified」（terrified adj.）在此表達「驚恐萬分的、嚇呆的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "terrified",
+          "lemma": "terrified",
+          "pos": "adj.",
+          "phonetic": "/ˈtɛrəˌfaɪd/",
+          "meaning": "驚恐萬分的、嚇呆的（程度遠強於 scared / afraid，常搭配 be terrified of）",
+          "level": "B2 強烈恐懼形容詞",
+          "exampleEn": "Even the instant-gratification monkey is completely terrified of the panic monster.",
+          "exampleZh": "就連即時享樂猴，也對恐慌怪獸「驚恐萬分」。"
+        }
+      ]
     },
     {
+      "id": 127,
       "start": 571.8,
       "end": 577.3,
       "en": "And finally, finally, the Rational Decision-Maker can take the wheel and I can start working on the talk.",
       "zh": "最後，最後，理性決策者可以掌舵，我可以開始演講了。",
+      "grammarNote": "💡 核心用字：「Rational」（rational adj.）在此表達「理性的、合理的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "Rational",
           "lemma": "rational",
           "pos": "adj.",
           "phonetic": "/ˈræʃənəl/",
-          "meaning": "理性的、合理的（具備邏輯規劃與長遠判斷能力的；反義詞為 irrational「非理性的」）",
+          "meaning": "理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）",
           "level": "B2 邏輯與思辨核心",
           "exampleEn": "A rational decision-maker evaluates long-term impact rather than reacting to immediate impulses.",
-          "exampleZh": "理性的決策者會評估長期影響，而非受眼前的衝動左右。"
+          "exampleZh": "「理性」的決策者會評估長期影響，而非受眼前的衝動左右。"
         }
-      ],
-      "id": 127,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「rational (adj. 理性的、合理的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 128,
       "start": 577.4,
       "end": 585.5,
       "en": "Now, the Panic Monster explains all kinds of pretty insane procrastinator behavior, like how someone like me could spend two weeks.",
       "zh": "現在，恐慌怪物解釋了各種相當瘋狂的拖延者行為，例如像我這樣的人如何度過兩週。",
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 128,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 129,
       "start": 585.5,
       "end": 592.2,
       "en": "Unable to start the opening sentence of a paper, and then miraculously find the unbelievable work ethic.",
       "zh": "無法開始一篇論文的開頭，然後奇蹟般地找到了令人難以置信的職業道德。",
-      "keywords": [],
-      "id": 129,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 130,
       "start": 592.2,
       "end": 595.3,
       "en": "To stay up all night and write eight pages.",
       "zh": "熬夜寫八頁。",
-      "keywords": [],
-      "id": 130,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 131,
       "start": 596.4,
       "end": 601.4,
       "en": "And this entire situation, with the three characters -- this is the procrastinator's system.",
       "zh": "整個情況，有三個特徵──這就是拖延者的系統。",
+      "grammarNote": "💡 核心用字：「procrastinator」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 131,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastinator (n. 拖延症患者、習慣拖延的人)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 132,
       "start": 602.1,
       "end": 605.5,
       "en": "It's not pretty, but in the end, it works.",
       "zh": "這並不漂亮，但最終還是有效的。",
-      "keywords": [],
-      "id": 132,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 133,
       "start": 605.5,
       "end": 609.6,
       "en": "This is what I decided to write about on the blog a couple of years ago.",
       "zh": "這是幾年前我決定在部落格上寫的內容。",
-      "keywords": [],
-      "id": 133,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 134,
       "start": 609.6,
       "end": 612.6,
       "en": "When I did, I was amazed by the response.",
       "zh": "當我這樣做時，我對反應感到驚訝。",
-      "keywords": [],
-      "id": 134,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 135,
       "start": 612.6,
       "end": 619.3,
       "en": "Literally thousands of emails came in, from all different kinds of people from all over the world, doing all different kinds of things.",
       "zh": "實際上，來自世界各地不同類型的人收到了數千封電子郵件，他們做了各種各樣的事情。",
-      "keywords": [],
-      "id": 135,
-      "grammarNote": "📐 句型解析：句中運用「, V-ing...」現在分詞構句，不需額外連接詞即可流暢描繪伴隨發生的動作或結果"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 136,
       "start": 619.4,
       "end": 624.7,
       "en": "These are people who were nurses, bankers, painters, engineers and lots and lots of PhD students.",
       "zh": "這些人是護士、銀行家、畫家、工程師和許許多多的博士生。",
-      "keywords": [],
-      "id": 136,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 137,
       "start": 626.7,
       "end": 631,
       "en": "And they were all writing, saying the same thing: \"I have this problem too.\"",
       "zh": "他們都在寫信，說同樣的話：“我也有這個問題。”",
-      "keywords": [],
-      "id": 137,
-      "grammarNote": "📐 句型解析：句中運用「, V-ing...」現在分詞構句，不需額外連接詞即可流暢描繪伴隨發生的動作或結果"
+      "grammarNote": "📐 分詞構句：逗號後接「saying the same thing...」，省略連接詞直接帶出伴隨動作或補充結果",
+      "keywords": []
     },
     {
+      "id": 138,
       "start": 631,
       "end": 637,
       "en": "But what struck me was the contrast between the light tone of the post and the heaviness of these emails.",
       "zh": "但令我印象深刻的是貼文的輕鬆語氣和這些電子郵件的沉重之間的對比。",
-      "keywords": [],
-      "id": 138,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 強調句型：以名詞子句「But what struck me was...」作為主詞，把焦點資訊推向動詞後方強調",
+      "keywords": []
     },
     {
+      "id": 139,
       "start": 637,
       "end": 644.9,
       "en": "These people were writing with intense frustration about what procrastination had done to their lives, about what this Monkey had done to them.",
       "zh": "這些人帶著強烈的挫折感寫下了拖延症對他們的生活造成的影響，以及這隻猴子對他們所做的事情。",
+      "grammarNote": "💡 核心用字：「frustration」（frustration n.）在此表達「挫折感、沮喪挫敗」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "frustration",
           "lemma": "frustration",
           "pos": "n.",
           "phonetic": "/frʌˈstreɪʃən/",
-          "meaning": "挫折感、沮喪（Josh Kaufman 提出阻礙大人學新技能的最大障礙不是智力，而是初期的 frustration barrier「挫折屏障」）",
+          "meaning": "挫折感、沮喪挫敗（名詞對比形容詞 frustrated「人感到受挫」與 frustrating「事情令人挫敗」）",
           "level": "B2 心理與學習高頻",
           "exampleEn": "The biggest obstacle to rapid skill acquisition isn't intellectual—it's the emotional frustration barrier.",
-          "exampleZh": "快速掌握技能的最大阻礙並非智力問題，而是情緒上的「挫折屏障」。"
+          "exampleZh": "快速掌握技能的最大阻礙並非智力問題，而是情緒上的「挫折感」屏障。"
         },
         {
           "word": "procrastination",
@@ -1575,46 +1761,46 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 139,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「frustration (n. 挫折感、沮喪)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 140,
       "start": 646.9,
       "end": 653,
       "en": "And I thought about this, and I said, well, if the procrastinator's system works, then what's going on?",
       "zh": "我想到了這一點，我說，好吧，如果拖延者的系統有效，那麼會發生什麼？",
+      "grammarNote": "💡 核心用字：「procrastinator」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 140,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastinator (n. 拖延症患者、習慣拖延的人)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 141,
       "start": 653,
       "end": 655.5,
       "en": "Why are all of these people in such a dark place?",
       "zh": "為什麼這些人都在這麼黑暗的地方？",
-      "keywords": [],
-      "id": 141,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 142,
       "start": 655.5,
       "end": 658.8,
       "en": "Well, it turns out that there's two kinds of procrastination.",
       "zh": "嗯，事實證明拖延有兩種。",
+      "grammarNote": "🎯 片語搭配：「turns out」意為「結果卻是⋯、後來證明是⋯」，建議整組打包記憶套用 ｜ 💬 口語轉折：句首「Well」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "turns out",
@@ -1634,27 +1820,48 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 142,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「turn out (to be)」（結果卻是⋯、後來證明是⋯），建議整組打包記憶，口說時直接套用；💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      ]
     },
     {
+      "id": 143,
       "start": 660,
       "end": 664,
       "en": "Everything I've talked about today, the examples I've given, they all have deadlines.",
       "zh": "我今天談到的所有內容，我給的例子，它們都有截止日期。",
-      "keywords": [],
-      "id": 143,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadlines」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadlines",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 144,
       "start": 664,
       "end": 670.2,
       "en": "And when there's deadlines, the effects of procrastination are contained to the short term because the Panic Monster gets involved.",
       "zh": "當有最後期限時，拖延的影響會被限制在短期內，因為恐慌怪物會介入。",
+      "grammarNote": "💡 核心用字：「deadlines」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
+        {
+          "word": "deadlines",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        },
         {
           "word": "procrastination",
           "lemma": "procrastination",
@@ -1663,17 +1870,17 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 144,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastination (n. 拖延、拖延症)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 145,
       "start": 670.2,
       "end": 674.8,
       "en": "But there's a second kind of procrastination that happens in situations when there is no deadline.",
       "zh": "但第二種拖延發生在沒有最後期限的情況下。",
+      "grammarNote": "🔊 連音與弱讀：「kind of」在自然對話常連讀縮約為 kinda /ˈkaɪndə/",
       "keywords": [
         {
           "word": "procrastination",
@@ -1683,100 +1890,143 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
+        },
+        {
+          "word": "deadline",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
         }
-      ],
-      "id": 145,
-      "grammarNote": "🔊 連音跟讀：注意句中「kind of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 146,
       "start": 674.8,
       "end": 679.9,
       "en": "So if you wanted a career where you're a self-starter -- something in the arts, something entrepreneurial --.",
       "zh": "所以，如果你想要一份能夠自我啟動的職業——藝術方面的，創業方面的——。",
-      "keywords": [],
-      "id": 146,
-      "grammarNote": "📐 句型解析：句中運用「, V-ing...」現在分詞構句，不需額外連接詞即可流暢描繪伴隨發生的動作或結果"
+      "grammarNote": "📐 分詞構句：逗號後接「something entrepreneurial --...」，省略連接詞直接帶出伴隨動作或補充結果",
+      "keywords": []
     },
     {
+      "id": 147,
       "start": 680,
       "end": 685.8,
       "en": "There's no deadlines on those things at first, because nothing's happening, not until you've gone out and done the hard work.",
       "zh": "這些事情一開始沒有最後期限，因為在你出去完成艱苦的工作之前什麼也沒有發生。",
-      "keywords": [],
-      "id": 147,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadlines」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadlines",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 148,
       "start": 685.8,
       "end": 687.4,
       "en": "To get momentum, get things going.",
       "zh": "為了獲得動力，讓事情繼續下去。",
-      "keywords": [],
-      "id": 148,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「momentum」（momentum n.）在此表達「動能、發展氣勢、推進力」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "momentum",
+          "lemma": "momentum",
+          "pos": "n.",
+          "phonetic": "/moʊˈmɛntəm/",
+          "meaning": "動能、發展氣勢、推進力（常見搭配：gain / build momentum 累積動能、keep the momentum 延續氣勢）",
+          "level": "B2 職場與物理常用字",
+          "exampleEn": "Shipping small, weekly wins keeps team momentum strong throughout a demanding quarter.",
+          "exampleZh": "每週交付具體的小成果，能讓團隊在充滿挑戰的一季中維持強勁「推進動能」。"
+        }
+      ]
     },
     {
+      "id": 149,
       "start": 687.4,
       "end": 692.1,
       "en": "There's also all kinds of important things outside of your career that don't involve any deadlines.",
       "zh": "在你的職業生涯之外，還有各種不涉及任何截止日期的重要事情。",
-      "keywords": [],
-      "id": 149,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「deadlines」（deadline n.）在此表達「最終截止期限」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "deadlines",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 150,
       "start": 692.2,
       "end": 696.9,
       "en": "Like seeing your family or exercising and taking care of your health, working on your relationship.",
       "zh": "例如探望家人、運動、照顧健康、處理人際關係。",
-      "keywords": [],
-      "id": 150,
-      "grammarNote": "📐 句型解析：句中運用「, V-ing...」現在分詞構句，不需額外連接詞即可流暢描繪伴隨發生的動作或結果"
+      "grammarNote": "📐 分詞構句：逗號後接「working on your relationship...」，省略連接詞直接帶出伴隨動作或補充結果",
+      "keywords": []
     },
     {
+      "id": 151,
       "start": 696.9,
       "end": 699.6,
       "en": "Or getting out of a relationship that isn't working.",
       "zh": "或擺脫一段不起作用的關係。",
-      "keywords": [],
-      "id": 151,
-      "grammarNote": "🔊 連音跟讀：注意句中「out of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「out of」在美式口語中常拍音連讀作 /ˈaʊɾəv/",
+      "keywords": []
     },
     {
+      "id": 152,
       "start": 699.6,
       "end": 706.6,
       "en": "Now if the procrastinator's only mechanism of doing these hard things is the Panic Monster, that's a problem.",
       "zh": "現在，如果拖延者做這些困難事情的唯一機制是恐慌怪物，那就是一個問題。",
+      "grammarNote": "💡 核心用字：「procrastinator」（procrastinator n.）在此表達「拖延症患者、習慣拖延的人」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastinator",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 152,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastinator (n. 拖延症患者、習慣拖延的人)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 153,
       "start": 706.7,
       "end": 711.1,
       "en": "Because in all of these non-deadline situations, the Panic Monster doesn't show up.",
       "zh": "因為在所有這些非最後期限的情況下，恐慌怪物都不會出現。",
-      "keywords": [],
-      "id": 153,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 154,
       "start": 711.1,
       "end": 717.1,
       "en": "He has nothing to wake up for, so the effects of procrastination, they're not contained; they just extend outward forever.",
       "zh": "他沒有什麼值得醒來的，所以拖延的影響就沒有被遏制；它們只是永遠向外延伸。",
+      "grammarNote": "💡 核心用字：「procrastination」（procrastination n.）在此表達「拖延、拖延症」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastination",
@@ -1786,17 +2036,17 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 154,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastination (n. 拖延、拖延症)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 155,
       "start": 718,
       "end": 723.8,
       "en": "And it's this long-term kind of procrastination that's much less visible and much less talked about.",
       "zh": "而這種長期的拖延卻不太明顯，也很少被談論。",
+      "grammarNote": "🔊 連音與弱讀：「kind of」在自然對話常連讀縮約為 kinda /ˈkaɪndə/",
       "keywords": [
         {
           "word": "procrastination",
@@ -1806,62 +2056,62 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         }
-      ],
-      "id": 155,
-      "grammarNote": "🔊 連音跟讀：注意句中「kind of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 156,
       "start": 723.8,
       "end": 726.7,
       "en": "Than the funnier, short-term deadline-based kind.",
       "zh": "比更有趣的、基於短期截止日期的類型。",
-      "keywords": [],
-      "id": 156,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 157,
       "start": 726.8,
       "end": 729.9,
       "en": "It's usually suffered quietly and privately.",
       "zh": "它通常是悄悄地、私下遭受的。",
-      "keywords": [],
-      "id": 157,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 158,
       "start": 730.8,
       "end": 735.7,
       "en": "And it can be the source of a huge amount of long-term unhappiness, and regrets.",
       "zh": "這可能是大量長期不快樂和遺憾的根源。",
-      "keywords": [],
-      "id": 158,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 159,
       "start": 736.6,
       "end": 742,
       "en": "And I thought, that's why those people are emailing, and that's why they're in such a bad place.",
       "zh": "我想，這就是那些人發電子郵件的原因，也是他們處境如此糟糕的原因。",
-      "keywords": [],
-      "id": 159,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 160,
       "start": 742,
       "end": 744.7,
       "en": "It's not that they're cramming for some project.",
       "zh": "這並不是說他們為了某個專案而臨時抱佛腳。",
-      "keywords": [],
-      "id": 160,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 161,
       "start": 744.8,
       "end": 750.3,
       "en": "It's that long-term procrastination has made them feel like a spectator, at times, in their own lives.",
       "zh": "長期的拖延讓他們有時覺得自己是自己生命中的旁觀者。",
+      "grammarNote": "💡 核心用字：「procrastination」（procrastination n.）在此表達「拖延、拖延症」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "procrastination",
@@ -1871,303 +2121,323 @@
           "meaning": "拖延、拖延症（明知某事重要卻一再延後執行的行為模式）",
           "level": "B2 職場與心理核心",
           "exampleEn": "Long-term procrastination often stems from fear of failure rather than simple laziness.",
-          "exampleZh": "長期的拖延往往源於對失敗的恐懼，而非單純的懶惰。"
+          "exampleZh": "長期的「拖延」往往源於對失敗的恐懼，而非單純的懶惰。"
         },
         {
           "word": "spectator",
           "lemma": "spectator",
           "pos": "n.",
           "phonetic": "/ˈspɛkteɪtɚ/",
-          "meaning": "旁觀者、觀眾（字根 spect「看」；演講中常用來比喻只在一旁觀看自己人生流逝、卻未主動採取行動的人）",
+          "meaning": "旁觀者、現場觀眾（字根 spect「看」；演講常用來比喻只在一旁看著自己人生流逝而不作為的人）",
           "level": "B2 核心字彙",
           "exampleEn": "Don't become a passive spectator of your own ambitions while the years slip by.",
-          "exampleZh": "別在歲月流逝時，成了自己人生抱負的被動旁觀者。"
+          "exampleZh": "別在歲月流逝時，成了自己人生抱負的被動「旁觀者」。"
         }
-      ],
-      "id": 161,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「procrastination (n. 拖延、拖延症)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 162,
       "start": 750.6,
       "end": 756.7,
       "en": "The frustration is not that they couldn't achieve their dreams; it's that they weren't even able to start chasing them.",
       "zh": "挫折並不是他們無法實現自己的夢想，而是他們無法實現自己的夢想。而是他們根本就沒有能力去追趕他們。",
+      "grammarNote": "💡 核心用字：「frustration」（frustration n.）在此表達「挫折感、沮喪挫敗」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "frustration",
           "lemma": "frustration",
           "pos": "n.",
           "phonetic": "/frʌˈstreɪʃən/",
-          "meaning": "挫折感、沮喪（Josh Kaufman 提出阻礙大人學新技能的最大障礙不是智力，而是初期的 frustration barrier「挫折屏障」）",
+          "meaning": "挫折感、沮喪挫敗（名詞對比形容詞 frustrated「人感到受挫」與 frustrating「事情令人挫敗」）",
           "level": "B2 心理與學習高頻",
           "exampleEn": "The biggest obstacle to rapid skill acquisition isn't intellectual—it's the emotional frustration barrier.",
-          "exampleZh": "快速掌握技能的最大阻礙並非智力問題，而是情緒上的「挫折屏障」。"
+          "exampleZh": "快速掌握技能的最大阻礙並非智力問題，而是情緒上的「挫折感」屏障。"
         }
-      ],
-      "id": 162,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「frustration (n. 挫折感、沮喪)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 163,
       "start": 756.7,
       "end": 760.9,
       "en": "So I read these emails and I had a little bit of an epiphany --.",
       "zh": "所以我讀了這些電子郵件，我有了一點頓悟－－。",
+      "grammarNote": "💡 核心用字：「epiphany」（epiphany n.）在此表達「頓悟、醍醐灌頂的靈光乍現」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "epiphany",
           "lemma": "epiphany",
           "pos": "n.",
           "phonetic": "/ɪˈpɪfəni/",
-          "meaning": "頓悟、醍醐灌頂的靈光乍現（突然看清某個深刻真相或找到關鍵解答的瞬間）",
+          "meaning": "頓悟、醍醐灌頂的靈光乍現（突然看清深刻真相或找到關鍵解答的瞬間）",
           "level": "C2 進階亮點字彙",
           "exampleEn": "Viewing the life calendar triggered an epiphany about how precious each remaining week truly is.",
-          "exampleZh": "看到那張人生週曆的瞬間，帶來了一場醍醐灌頂的頓悟，讓人意識到剩下的每一週有多珍貴。"
+          "exampleZh": "看到人生週曆的那一瞬間帶來了一場「頓悟」，讓人意識到剩下的每一週有多珍貴。"
         }
-      ],
-      "id": 163,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「epiphany (n. 頓悟、醍醐灌頂的靈光乍現)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 164,
       "start": 762.2,
       "end": 765.6,
       "en": "That I don't think non-procrastinators exist.",
       "zh": "我認為不拖延者不存在。",
-      "keywords": [],
-      "id": 164,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 165,
       "start": 766,
       "end": 769.2,
       "en": "That's right -- I think all of you are procrastinators.",
       "zh": "是的──我認為你們都是拖延者。",
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
       "keywords": [
         {
           "word": "procrastinators",
           "lemma": "procrastinator",
           "pos": "n.",
           "phonetic": "/prəˈkræstəˌneɪtɚ/",
-          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）",
+          "meaning": "拖延症患者、習慣拖延的人（動詞 procrastinate + -or「執行動作的人」）",
           "level": "C1 心理與行為字彙",
           "exampleEn": "Inside the mind of a master procrastinator, an instant-gratification monkey frequently takes the wheel.",
-          "exampleZh": "在重度拖延症患者的大腦裡，一隻「即時享樂猴」經常搶走方向盤。"
+          "exampleZh": "在重度「拖延症患者」的大腦裡，一隻即時享樂猴經常搶走方向盤。"
         }
-      ],
-      "id": 165,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 166,
       "start": 769.9,
       "end": 773.2,
       "en": "Now, you might not all be a mess, like some of us.",
       "zh": "現在，你們可能不會像我們中的一些人那樣一團糟。",
-      "keywords": [],
-      "id": 166,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」；🔊 連音跟讀：注意句中「some of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標 ｜ 🔊 連音技巧：「some of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 167,
       "start": 774.8,
       "end": 782.5,
       "en": "And some of you may have a healthy relationship with deadlines, but remember: the Monkey's sneakiest trick is when the deadlines aren't there.",
       "zh": "你們中的一些人可能與截止日期有著良好的關係，但請記住：猴子最狡猾的伎倆是在截止日期不存在的時候。",
-      "keywords": [],
-      "id": 167,
-      "grammarNote": "🔊 連音跟讀：注意句中「some of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「some of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": [
+        {
+          "word": "deadlines",
+          "lemma": "deadline",
+          "pos": "n.",
+          "phonetic": "/ˈdɛdˌlaɪn/",
+          "meaning": "最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）",
+          "level": "B2 職場學習核心",
+          "exampleEn": "Procrastination works very differently when there is no external deadline driving urgency.",
+          "exampleZh": "當沒有外部「截止期限」推動急迫感時，拖延症的運作方式截然不同。"
+        }
+      ]
     },
     {
+      "id": 168,
       "start": 783.3,
       "end": 785.3,
       "en": "Now, I want to show you one last thing.",
       "zh": "現在，我想向您展示最後一件事。",
-      "keywords": [],
-      "id": 168,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」；🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "💬 口語轉折：句首「Now」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標 ｜ 🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 169,
       "start": 785.3,
       "end": 787.7,
       "en": "I call this a Life Calendar.",
       "zh": "我稱之為人生日曆。",
-      "keywords": [],
-      "id": 169,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 170,
       "start": 788.4,
       "end": 792.6,
       "en": "That's one box for every week of a 90-year life.",
       "zh": "這相當於 90 歲人生中每週一盒。",
-      "keywords": [],
-      "id": 170,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 171,
       "start": 793.4,
       "end": 797.9,
       "en": "That's not that many boxes, especially since we've already used a bunch of those.",
       "zh": "這並不是很多盒子，特別是因為我們已經使用了很多這樣的盒子。",
-      "keywords": [],
-      "id": 171,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 172,
       "start": 798.6,
       "end": 803.7,
       "en": "So I think we need to all take a long, hard look at that calendar.",
       "zh": "所以我認為我們都需要仔細檢視這份日曆。",
-      "keywords": [],
-      "id": 172,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 173,
       "start": 805,
       "end": 811.4,
       "en": "We need to think about what we're really procrastinating on, because everyone is procrastinating on something in life.",
       "zh": "我們需要思考我們真正在拖延什麼，因為每個人都在生活中拖延某些事情。",
-      "keywords": [],
-      "id": 173,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「procrastinating」（procrastinate v.）在此表達「拖延、一再延宕」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "procrastinating",
+          "lemma": "procrastinate",
+          "pos": "v.",
+          "phonetic": "/proʊˈkræstəˌneɪt/",
+          "meaning": "拖延、一再延宕（源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」，口語對應 put off）",
+          "level": "B2/C1 心理與行為動詞",
+          "exampleEn": "People often procrastinate on ambiguous tasks not from laziness, but from fear of judgment.",
+          "exampleZh": "人們常在目標模糊的任務上「拖延」，並非因為懶惰，而是出於害怕被評價。"
+        }
+      ]
     },
     {
+      "id": 174,
       "start": 812.8,
       "end": 815.8,
       "en": "We need to stay aware of the Instant Gratification Monkey.",
       "zh": "我們需要時時警惕即時滿足猴。",
+      "grammarNote": "🎯 片語搭配：「Instant Gratification」意為「即時享樂、立即滿足感」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "Instant Gratification",
           "lemma": "instant gratification",
           "pos": "phr.",
           "phonetic": "/ˈɪnstənt ˌɡrætəfəˈkeɪʃən/",
-          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻能獲得快感的事，而逃避長期目標）",
+          "meaning": "即時享樂、立即滿足感（拖延症的核心誘因：大腦偏好眼前立刻獲得快感的事，而逃避長期目標）",
           "level": "C1 心理與行為詞組",
           "exampleEn": "Social media algorithms are engineered to hijack our desire for instant gratification.",
           "exampleZh": "社群媒體演算法的設計目的，就是綁架我們對「即時滿足感」的渴望。"
         }
-      ],
-      "id": 174,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「instant gratification」（即時享樂、立即滿足感），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 175,
       "start": 817.5,
       "end": 820,
       "en": "That's a job for all of us.",
       "zh": "這是我們所有人的工作。",
-      "keywords": [],
-      "id": 175,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 176,
       "start": 820.7,
       "end": 825.3,
       "en": "And because there's not that many boxes on there, it's a job that should probably start today.",
       "zh": "因為那裡沒有那麼多盒子，所以這項工作可能應該從今天開始。",
-      "keywords": [],
-      "id": 176,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 177,
       "start": 825.3,
       "end": 828.3,
       "en": "Well, maybe not today, but .",
       "zh": "嗯，也許不是今天，但是。",
-      "keywords": [],
-      "id": 177,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Well」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 178,
       "start": 830,
       "end": 831.1,
       "en": "You know.",
       "zh": "你知道。",
-      "keywords": [],
-      "id": 178,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「You know」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 179,
       "start": 831.6,
       "end": 832.7,
       "en": "Sometime soon.",
       "zh": "不久的將來。",
-      "keywords": [],
-      "id": 179,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 180,
       "start": 833.4,
       "end": 834.6,
       "en": "Thank you.",
       "zh": "謝謝。",
-      "keywords": [],
-      "id": 180,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     }
   ],
   "quiz": [
     {
-      "question": "At 80.2s in the video, which expression best completes: \"________, right?\"?",
-      "questionZh": "在影片 80.2 秒處，講者說：「沒什麼大不了的，對吧？」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 39.4s in the video, which expression best completes: \"I would have it all ready to go, but then, actually, the paper would ________, and then I would kind of do this.\"?",
+      "questionZh": "在影片 39.4 秒處，講者說：「我會把一切準備好，然後，實際上，論文會出現，然後我會這樣做。」，空格中應填入哪個道地字詞或片語？",
       "options": [
+        "come along",
         "No big deal",
-        "civil",
-        "not an option",
-        "all-nighters"
+        "hypothesis",
+        "conflict"
       ],
       "answer": 0,
-      "explanation": "原句為：「No big deal, right?」（沒什麼大不了的，對吧？）。家教解析：「no big deal (phr.)」意為「沒什麼大不了、小事一樁（演講中常用來展現幽默自謙，瞬間拉近與聽眾的距離）」。",
-      "relatedTimestamp": 80.2
+      "explanation": "原句為：「I would have it all ready to go, but then, actually, the paper would come along, and then I would kind of do this.」（我會把一切準備好，然後，實際上，論文會出現，然後我會這樣做。）。家教解析：「come along (phr.)」意為「出現、隨之到來（機會、挑戰或任務）；亦可指「進展順利」或「同行」」。",
+      "relatedTimestamp": 39.4
     },
     {
-      "question": "At 289.3s in the video, which expression best completes: \"\"All of that's going to take a while, so we're not going to really have room on the ________ for any work today.\"?",
-      "questionZh": "在影片 289.3 秒處，講者說：「「所有這些都需要一段時間，所以我們今天的日程安排不會真正有空間進行任何工作。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 252.4s in the video, which expression best completes: \"So the ________ Decision-Maker will make the rational decision to do something productive, but the Monkey doesn't like that plan.\"?",
+      "questionZh": "在影片 252.4 秒處，講者說：「所以理性決策者會做出理性的決定去做一些有生產力的事情，但猴子不喜歡這個計畫。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "No big deal",
-        "schedule",
-        "writer-blogger",
-        "carefully"
+        "Makes Sense",
+        "Rational",
+        "dormant",
+        "spectator"
       ],
       "answer": 1,
-      "explanation": "原句為：「\"All of that's going to take a while, so we're not going to really have room on the schedule for any work today.」（「所有這些都需要一段時間，所以我們今天的日程安排不會真正有空間進行任何工作。）。家教解析：「schedule (n./v.)」意為「時間表」。",
-      "relatedTimestamp": 289.3
+      "explanation": "原句為：「So the Rational Decision-Maker will make the rational decision to do something productive, but the Monkey doesn't like that plan.」（所以理性決策者會做出理性的決定去做一些有生產力的事情，但猴子不喜歡這個計畫。）。家教解析：「rational (adj.)」意為「理性的、合理的（具備長遠規劃與邏輯判斷力的；反義詞 irrational「非理性的」）」。",
+      "relatedTimestamp": 252.4
     },
     {
-      "question": "At 430.2s in the video, which expression best completes: \"How does the ________ ever get himself over here to this blue zone, a less pleasant place, but where really important things happen?\"?",
-      "questionZh": "在影片 430.2 秒處，講者說：「拖延者如何讓自己來到這個藍色區域，一個不太令人愉快的地方，但真正重要的事情發生的地方？」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 454.4s in the video, which expression best completes: \"Now, the Panic Monster is ________ most of the time.\"?",
+      "questionZh": "在影片 454.4 秒處，講者說：「現在，恐慌怪物大部分時間都處於休眠狀態。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "difference",
-        "writer-blogger",
-        "procrastinator",
-        "advanced"
+        "not an option",
+        "spread the work out",
+        "dormant",
+        "hypothesis"
       ],
       "answer": 2,
-      "explanation": "原句為：「How does the procrastinator ever get himself over here to this blue zone, a less pleasant place, but where really important things happen?」（拖延者如何讓自己來到這個藍色區域，一個不太令人愉快的地方，但真正重要的事情發生的地方？）。家教解析：「procrastinator (n.)」意為「拖延症患者、習慣拖延的人（動詞 procrastinate 源自拉丁文 pro-「往後推」+ crastinus「屬於明天的」）」。",
-      "relatedTimestamp": 430.2
+      "explanation": "原句為：「Now, the Panic Monster is dormant most of the time.」（現在，恐慌怪物大部分時間都處於休眠狀態。）。家教解析：「dormant (adj.)」意為「休眠中的、暫時蟄伏不動的（源自拉丁文 dormire「睡覺」，可形容火山休眠或大腦裡平時沉睡的警覺系統）」。",
+      "relatedTimestamp": 454.4
     },
     {
-      "question": "At 660.0s in the video, which expression best completes: \"Everything I've talked about today, the examples I've given, they all have ________.\"?",
-      "questionZh": "在影片 660.0 秒處，講者說：「我今天談到的所有內容，我給的例子，它們都有截止日期。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 664.0s in the video, which expression best completes: \"And when there's ________, the effects of procrastination are contained to the short term because the Panic Monster gets involved.\"?",
+      "questionZh": "在影片 664.0 秒處，講者說：「當有最後期限時，拖延的影響會被限制在短期內，因為恐慌怪物會介入。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "Playground",
-        "non-procrastinator",
-        "schedule",
+        "frustration",
+        "makes sense",
+        "dread",
         "deadlines"
       ],
       "answer": 3,
-      "explanation": "原句為：「Everything I've talked about today, the examples I've given, they all have deadlines.」（我今天談到的所有內容，我給的例子，它們都有截止日期。）。家教解析：「deadline (n./v.)」意為「截止日期（字首 de- 表「拆解、向下、移除」）」。",
-      "relatedTimestamp": 660
+      "explanation": "原句為：「And when there's deadlines, the effects of procrastination are contained to the short term because the Panic Monster gets involved.」（當有最後期限時，拖延的影響會被限制在短期內，因為恐慌怪物會介入。）。家教解析：「deadline (n.)」意為「最終截止期限（搭配動詞：meet a deadline 如期趕上、miss a deadline 逾期、tight deadline 時程緊迫）」。",
+      "relatedTimestamp": 664
     },
     {
-      "question": "At 742.0s in the video, which expression best completes: \"It's not that they're ________ for some project.\"?",
-      "questionZh": "在影片 742.0 秒處，講者說：「這並不是說他們為了某個專案而臨時抱佛腳。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 756.7s in the video, which expression best completes: \"So I read these emails and I had a little bit of an ________ --.\"?",
+      "questionZh": "在影片 756.7 秒處，講者說：「所以我讀了這些電子郵件，我有了一點頓悟－－。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "cramming",
-        "Instant Gratification",
-        "Decision-Maker",
-        "terrified"
+        "epiphany",
+        "dormant",
+        "momentum",
+        "come along"
       ],
       "answer": 0,
-      "explanation": "原句為：「It's not that they're cramming for some project.」（這並不是說他們為了某個專案而臨時抱佛腳。）。家教解析：「cramming (v./n.)」意為「臨時抱佛腳」。",
-      "relatedTimestamp": 742
+      "explanation": "原句為：「So I read these emails and I had a little bit of an epiphany --.」（所以我讀了這些電子郵件，我有了一點頓悟－－。）。家教解析：「epiphany (n.)」意為「頓悟、醍醐灌頂的靈光乍現（突然看清深刻真相或找到關鍵解答的瞬間）」。",
+      "relatedTimestamp": 756.7
     }
   ]
 }

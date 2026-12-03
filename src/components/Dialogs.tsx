@@ -121,6 +121,8 @@ export const NativeModalDialog: React.FC<NativeModalDialogProps> = ({
 /* 1. Word Popover Card Modal (即時浮動字卡) */
 interface WordCardModalProps {
   selected: { keyword: KeywordItem; sentence: SubtitleItem } | null;
+  loading?: boolean;
+  autoPausedNotice?: boolean;
   isSaved: boolean;
   onClose: () => void;
   onToggleSave: (kw: KeywordItem, sentence: SubtitleItem) => void;
@@ -128,6 +130,8 @@ interface WordCardModalProps {
 
 export const WordCardModal: React.FC<WordCardModalProps> = ({
   selected,
+  loading = false,
+  autoPausedNotice = false,
   isSaved,
   onClose,
   onToggleSave
@@ -157,125 +161,149 @@ export const WordCardModal: React.FC<WordCardModalProps> = ({
     >
       {selected && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <span
-                className={`text-2xl font-extrabold ${
-                  isPhrase
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-indigo-600 dark:text-indigo-400'
-                }`}
-              >
-                {selected.keyword.lemma}
-              </span>
-              <span
-                className={`text-xs font-bold px-2 py-0.5 rounded ${
-                  isPhrase
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300'
-                }`}
-              >
-                {isPhrase ? '道地片語 (phr.)' : selected.keyword.pos}
-              </span>
-              <span className="text-sm font-mono text-slate-500">
-                {selected.keyword.phonetic}
-              </span>
-              {selected.keyword.level && (
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
-                  {selected.keyword.level}
-                </span>
-              )}
+          {autoPausedNotice && (
+            <div className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-[11px] font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between">
+              <span>⏸ 已自動暫停影片播放 · 關閉字卡後自動繼續</span>
             </div>
+          )}
 
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => speak(selected.keyword.lemma, 0.9)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 cursor-pointer"
-              >
-                <Volume2 className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
-                發音
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleSave(selected.keyword, selected.sentence)}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                  isSaved
-                    ? 'bg-amber-500 text-white'
-                    : 'bg-indigo-600 text-white hover:bg-indigo-500'
+          {loading ? (
+            <div className="py-8 text-center space-y-2.5 text-slate-500">
+              <Sparkles className="w-6 h-6 mx-auto text-indigo-500 animate-spin" aria-hidden="true" />
+              <p className="text-xs font-medium">正在結合本句語境查詢家教解析⋯</p>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span
+                    className={`text-2xl font-extrabold ${
+                      isPhrase
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-indigo-600 dark:text-indigo-400'
+                    }`}
+                  >
+                    {selected.keyword.lemma}
+                  </span>
+                  <span
+                    className={`text-xs font-bold px-2 py-0.5 rounded ${
+                      isPhrase
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300'
+                    }`}
+                  >
+                    {isPhrase ? '道地片語 (phr.)' : selected.keyword.pos}
+                  </span>
+                  <span className="text-sm font-mono text-slate-500">
+                    {selected.keyword.phonetic}
+                  </span>
+                  {selected.keyword.level && (
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                      {selected.keyword.level}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => speak(selected.keyword.lemma, 0.9)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 cursor-pointer"
+                  >
+                    <Volume2 className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
+                    發音
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onToggleSave(selected.keyword, selected.sentence)}
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      isSaved
+                        ? 'bg-amber-500 text-white'
+                        : 'bg-indigo-600 text-white hover:bg-indigo-500'
+                    }`}
+                  >
+                    {isSaved ? (
+                      <>
+                        <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        已收入單字本
+                      </>
+                    ) : (
+                      <>
+                        <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                        加入單字本
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className={`p-3.5 rounded-xl border ${
+                  isPhrase
+                    ? 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200/70 dark:border-emerald-900/60'
+                    : 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200/70 dark:border-indigo-900/60'
                 }`}
               >
-                {isSaved ? (
-                  <>
-                    <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    已收入單字本
-                  </>
-                ) : (
-                  <>
-                    <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
-                    加入單字本
-                  </>
+                <p
+                  className={`text-xs font-semibold mb-1 ${
+                    isPhrase
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-indigo-600 dark:text-indigo-400'
+                  }`}
+                >
+                  👩‍🏫 線上家教語境精講（用法、字根與母語語感）：
+                </p>
+                <p className="text-[15px] font-bold leading-relaxed text-slate-900 dark:text-white">
+                  {selected.keyword.meaning}
+                </p>
+                {selected.keyword.collocation && (
+                  <p className="text-xs mt-1.5 font-medium text-indigo-700 dark:text-indigo-300">
+                    常用搭配：{selected.keyword.collocation}
+                  </p>
                 )}
-              </button>
-            </div>
-          </div>
+              </div>
 
-          <div
-            className={`p-3.5 rounded-xl border ${
-              isPhrase
-                ? 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200/70 dark:border-emerald-900/60'
-                : 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200/70 dark:border-indigo-900/60'
-            }`}
-          >
-            <p
-              className={`text-xs font-semibold mb-1 ${
-                isPhrase
-                  ? 'text-emerald-700 dark:text-emerald-400'
-                  : 'text-indigo-600 dark:text-indigo-400'
-              }`}
-            >
-              👩‍🏫 線上家教語境精講（用法、字根與母語語感）：
-            </p>
-            <p className="text-[15px] font-bold leading-relaxed text-slate-900 dark:text-white">
-              {selected.keyword.meaning}
-            </p>
-          </div>
+              <div className="space-y-1.5 text-xs">
+                <p className="font-semibold text-slate-500 dark:text-slate-400">
+                  影片原句
+                </p>
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
+                  <p className="font-medium text-slate-900 dark:text-slate-100">
+                    {selected.sentence.en}
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-400">{selected.sentence.zh}</p>
+                </div>
+              </div>
 
-          <div className="space-y-1.5 text-xs">
-            <p className="font-semibold text-slate-500 dark:text-slate-400">
-              影片原句
-            </p>
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
-              <p className="font-medium text-slate-900 dark:text-slate-100">
-                {selected.sentence.en}
-              </p>
-              <p className="text-slate-500 dark:text-slate-400">{selected.sentence.zh}</p>
-            </div>
-          </div>
-
-          <div className="space-y-1.5 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                🚀 AI 延伸職場／科技實用造句：
-              </span>
-              <button
-                type="button"
-                onClick={() => speak(selected.keyword.exampleEn, 0.95)}
-                className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-              >
-                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                朗讀例句
-              </button>
-            </div>
-            <div className="p-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 space-y-1">
-              <p className="font-semibold text-slate-900 dark:text-slate-100">
-                {selected.keyword.exampleEn}
-              </p>
-              <p className="text-slate-600 dark:text-slate-300">
-                {selected.keyword.exampleZh}
-              </p>
-            </div>
-          </div>
+              {selected.keyword.exampleEn && (
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      🚀 AI 延伸職場／科技實用造句：
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => speak(selected.keyword.exampleEn, 0.95)}
+                      className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      朗讀例句
+                    </button>
+                  </div>
+                  <div className="p-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 space-y-1">
+                    <p className="font-semibold text-slate-900 dark:text-slate-100">
+                      {selected.keyword.exampleEn}
+                    </p>
+                    {selected.keyword.exampleZh && (
+                      <p className="text-slate-600 dark:text-slate-300">
+                        {selected.keyword.exampleZh}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </div>
       )}
     </NativeModalDialog>
@@ -616,9 +644,12 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
             rows={4}
             value={customText}
             onChange={(e) => setCustomText(e.target.value)}
-            placeholder="貼上任意英文演講稿、會議記錄或含 [00:12] 時間戳的字幕，系統將自動完成智慧斷句與雙語單字解析⋯"
+            placeholder="支援直接複製貼上 YouTube『顯示轉錄稿』內容（含 0:00 換行時間戳）、SRT/VTT 字幕或任意英文逐字稿，100% 精準時間軸同步！"
             className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
           />
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            💡 小撇步：在任意 YouTube 影片下方點擊「⋯更多」→「顯示轉錄稿」，全選複製並貼到此處即可零誤差對齊原音！
+          </p>
           <button
             type="button"
             disabled={customText.trim().length < 12}

@@ -5,6 +5,7 @@ interface InlineKeywordHighlighterProps {
   sentence: SubtitleItem;
   savedWordSet: Set<string>;
   onSelectKeyword: (keyword: KeywordItem, sentence: SubtitleItem) => void;
+  onLookupAnyWord?: (word: string, sentence: SubtitleItem) => void;
   darkOverlay?: boolean;
 }
 
@@ -12,26 +13,64 @@ function escapeRegExp(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function stripBriefMeaning(meaning: string) {
+  return (meaning || '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .split(/[；;]/)[0]
+    .trim();
+}
+
 export const InlineKeywordHighlighter: React.FC<InlineKeywordHighlighterProps> = ({
   sentence,
   savedWordSet,
   onSelectKeyword,
+  onLookupAnyWord,
   darkOverlay = false
 }) => {
   const { en, keywords } = sentence;
-  if (!keywords || keywords.length === 0) {
-    return <span>{en}</span>;
-  }
-
-  // Sort keywords by length descending so multi-word phrases match before single words
-  const sortedKeywords = [...keywords].sort((a, b) => b.word.length - a.word.length);
+  const sortedKeywords = keywords ? [...keywords].sort((a, b) => b.word.length - a.word.length) : [];
   const patternStr = sortedKeywords
     .map((k) => escapeRegExp(k.word.trim()))
     .filter(Boolean)
     .join('|');
 
+  const renderPlainTextSegment = (textSegment: string, keyPrefix: string) => {
+    if (!onLookupAnyWord || !textSegment) {
+      return <React.Fragment key={keyPrefix}>{textSegment}</React.Fragment>;
+    }
+    const wordTokens = textSegment.split(/([A-Za-z][A-Za-z'’-]{2,})/g);
+    return (
+      <React.Fragment key={keyPrefix}>
+        {wordTokens.map((tok, tIdx) => {
+          if (!/^[A-Za-z][A-Za-z'’-]{2,}$/.test(tok)) {
+            return <React.Fragment key={`${keyPrefix}-t${tIdx}`}>{tok}</React.Fragment>;
+          }
+          return (
+            <button
+              key={`${keyPrefix}-w${tIdx}`}
+              type="button"
+              title={`點擊即時查詢「${tok}」在本句的意思`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onLookupAnyWord(tok, sentence);
+              }}
+              className={`inline p-0 m-0 font-inherit bg-transparent border-0 rounded-xs transition cursor-pointer ${
+                darkOverlay
+                  ? 'hover:underline hover:decoration-dotted hover:decoration-indigo-300/80 hover:text-indigo-200'
+                  : 'hover:underline hover:decoration-dotted hover:decoration-indigo-400/70 hover:text-indigo-600 dark:hover:text-indigo-300'
+              }`}
+            >
+              {tok}
+            </button>
+          );
+        })}
+      </React.Fragment>
+    );
+  };
+
   if (!patternStr) {
-    return <span>{en}</span>;
+    return <span>{renderPlainTextSegment(en, 'only')}</span>;
   }
 
   // Enforce whole-word boundaries so short keywords never split longer words in half
@@ -45,17 +84,18 @@ export const InlineKeywordHighlighter: React.FC<InlineKeywordHighlighterProps> =
           (k) => k.word.trim().toLowerCase() === part.trim().toLowerCase()
         );
         if (!matchedKw) {
-          return <React.Fragment key={idx}>{part}</React.Fragment>;
+          return renderPlainTextSegment(part, `seg-${idx}`);
         }
 
         const isSaved = savedWordSet.has(matchedKw.lemma.toLowerCase());
         const isPhrase = matchedKw.pos === 'phr.' || matchedKw.word.trim().includes(' ');
+        const shortMeaning = stripBriefMeaning(matchedKw.meaning);
 
         return (
           <button
             key={idx}
             type="button"
-            title={`${matchedKw.lemma} (${matchedKw.pos})：${matchedKw.meaning}`}
+            title={`${matchedKw.lemma} (${isPhrase ? '道地片語' : matchedKw.pos}) — ${shortMeaning}`}
             onClick={(e) => {
               e.stopPropagation();
               onSelectKeyword(matchedKw, sentence);

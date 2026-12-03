@@ -3,7 +3,8 @@ import path from 'node:path';
 import {
   extractVideoId,
   fetchVideoMetadata,
-  fetchRawYoutubeCaptions,
+  fetchRawYoutubeBilingualCaptions,
+  alignHumanZhToSentences,
   chunkTranscriptIntoSentences,
   parseCustomTranscriptText
 } from './transcriptService.mjs';
@@ -135,6 +136,7 @@ export function createApiMiddleware() {
 
         // 3. Extract & Chunk Subtitles
         let chunkedSentences = [];
+        let humanZhArray = [];
         let transcriptSource = 'youtube-innertube-android';
 
         if (customTranscript && customTranscript.trim().length > 10) {
@@ -142,8 +144,12 @@ export function createApiMiddleware() {
           transcriptSource = 'user-custom-transcript';
         } else {
           try {
-            const rawSegments = await fetchRawYoutubeCaptions(videoId);
-            chunkedSentences = chunkTranscriptIntoSentences(rawSegments, 2000);
+            const { enSegments, zhSegments, hasHumanZh } =
+              await fetchRawYoutubeBilingualCaptions(videoId);
+            chunkedSentences = chunkTranscriptIntoSentences(enSegments, 2500);
+            if (hasHumanZh) {
+              humanZhArray = alignHumanZhToSentences(chunkedSentences, zhSegments);
+            }
           } catch (captionErr) {
             // If captions are missing on YouTube, but user has Gemini API Key, use Gemini Direct Video Multimodal!
             if (hasKey && !videoId.startsWith('custom_')) {
@@ -216,7 +222,8 @@ export function createApiMiddleware() {
             structuredResult = await buildSmartLocalAnalysis(
               chunkedSentences,
               meta.title,
-              focusMode
+              focusMode,
+              humanZhArray
             );
             analysisSource = 'cloud-bilingual-engine';
           }
@@ -224,7 +231,8 @@ export function createApiMiddleware() {
           structuredResult = await buildSmartLocalAnalysis(
             chunkedSentences,
             meta.title,
-            focusMode
+            focusMode,
+            humanZhArray
           );
           analysisSource = 'cloud-bilingual-engine';
         }

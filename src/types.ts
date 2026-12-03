@@ -15,6 +15,7 @@ export interface KeywordItem {
   phonetic: string;
   meaning: string;
   level?: string;
+  collocation?: string;
   exampleEn: string;
   exampleZh: string;
 }
@@ -57,6 +58,8 @@ export interface VideoLesson {
   analysisSource?: string;
   cached?: boolean;
   cachedAt?: string;
+  analyzedUntilSec?: number;
+  hasMoreWindows?: boolean;
   summary: VideoSummary;
   subtitles: SubtitleItem[];
   quiz: QuizQuestion[];

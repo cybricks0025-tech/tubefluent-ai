@@ -44,13 +44,17 @@ import {
 } from './components/Dialogs';
 import {
   loadCachedLessonsClientFallback,
-  analyzeYoutubeInBrowser
+  analyzeYoutubeInBrowser,
+  extendYoutubeAnalysisWindow,
+  extractStartTimeClient,
+  lookupWordInContext
 } from './services/clientAnalyzer';
 
 const STORAGE_KEYS = {
   SAVED_WORDS: 'tubefluent_saved_words_v1',
   API_KEY: 'tubefluent_gemini_api_key_v1',
-  CUSTOM_LESSONS: 'tubefluent_custom_lessons_v6',
+  CUSTOM_LESSONS: 'tubefluent_custom_lessons_v7',
+  SUBTITLE_OFFSETS: 'tubefluent_subtitle_offsets_v1',
   THEME: 'tubefluent_theme_v1'
 };
 
@@ -75,11 +79,19 @@ const speak = (text: string, rate = 1) => {
   window.speechSynthesis.speak(u);
 };
 
-/** Keep one lesson per YouTube video, preferring custom/newly analyzed lessons over pre-bundled ones. */
+/** Keep one lesson per YouTube video: user-analyzed lessons win over cached, else longest wins. */
 const dedupeByVideo = (lessons: VideoLesson[]) => {
   const map = new Map<string, VideoLesson>();
   for (const lesson of lessons) {
-    if (!map.has(lesson.videoId)) {
+    const prev = map.get(lesson.videoId);
+    if (!prev) {
+      map.set(lesson.videoId, lesson);
+    } else if (!lesson.cached && prev.cached) {
+      map.set(lesson.videoId, lesson);
+    } else if (
+      Boolean(lesson.cached) === Boolean(prev.cached) &&
+      lesson.subtitles.length > prev.subtitles.length
+    ) {
       map.set(lesson.videoId, lesson);
     }
   }
@@ -94,6 +106,7 @@ export function App() {
       localStorage.removeItem('tubefluent_custom_lessons_v3');
       localStorage.removeItem('tubefluent_custom_lessons_v4');
       localStorage.removeItem('tubefluent_custom_lessons_v5');
+      localStorage.removeItem('tubefluent_custom_lessons_v6');
       const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_LESSONS);
       if (!raw) return [];
       const parsed: VideoLesson[] = JSON.parse(raw);
@@ -141,15 +154,31 @@ export function App() {
   const [autoScroll, setAutoScroll] = useState(true);
   const [subtitleSearch, setSubtitleSearch] = useState('');
 
-  // Analysis
+  // Analysis & watch-first preferences
   const [youtubeUrlInput, setYoutubeUrlInput] = useState('');
   const [focusMode, setFocusMode] = useState<FocusMode>('tech-interview');
   const [analyzing, setAnalyzing] = useState(false);
+  const [extendingWindow, setExtendingWindow] = useState(false);
   const [analyzeStep, setAnalyzeStep] = useState(0);
+  const [analyzeProgressLabel, setAnalyzeProgressLabel] = useState('');
   const [analyzeBanner, setAnalyzeBanner] = useState<{
     type: 'info' | 'warning' | 'success';
     text: string;
   } | null>(null);
+
+  const [subtitleOffsets, setSubtitleOffsets] = useState<Record<string, number>>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.SUBTITLE_OFFSETS);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [autoPauseOnLookup, setAutoPauseOnLookup] = useState(true);
+  const [showSubtitleDock, setShowSubtitleDock] = useState(true);
+  const wasPlayingBeforeLookupRef = useRef(false);
+  const [autoPausedForLookup, setAutoPausedForLookup] = useState(false);
+  const [wordLookupLoading, setWordLookupLoading] = useState(false);
 
   const [savedWords, setSavedWords] = useState<SavedWordItem[]>(() => {
     try {
@@ -173,6 +202,14 @@ export function App() {
   const [theme, setTheme] = useState<'system' | 'light' | 'dark'>(() => {
     return (localStorage.getItem(STORAGE_KEYS.THEME) as any) || 'dark';
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.SUBTITLE_OFFSETS, JSON.stringify(subtitleOffsets));
+    } catch {
+      // ignore
+    }
+  }, [subtitleOffsets]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -231,7 +268,10 @@ export function App() {
       items.forEach((it) => cachedLessonIdsRef.current.add(it.id));
       setCustomLessons((prev) => {
         const cachedVideoIds = new Set(items.map((i) => i.videoId));
-        return [...items, ...prev.filter((p) => !cachedVideoIds.has(p.videoId))];
+        return [
+          ...items,
+          ...prev.filter((p) => !cachedVideoIds.has(p.videoId) || p.cached === false)
+        ];
       });
     };
     fetch('/api/cache?full=1')
@@ -278,22 +318,51 @@ export function App() {
     setSubtitleSearch('');
   };
 
-  // Exact active subtitle (with 80ms lookahead to compensate for YouTube IFrame postMessage latency)
-  const activeSubtitle = useMemo(() => {
-    const t = currentTime + 0.08;
-    return currentLesson.subtitles.find((s) => t >= s.start && t < s.end);
-  }, [currentLesson.subtitles, currentTime]);
+  const currentOffset = subtitleOffsets[currentLesson.videoId] ?? 0;
+  const effectiveTime = currentTime + currentOffset;
 
-  // Latched subtitle: holds the last spoken sentence during pauses and defaults to the first one
+  const handleChangeSubtitleOffset = (nextOffset: number) => {
+    setSubtitleOffsets((prev) => ({
+      ...prev,
+      [currentLesson.videoId]: nextOffset
+    }));
+  };
+
+  // Exact active subtitle (with 80ms lookahead + smooth 1.2s inter-sentence gap latch, silent during intro)
+  const activeSubtitle = useMemo(() => {
+    const subs = currentLesson.subtitles;
+    if (subs.length === 0) return undefined;
+    if (effectiveTime < subs[0].start - 0.35) return undefined;
+
+    const direct = subs.find(
+      (s) => effectiveTime + 0.08 >= s.start && effectiveTime + 0.08 < s.end
+    );
+    if (direct) return direct;
+
+    for (let i = subs.length - 1; i >= 0; i--) {
+      const cur = subs[i];
+      const next = subs[i + 1];
+      if (
+        effectiveTime >= cur.end &&
+        effectiveTime - cur.end <= 1.2 &&
+        (!next || effectiveTime < next.start - 0.08)
+      ) {
+        return cur;
+      }
+    }
+    return undefined;
+  }, [currentLesson.subtitles, effectiveTime]);
+
+  // Latched subtitle: holds the last spoken sentence during longer pauses and defaults to the first one
   const latchedSubtitle = useMemo(() => {
     if (activeSubtitle) return activeSubtitle;
     const subs = currentLesson.subtitles;
     if (subs.length === 0) return undefined;
     for (let i = subs.length - 1; i >= 0; i--) {
-      if (subs[i].start <= currentTime) return subs[i];
+      if (subs[i].start <= effectiveTime) return subs[i];
     }
     return subs[0];
-  }, [activeSubtitle, currentLesson.subtitles, currentTime]);
+  }, [activeSubtitle, currentLesson.subtitles, effectiveTime]);
 
   // Strictly only show keywords that belong to the current sentence so "本句解析" 100% matches the active subtitle
   const contextualKeywords = useMemo(() => {
@@ -326,14 +395,94 @@ export function App() {
     const node = subtitleItemRefs.current[activeSubtitle.id];
     const list = subtitleListRef.current;
     if (node && list) {
-      // Scroll only inside the list so the page itself doesn't jump
       const top = node.offsetTop - list.clientHeight / 2 + node.clientHeight / 2;
       list.scrollTo({ top, behavior: 'smooth' });
     }
   }, [activeSubtitle?.id, autoScroll, isSidebarVisible]);
 
-  const triggerSeek = (seconds: number) => {
-    setSeekRequest({ time: seconds, seq: Date.now() });
+  const triggerSeek = (subtitleSeconds: number) => {
+    const videoTarget = Math.max(0, Number((subtitleSeconds - currentOffset).toFixed(2)));
+    setSeekRequest({ time: videoTarget, seq: Date.now() });
+  };
+
+  // Watch-first non-intrusive lookup helpers (auto-pause when clicking a word & auto-resume on close)
+  const lookupSeqRef = useRef(0);
+
+  const pauseForLookup = () => {
+    if (autoPauseOnLookup && isPlaying) {
+      wasPlayingBeforeLookupRef.current = true;
+      setAutoPausedForLookup(true);
+      setIsPlaying(false);
+    } else if (!wasPlayingBeforeLookupRef.current) {
+      setAutoPausedForLookup(false);
+    }
+  };
+
+  const resumeAfterLookup = () => {
+    lookupSeqRef.current += 1;
+    setWordLookupLoading(false);
+    if (wasPlayingBeforeLookupRef.current) {
+      wasPlayingBeforeLookupRef.current = false;
+      setAutoPausedForLookup(false);
+      setIsPlaying(true);
+    } else {
+      setAutoPausedForLookup(false);
+    }
+  };
+
+  const handleSelectKeyword = (keyword: KeywordItem, sentence: SubtitleItem) => {
+    lookupSeqRef.current += 1;
+    pauseForLookup();
+    setWordLookupLoading(false);
+    setSelectedKeywordModal({ keyword, sentence });
+  };
+
+  const handleLookupAnyWord = async (rawWord: string, sentence: SubtitleItem) => {
+    const cleanWord = rawWord.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, '').trim();
+    if (!cleanWord) return;
+
+    // Reuse existing curated card if this clicked word matches one on the sentence
+    const lower = cleanWord.toLowerCase();
+    const existing = (sentence.keywords || []).find(
+      (kw) => kw.word.toLowerCase() === lower || kw.lemma.toLowerCase() === lower
+    );
+    if (existing) {
+      handleSelectKeyword(existing, sentence);
+      return;
+    }
+
+    const seq = ++lookupSeqRef.current;
+    pauseForLookup();
+    setWordLookupLoading(true);
+    setSelectedKeywordModal({
+      keyword: {
+        word: cleanWord,
+        lemma: lower,
+        pos: '...',
+        phonetic: '',
+        meaning: '',
+        exampleEn: '',
+        exampleZh: ''
+      },
+      sentence
+    });
+
+    const effectiveKey = (apiKey || localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
+    const resolvedKw = await lookupWordInContext({
+      word: cleanWord,
+      sentenceEn: sentence.en,
+      sentenceZh: sentence.zh,
+      apiKey: effectiveKey
+    });
+
+    if (lookupSeqRef.current !== seq) return;
+    setWordLookupLoading(false);
+    setSelectedKeywordModal({ keyword: resolvedKw, sentence });
+  };
+
+  const handleOpenTutorSentence = (sentence: SubtitleItem) => {
+    pauseForLookup();
+    setTutorSentence(sentence);
   };
 
   // Global keyboard shortcuts
@@ -398,7 +547,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [latchedSubtitle, currentLesson.subtitles, cinemaMode]);
+  }, [latchedSubtitle, currentLesson.subtitles, cinemaMode, currentOffset]);
 
   const savedWordSet = useMemo(
     () => new Set(savedWords.map((w) => w.lemma.toLowerCase())),
@@ -448,13 +597,16 @@ export function App() {
       ''
     ).trim();
 
+    const startSec = extractStartTimeClient(targetUrl);
+
     setAnalyzing(true);
     setAnalyzeStep(1);
+    setAnalyzeProgressLabel('正在擷取影片資訊與字幕');
     setAnalyzeBanner(null);
 
-    const stepTimer1 = window.setTimeout(() => setAnalyzeStep(2), 800);
-    const stepTimer2 = window.setTimeout(() => setAnalyzeStep(3), 1800);
-    const stepTimer3 = window.setTimeout(() => setAnalyzeStep(4), 3000);
+    const stepTimer1 = window.setTimeout(() => setAnalyzeStep((s) => Math.max(s, 2)), 900);
+    const stepTimer2 = window.setTimeout(() => setAnalyzeStep((s) => Math.max(s, 3)), 2000);
+    const stepTimer3 = window.setTimeout(() => setAnalyzeStep((s) => Math.max(s, 4)), 3400);
 
     try {
       let newLesson: VideoLesson | null = null;
@@ -478,7 +630,6 @@ export function App() {
 
         const data = await res.json();
         if (!res.ok) {
-          // If backend caption fetch failed, fall through to browser Gemini analyzer if user has an API key
           if (effectiveApiKey) {
             throw new Error('TRY_BROWSER_GEMINI');
           }
@@ -491,13 +642,16 @@ export function App() {
         }
         newLesson = data;
       } catch {
-        // GitHub Pages (static host) or browser Gemini fallback: run Gemini 2.5 Flash directly in the browser
         newLesson = await analyzeYoutubeInBrowser({
           urlOrId: targetUrl,
           focusMode,
           apiKey: effectiveApiKey,
           customTranscript: options?.customTranscript,
-          customTitle: options?.customTitle
+          customTitle: options?.customTitle,
+          onProgress: ({ step, label }) => {
+            setAnalyzeStep(step);
+            setAnalyzeProgressLabel(label);
+          }
         });
       }
 
@@ -509,11 +663,16 @@ export function App() {
         ...prev.filter((item) => item.videoId !== lesson.videoId)
       ]);
       selectLesson(lesson.videoId);
+      if (startSec > 0) {
+        setSeekRequest({ time: startSec, seq: Date.now() });
+      }
       setEngineMode('youtube');
       setYoutubeUrlInput('');
       setAnalyzeBanner({
         type: 'success',
-        text: `${lesson.cached ? '已載入' : '解析完成'}「${lesson.title}」・共 ${lesson.subtitles.length} 句`
+        text: `${lesson.cached ? '已載入' : '解析完成'}「${lesson.title}」・共 ${lesson.subtitles.length} 句${
+          lesson.hasMoreWindows ? '（可於字幕列表底部繼續解析後續片段）' : ''
+        }`
       });
     } catch (err: any) {
       const msg = String(err?.message || '');
@@ -525,7 +684,7 @@ export function App() {
         type: 'warning',
         text:
           msg === 'STATIC_HOST_NEEDS_API_KEY'
-            ? '公開靜態網頁解析新 YouTube 影片需使用 Gemini API Key：請在彈出視窗填入免費金鑰（自動儲存於本機），或貼上字幕文字匯入。'
+            ? '公開靜態網頁解析新 YouTube 影片需使用 Gemini API Key：請在彈出視窗填入免費金鑰（自動儲存於本機），或直接貼上 YouTube「顯示轉錄稿」文字。'
             : cleanMessage || '影片解析失敗，請確認網址，或在「設定」填入有效的 Gemini API Key / 貼上字幕匯入。'
       });
       setSettingsOpen(true);
@@ -535,6 +694,54 @@ export function App() {
       window.clearTimeout(stepTimer3);
       setAnalyzing(false);
       setAnalyzeStep(0);
+      setAnalyzeProgressLabel('');
+    }
+  };
+
+  const handleExtendLesson = async () => {
+    if (!currentLesson.hasMoreWindows || extendingWindow || analyzing) return;
+    const effectiveApiKey = (apiKey || localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
+    if (!effectiveApiKey) {
+      setSettingsOpen(true);
+      return;
+    }
+
+    setExtendingWindow(true);
+    setAnalyzing(true);
+    setAnalyzeStep(2);
+    setAnalyzeProgressLabel('正在接續聽譯後續 3 分鐘片段');
+    setAnalyzeBanner(null);
+
+    try {
+      const updated = await extendYoutubeAnalysisWindow({
+        lesson: currentLesson,
+        apiKey: effectiveApiKey,
+        onProgress: ({ step, label }) => {
+          setAnalyzeStep(step);
+          setAnalyzeProgressLabel(label);
+        }
+      });
+      setCustomLessons((prev) => [
+        updated,
+        ...prev.filter((item) => item.videoId !== updated.videoId)
+      ]);
+      setAnalyzeBanner({
+        type: 'success',
+        text: `已擴充解析至共 ${updated.subtitles.length} 句`
+      });
+    } catch (err: any) {
+      const msg = String(err?.message || '')
+        .replace(/^(?:GEMINI_KEY_INVALID|GEMINI_QUOTA_EXCEEDED|GEMINI_CALL_FAILED):\s*/, '')
+        .trim();
+      setAnalyzeBanner({
+        type: 'warning',
+        text: msg || '接續解析失敗，請稍候再試（可能暫時達到每分鐘免費額度上限）。'
+      });
+    } finally {
+      setExtendingWindow(false);
+      setAnalyzing(false);
+      setAnalyzeStep(0);
+      setAnalyzeProgressLabel('');
     }
   };
 
@@ -622,54 +829,86 @@ export function App() {
 
       {studioTab === 'sentence' &&
         (latchedSubtitle ? (
-          <div className="p-4 space-y-4">
-            {/* Current sentence */}
-            <div className="space-y-1.5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-white">
-                  <InlineKeywordHighlighter
-                    sentence={latchedSubtitle}
-                    savedWordSet={savedWordSet}
-                    onSelectKeyword={(keyword, sentence) =>
-                      setSelectedKeywordModal({ keyword, sentence })
-                    }
-                  />
+          <div className="p-4 space-y-3.5">
+            {/* Compact header when Cinema Subtitle Dock already shows the active sentence above */}
+            {showSubtitleDock ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                    {formatClock(latchedSubtitle.start)}
+                  </span>
+                  <span>·</span>
+                  <span>點擊字幕任意英文單字即可即時查詞</span>
                 </div>
-                <div className="flex items-center gap-1 shrink-0 pt-0.5">
+                <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={() => speak(latchedSubtitle.en, 0.8)}
                     aria-label="慢速朗讀本句"
                     title="慢速朗讀 (0.8x)"
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
-                    <Snail className="w-4 h-4" aria-hidden="true" />
+                    <Snail className="w-3.5 h-3.5" aria-hidden="true" />
+                    慢速
                   </button>
                   <button
                     type="button"
-                    onClick={() => setTutorSentence(latchedSubtitle)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+                    onClick={() => handleOpenTutorSentence(latchedSubtitle)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
                   >
                     <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
                     AI 拆解
                   </button>
                 </div>
               </div>
-              <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                {latchedSubtitle.zh}
-              </p>
-              {latchedSubtitle.grammarNote && (
-                <div className="mt-2 p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/35 border border-indigo-200/60 dark:border-indigo-900/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <span className="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 mr-1.5">
-                    <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-                    線上家教隨堂導讀：
-                  </span>
-                  <span>{latchedSubtitle.grammarNote}</span>
+            ) : (
+              <div className="space-y-1.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-white">
+                    <InlineKeywordHighlighter
+                      sentence={latchedSubtitle}
+                      savedWordSet={savedWordSet}
+                      onSelectKeyword={handleSelectKeyword}
+                      onLookupAnyWord={handleLookupAnyWord}
+                    />
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => speak(latchedSubtitle.en, 0.8)}
+                      aria-label="慢速朗讀本句"
+                      title="慢速朗讀 (0.8x)"
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                      <Snail className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenTutorSentence(latchedSubtitle)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+                    >
+                      <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                      AI 拆解
+                    </button>
+                  </div>
                 </div>
-              )}
-            </div>
+                <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {latchedSubtitle.zh}
+                </p>
+              </div>
+            )}
 
-            {/* Keywords */}
+            {latchedSubtitle.grammarNote && (
+              <div className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/35 border border-indigo-200/60 dark:border-indigo-900/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <span className="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 mr-1.5">
+                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                  線上家教隨堂導讀：
+                </span>
+                <span>{latchedSubtitle.grammarNote}</span>
+              </div>
+            )}
+
+            {/* Keywords & Phrases */}
             {contextualKeywords.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
                 {contextualKeywords.map(({ keyword: kw, sentence, isPreview }, idx) => {
@@ -690,7 +929,7 @@ export function App() {
                     >
                       <button
                         type="button"
-                        onClick={() => setSelectedKeywordModal({ keyword: kw, sentence })}
+                        onClick={() => handleSelectKeyword(kw, sentence)}
                         className="block w-full text-left cursor-pointer space-y-1"
                       >
                         <span className="flex flex-wrap items-baseline gap-x-1.5 pr-14">
@@ -748,15 +987,16 @@ export function App() {
                           )}
                         </button>
                       </div>
-                      {isPreview && (
-                        <span className="absolute bottom-2 right-2.5 text-[10px] text-slate-400">
-                          下一句
-                        </span>
-                      )}
                     </article>
                   );
                 })}
               </div>
+            )}
+
+            {!latchedSubtitle.grammarNote && contextualKeywords.length === 0 && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-1">
+                本句為簡短日常表達 — 可點擊字幕中任意英文單字即時查詞，或點「AI 拆解」深入分析。
+              </p>
             )}
           </div>
         ) : (
@@ -992,7 +1232,7 @@ export function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setTutorSentence(sub)}
+                    onClick={() => handleOpenTutorSentence(sub)}
                     aria-label="AI 拆解此句"
                     className="p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
                   >
@@ -1015,7 +1255,8 @@ export function App() {
                 <InlineKeywordHighlighter
                   sentence={sub}
                   savedWordSet={savedWordSet}
-                  onSelectKeyword={(keyword, sentence) => setSelectedKeywordModal({ keyword, sentence })}
+                  onSelectKeyword={handleSelectKeyword}
+                  onLookupAnyWord={handleLookupAnyWord}
                 />
               </div>
 
@@ -1031,6 +1272,25 @@ export function App() {
             </div>
           );
         })}
+
+        {currentLesson.hasMoreWindows && currentLesson.analyzedUntilSec && (
+          <div className="pt-2 pb-1">
+            <button
+              type="button"
+              disabled={analyzing || extendingWindow}
+              onClick={handleExtendLesson}
+              className="w-full py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 disabled:opacity-50 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${extendingWindow ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              {extendingWindow
+                ? '正在接續解析後續片段⋯'
+                : `繼續解析後續 3 分鐘（目前已達 ${formatClock(currentLesson.analyzedUntilSec)}）`}
+            </button>
+          </div>
+        )}
       </div>
     </aside>
   );
@@ -1064,12 +1324,12 @@ export function App() {
                     aria-hidden="true"
                   />
                   <input
-                    type="url"
+                    type="text"
                     inputMode="url"
                     value={youtubeUrlInput}
                     onChange={(e) => setYoutubeUrlInput(e.target.value)}
-                    placeholder="貼上 YouTube 網址，AI 產生雙語字幕"
-                    aria-label="YouTube 影片網址"
+                    placeholder="貼上 YouTube 網址或影片 ID，AI 產生雙語字幕"
+                    aria-label="YouTube 影片網址或 ID"
                     className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-sm focus:outline-none focus:border-indigo-500"
                   />
                 </div>
@@ -1189,7 +1449,11 @@ export function App() {
           <div className="px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-3 text-xs">
             <RefreshCw className="w-3.5 h-3.5 text-indigo-500 animate-spin shrink-0" aria-hidden="true" />
             <span className="font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
-              {['擷取字幕', '智慧斷句', '雙語翻譯與單字', '生成測驗'][Math.max(0, analyzeStep - 1)]}⋯
+              {analyzeProgressLabel ||
+                ['擷取字幕', '聽譯影片原音', '家教精選單字與導讀', '生成測驗'][
+                  Math.max(0, analyzeStep - 1)
+                ]}
+              ⋯
             </span>
             <div className="flex-1 h-1 rounded-full bg-indigo-500/15 overflow-hidden">
               <div
@@ -1274,18 +1538,28 @@ export function App() {
             engineMode={engineMode}
             playbackRate={playbackRate}
             activeSubtitle={activeSubtitle}
+            latchedSubtitle={latchedSubtitle}
             savedWordSet={savedWordSet}
             cinemaMode={cinemaMode}
             showSidebarInCinema={showSidebarInCinema}
-            showCompactSubtitleBar={!isSidebarVisible}
+            subtitleOffset={currentOffset}
+            showSubtitleDock={showSubtitleDock}
+            autoPauseOnLookup={autoPauseOnLookup}
+            subtitleMode={subtitleMode}
+            subtitleFontScale={subtitleFontScale}
             onCinemaModeChange={handleChangeCinemaMode}
             onToggleSidebarInCinema={() => setShowSidebarInCinema((prev) => !prev)}
+            onChangeSubtitleOffset={handleChangeSubtitleOffset}
+            onToggleSubtitleDock={() => setShowSubtitleDock((prev) => !prev)}
+            onToggleAutoPauseOnLookup={() => setAutoPauseOnLookup((prev) => !prev)}
             onTimeUpdate={setCurrentTime}
             onPlayStateChange={setIsPlaying}
             onToggleSentenceLoop={() => setSentenceLoop((prev) => !prev)}
             onEngineModeChange={setEngineMode}
             onPlaybackRateChange={setPlaybackRate}
-            onSelectKeyword={(keyword, sentence) => setSelectedKeywordModal({ keyword, sentence })}
+            onSelectKeyword={handleSelectKeyword}
+            onLookupAnyWord={handleLookupAnyWord}
+            onOpenTutorDialog={handleOpenTutorSentence}
             seekRequest={seekRequest}
           />
 
@@ -1314,12 +1588,17 @@ export function App() {
 
       <WordCardModal
         selected={selectedKeywordModal}
+        loading={wordLookupLoading}
+        autoPausedNotice={autoPausedForLookup}
         isSaved={
           selectedKeywordModal
             ? savedWordSet.has(selectedKeywordModal.keyword.lemma.toLowerCase())
             : false
         }
-        onClose={() => setSelectedKeywordModal(null)}
+        onClose={() => {
+          setSelectedKeywordModal(null);
+          resumeAfterLookup();
+        }}
         onToggleSave={handleToggleSaveWord}
       />
 
@@ -1327,7 +1606,10 @@ export function App() {
         sentence={tutorSentence}
         videoTitle={currentLesson.title}
         apiKey={apiKey}
-        onClose={() => setTutorSentence(null)}
+        onClose={() => {
+          setTutorSentence(null);
+          resumeAfterLookup();
+        }}
       />
 
       <SettingsAndCustomTranscriptDialog

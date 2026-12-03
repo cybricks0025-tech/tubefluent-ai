@@ -16,6 +16,9 @@ const FOCUS_PROMPTS: Record<FocusMode, string> = {
     '重點挑選「TED 演講、學術論述、精準動詞與邏輯轉折詞彙」，延伸例句請設定在公開演講與深度觀點分享情境。'
 };
 
+export const INITIAL_WINDOW_SECONDS = 180;
+export const MAX_INITIAL_WINDOWS = 3; // First 9 minutes on initial load; user can extend +3m seamlessly
+
 export function sanitizeApiKey(rawKey: string): string {
   if (!rawKey) return '';
   return rawKey.replace(/["'\s\u200B-\u200D\uFEFF]/g, '').trim();
@@ -94,6 +97,42 @@ export function extractVideoIdClient(input: string): string | null {
   return regexMatch ? regexMatch[1] : null;
 }
 
+/**
+ * Parse ?t=90, &t=1m30s, &t=1h2m3s, &start=90 from a YouTube URL into seconds.
+ */
+export function extractStartTimeClient(input: string): number {
+  if (!input || typeof input !== 'string') return 0;
+  try {
+    const url = new URL(input.trim());
+    const rawT = url.searchParams.get('t') || url.searchParams.get('start') || '';
+    if (!rawT) return 0;
+    const hms = rawT.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
+    if (hms && (hms[1] || hms[2] || hms[3])) {
+      return (
+        parseInt(hms[1] || '0', 10) * 3600 +
+        parseInt(hms[2] || '0', 10) * 60 +
+        parseInt(hms[3] || '0', 10)
+      );
+    }
+    const n = parseInt(rawT, 10);
+    return Number.isNaN(n) ? 0 : Math.max(0, n);
+  } catch {
+    const m = input.match(/[?&](?:t|start)=([0-9hms]+)/i);
+    if (!m) return 0;
+    const val = m[1];
+    const hms = val.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
+    if (hms && (hms[1] || hms[2] || hms[3])) {
+      return (
+        parseInt(hms[1] || '0', 10) * 3600 +
+        parseInt(hms[2] || '0', 10) * 60 +
+        parseInt(hms[3] || '0', 10)
+      );
+    }
+    const n = parseInt(val, 10);
+    return Number.isNaN(n) ? 0 : Math.max(0, n);
+  }
+}
+
 export async function loadCachedLessonsClientFallback(): Promise<VideoLesson[]> {
   try {
     const res = await fetch('./cache/index.json');
@@ -127,18 +166,19 @@ async function fetchVideoMetadataClient(videoId: string) {
 }
 
 /**
- * Convert Gemini's native "MM:SS" / "HH:MM:SS" / "1m24s" / numeric seconds into exact floating-point seconds.
+ * Convert "HH:MM:SS.s", "MM:SS.s", "MM:SS,ms", "[MM:SS]", "1m24s", or numeric seconds
+ * into floating-point seconds.
  */
 export function parseTimestampToSeconds(raw: string | number | undefined, fallbackSec = 0): number {
   if (typeof raw === 'number' && !Number.isNaN(raw)) {
     return Math.max(0, Number(raw.toFixed(1)));
   }
   if (typeof raw !== 'string') return fallbackSec;
-  const s = raw.trim();
+  const s = raw.trim().replace(/^\[|\]$/g, '').replace(',', '.');
   if (!s) return fallbackSec;
 
-  // Match HH:MM:SS or MM:SS (with optional decimal seconds)
-  const colonMatch = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}(?:\.\d+)?))?$/);
+  // HH:MM:SS(.ms) or MM:SS(.ms)
+  const colonMatch = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}(?:\.\d+)?))?(?:\.(\d+))?$/);
   if (colonMatch) {
     if (colonMatch[3] !== undefined) {
       const h = parseInt(colonMatch[1], 10);
@@ -147,11 +187,12 @@ export function parseTimestampToSeconds(raw: string | number | undefined, fallba
       return Number((h * 3600 + m * 60 + sec).toFixed(1));
     }
     const m = parseInt(colonMatch[1], 10);
-    const sec = parseFloat(colonMatch[2]);
+    const secStr = colonMatch[4] ? `${colonMatch[2]}.${colonMatch[4]}` : colonMatch[2];
+    const sec = parseFloat(secStr);
     return Number((m * 60 + sec).toFixed(1));
   }
 
-  // Match MM:SS.ms where decimal is on the second part
+  // MM:SS.ms fallback
   const colonFloatMatch = s.match(/^(\d+):(\d{1,2}\.\d+)$/);
   if (colonFloatMatch) {
     const m = parseInt(colonFloatMatch[1], 10);
@@ -159,18 +200,36 @@ export function parseTimestampToSeconds(raw: string | number | undefined, fallba
     return Number((m * 60 + sec).toFixed(1));
   }
 
-  // Match "1m24s" or "45s"
-  const msMatch = s.match(/^(?:(\d+)\s*m)?\s*(\d+(?:\.\d+)?)\s*s?$/i);
-  if (msMatch) {
-    const m = msMatch[1] ? parseInt(msMatch[1], 10) : 0;
-    const sec = parseFloat(msMatch[2]);
-    return Number((m * 60 + sec).toFixed(1));
+  // "1h2m3s" / "1m24s" / "45.5s"
+  const hmsMatch = s.match(/^(?:(\d+)\s*h\s*)?(?:(\d+)\s*m\s*)?(\d+(?:\.\d+)?)\s*s?$/i);
+  if (hmsMatch && (hmsMatch[1] || hmsMatch[2] || s.toLowerCase().endsWith('s'))) {
+    const h = hmsMatch[1] ? parseInt(hmsMatch[1], 10) : 0;
+    const m = hmsMatch[2] ? parseInt(hmsMatch[2], 10) : 0;
+    const sec = parseFloat(hmsMatch[3]);
+    return Number((h * 3600 + m * 60 + sec).toFixed(1));
   }
 
   const num = parseFloat(s);
   return Number.isNaN(num) ? fallbackSec : Math.max(0, Number(num.toFixed(1)));
 }
 
+function parseClockTimestampLine(tsStr: string): number | null {
+  const m = (tsStr || '')
+    .trim()
+    .replace(/^\[|\]$/g, '')
+    .replace(',', '.')
+    .match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?$/);
+  if (!m) return null;
+  if (m[3] !== undefined) {
+    return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+  }
+  return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+}
+
+/**
+ * Supports SRT/VTT subtitles, YouTube's "Show transcript" standalone-timestamp format
+ * (`0:07\nThis program...\n0:10\nPlease visit...`), inline `[0:07] text`, and plain text.
+ */
 export function parseCustomTranscriptClient(rawText: string) {
   const lines = rawText
     .split(/\r?\n/)
@@ -179,46 +238,93 @@ export function parseCustomTranscriptClient(rawText: string) {
 
   const items: Array<{ start: number; end: number; en: string }> = [];
   let cursorTime = 0;
+  let pendingStart: number | null = null;
+  let pendingTexts: string[] = [];
+  let hasExplicitTimestamps = false;
+
+  const flushPending = (nextStart: number | null) => {
+    if (pendingTexts.length === 0) {
+      if (pendingStart !== null) cursorTime = pendingStart;
+      return;
+    }
+    const text = pendingTexts.join(' ').replace(/\s+/g, ' ').trim();
+    pendingTexts = [];
+    const start = pendingStart !== null ? pendingStart : cursorTime;
+    const words = Math.max(1, text.split(/\s+/).length);
+    const estEnd = Number((start + Math.max(2.2, Math.min(8.5, words * 0.42))).toFixed(1));
+    const end =
+      nextStart !== null && nextStart > start + 0.3
+        ? Number(Math.min(nextStart, estEnd + 1.5).toFixed(1))
+        : estEnd;
+    items.push({
+      start: Number(start.toFixed(1)),
+      end,
+      en: text
+    });
+    cursorTime = Math.max(end, nextStart ?? end);
+    pendingStart = null;
+  };
 
   for (const line of lines) {
     if (/^\d+$/.test(line) || line === 'WEBVTT') continue;
+
+    // SRT / VTT cue line
     const srtMatch = line.match(
-      /^(\d{1,2}):(\d{2})(?::(\d{2}))?[.,]\d+\s*-->\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/
+      /^(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)\s*-->\s*(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)/
     );
     if (srtMatch) {
-      const h1 = srtMatch[3] ? parseInt(srtMatch[1], 10) : 0;
-      const m1 = srtMatch[3] ? parseInt(srtMatch[2], 10) : parseInt(srtMatch[1], 10);
-      const s1 = srtMatch[3] ? parseInt(srtMatch[3], 10) : parseInt(srtMatch[2], 10);
-      cursorTime = h1 * 3600 + m1 * 60 + s1;
+      hasExplicitTimestamps = true;
+      const s = parseClockTimestampLine(srtMatch[1]);
+      if (s !== null) {
+        flushPending(s);
+        pendingStart = s;
+      }
       continue;
     }
-    const timePrefix = line.match(/^\[?(\d{1,2}):(\d{2})(?:\.(\d+))?\]?\s*(.+)$/);
-    if (timePrefix) {
-      const m = parseInt(timePrefix[1], 10);
-      const s = parseInt(timePrefix[2], 10);
-      const start = m * 60 + s;
-      const text = timePrefix[4].trim();
-      const words = text.split(/\s+/).length;
-      const dur = Math.max(2.5, Math.min(8, Number((words * 0.42).toFixed(1))));
-      items.push({
-        start: Number(start.toFixed(1)),
-        end: Number((start + dur).toFixed(1)),
-        en: text
-      });
-      cursorTime = start + dur;
+
+    // YouTube "Show transcript" standalone timestamp line (e.g. "0:07" or "1:04:22")
+    const standaloneTs = line.match(/^\[?(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)\]?$/);
+    if (standaloneTs) {
+      hasExplicitTimestamps = true;
+      const s = parseClockTimestampLine(standaloneTs[1]);
+      if (s !== null) {
+        flushPending(s);
+        pendingStart = s;
+      }
       continue;
     }
+
+    // Inline timestamp + text
+    const inlineMatch = line.match(/^\[?(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)\]?\s+(.+)$/);
+    if (inlineMatch) {
+      hasExplicitTimestamps = true;
+      const s = parseClockTimestampLine(inlineMatch[1]);
+      if (s !== null) {
+        flushPending(s);
+        pendingStart = s;
+        pendingTexts.push(inlineMatch[2].replace(/<[^>]+>/g, '').trim());
+        continue;
+      }
+    }
+
     const cleanText = line.replace(/<[^>]+>/g, '').trim();
     if (!cleanText) continue;
-    const words = cleanText.split(/\s+/).length;
-    const dur = Math.max(2.8, Math.min(8, Number((words * 0.42).toFixed(1))));
-    items.push({
-      start: Number(cursorTime.toFixed(1)),
-      end: Number((cursorTime + dur).toFixed(1)),
-      en: cleanText
-    });
-    cursorTime += dur;
+
+    if (hasExplicitTimestamps) {
+      pendingTexts.push(cleanText);
+    } else {
+      const words = cleanText.split(/\s+/).length;
+      const dur = Math.max(2.8, Math.min(8.5, Number((words * 0.42).toFixed(1))));
+      items.push({
+        start: Number(cursorTime.toFixed(1)),
+        end: Number((cursorTime + dur).toFixed(1)),
+        en: cleanText
+      });
+      cursorTime += dur;
+    }
   }
+
+  flushPending(null);
 
   return items;
 }
@@ -234,6 +340,7 @@ export interface RawGeminiWordItem {
   phonetic?: string;
   m?: string;
   meaning?: string;
+  collocation?: string;
   exEn?: string;
   exampleEn?: string;
   exZh?: string;
@@ -241,6 +348,7 @@ export interface RawGeminiWordItem {
 }
 
 export interface RawGeminiSubtitleItem {
+  id?: number;
   startTime?: string;
   endTime?: string;
   start?: number | string;
@@ -254,10 +362,10 @@ export interface RawGeminiSubtitleItem {
 }
 
 /**
- * Safely parse Gemini JSON response, recovering completed subtitle objects (including nested words[])
- * even if a very long video hits maxOutputTokens near the end.
+ * Safely parse Gemini JSON response, recovering completed subtitle objects even if output was truncated.
  */
 export function parseGeminiJsonSafely(rawText: string): {
+  reachedVideoEnd?: boolean;
   summary?: {
     overviewZh?: string;
     keyTakeaways?: string[];
@@ -277,7 +385,7 @@ export function parseGeminiJsonSafely(rawText: string): {
       return parsed;
     }
   } catch {
-    // Fall through to balanced-brace object recovery
+    // Fall through to balanced-brace recovery
   }
 
   const recoveredSubs: RawGeminiSubtitleItem[] = [];
@@ -321,7 +429,7 @@ export function parseGeminiJsonSafely(rawText: string): {
                   recoveredSubs.push(subObj);
                 }
               } catch {
-                // ignore malformed fragment
+                // ignore partial tail
               }
               i++;
               break;
@@ -333,6 +441,7 @@ export function parseGeminiJsonSafely(rawText: string): {
     }
   }
 
+  const reachedEndMatch = cleaned.match(/"reachedVideoEnd"\s*:\s*(true|false)/);
   let overviewZh = '';
   const ovMatch = cleaned.match(/"overviewZh"\s*:\s*"((?:[^"\\]|\\.)*)"/);
   if (ovMatch) {
@@ -340,6 +449,7 @@ export function parseGeminiJsonSafely(rawText: string): {
   }
 
   return {
+    reachedVideoEnd: reachedEndMatch ? reachedEndMatch[1] === 'true' : undefined,
     summary: overviewZh
       ? {
           overviewZh,
@@ -358,9 +468,13 @@ function escapeRegExpStr(str: string) {
 
 /**
  * Find the exact substring in `enText` that matches a candidate keyword `w` or `lemma`.
- * Returns null if the word/phrase does NOT appear in `enText`!
+ * Returns null if the word/phrase does NOT appear inside `enText`.
  */
-function findExactSubstringInSentence(enText: string, wordCandidate: string, lemmaCandidate: string): string | null {
+function findExactSubstringInSentence(
+  enText: string,
+  wordCandidate: string,
+  lemmaCandidate: string
+): string | null {
   for (const cand of [wordCandidate, lemmaCandidate]) {
     const clean = (cand || '').trim();
     if (!clean || clean.length < 2) continue;
@@ -369,7 +483,6 @@ function findExactSubstringInSentence(enText: string, wordCandidate: string, lem
     if (match && match[1]) {
       return match[1];
     }
-    // Also check simple prefix stem match for inflected verbs/nouns (e.g. lemma "architect" in "architecting")
     if (!clean.includes(' ') && clean.length >= 5) {
       const stem = clean.replace(/(?:e|y|ing|ed|s)$/i, '');
       if (stem.length >= 4) {
@@ -384,154 +497,7 @@ function findExactSubstringInSentence(enText: string, wordCandidate: string, lem
   return null;
 }
 
-/**
- * Enrich & strictly validate subtitles so EVERY subtitle's explanation (`grammarNote`) and
- * highlighted vocabulary (`keywords`) 100% match the exact words in that subtitle!
- */
-export function enrichSubtitlesWithTutorEngine(
-  rawSubtitles: RawGeminiSubtitleItem[],
-  videoTitle: string,
-  focusMode: FocusMode
-): {
-  subtitles: SubtitleItem[];
-  quiz: QuizQuestion[];
-  summary: VideoLesson['summary'];
-} {
-  let totalPhrases = 0;
-  let totalVocab = 0;
-  let cursorTime = 0;
-
-  const defaultBadge =
-    focusMode === 'tech-interview'
-      ? 'B2/C1 職場專業'
-      : focusMode === 'toeic-business'
-        ? 'TOEIC 金色高頻'
-        : focusMode === 'daily-idioms'
-          ? '母語道地片語'
-          : 'TED 學術精選';
-
-  const enrichedSubtitles: SubtitleItem[] = rawSubtitles.map((s, idx) => {
-    const enText = (s.en || '').trim();
-    const zhText = (s.zh || s.en || '').trim();
-
-    // 1. Parse timestamps (supporting both "MM:SS" startTime/endTime and numeric start/end)
-    let start = parseTimestampToSeconds(s.startTime ?? s.start, cursorTime);
-    if (idx > 0 && start < cursorTime - 0.5) {
-      // Guard against model outputting relative timestamp
-      start = cursorTime;
-    }
-    const wordCount = Math.max(1, enText.split(/\s+/).length);
-    const estimatedDur = Math.max(2.2, Math.min(8.5, Number((wordCount * 0.38).toFixed(1))));
-    let end = parseTimestampToSeconds(s.endTime ?? s.end, start + estimatedDur);
-    if (end <= start) {
-      end = Number((start + estimatedDur).toFixed(1));
-    }
-
-    const nextRaw = rawSubtitles[idx + 1];
-    if (nextRaw) {
-      const nextStart = parseTimestampToSeconds(nextRaw.startTime ?? nextRaw.start, -1);
-      if (nextStart > start && end > nextStart) {
-        end = Number(Math.max(start + 0.8, nextStart).toFixed(1));
-      }
-    }
-    cursorTime = end;
-
-    // 2. Extract and strictly validate Gemini-provided keywords for THIS sentence
-    const rawWords = Array.isArray(s.words)
-      ? s.words
-      : Array.isArray(s.keywords)
-        ? s.keywords
-        : [];
-
-    const validatedKeywords: KeywordItem[] = [];
-    const seenLemmas = new Set<string>();
-
-    for (const rw of rawWords) {
-      const rawW = (rw.w || rw.word || '').trim();
-      const rawL = (rw.l || rw.lemma || rawW).trim().toLowerCase();
-      const rawMeaning = (rw.m || rw.meaning || '').trim();
-
-      if (!rawW || !rawMeaning) continue;
-      // Reject if meaning is just copying the entire Chinese sentence
-      if (rawMeaning === zhText || rawMeaning.includes('原句語境：')) continue;
-
-      // Verify the word/phrase actually exists inside `enText`!
-      const exactWordInEn = findExactSubstringInSentence(enText, rawW, rawL);
-      if (!exactWordInEn) continue;
-      if (seenLemmas.has(rawL)) continue;
-      seenLemmas.add(rawL);
-
-      const rawPos = (rw.p || rw.pos || (exactWordInEn.includes(' ') ? 'phr.' : 'n./v.')).trim();
-      const isPhrase = rawPos === 'phr.' || exactWordInEn.includes(' ');
-      const finalPos = isPhrase ? 'phr.' : rawPos;
-
-      if (isPhrase) totalPhrases++;
-      else totalVocab++;
-
-      validatedKeywords.push({
-        word: exactWordInEn,
-        lemma: rawL,
-        pos: finalPos,
-        phonetic: (rw.ph || rw.phonetic || `/${rawL}/`).trim(),
-        meaning: rawMeaning,
-        level: isPhrase ? '道地實用片語' : defaultBadge,
-        exampleEn:
-          (rw.exEn || rw.exampleEn || '').trim() ||
-          enText,
-        exampleZh:
-          (rw.exZh || rw.exampleZh || '').trim() ||
-          zhText
-      });
-
-      if (validatedKeywords.length >= 2) break;
-    }
-
-    // 3. Supplement with curated phrases/vocabulary from tutorLexicon ONLY if they have a real curated meaning
-    if (validatedKeywords.length < 2) {
-      const lexiconMatches = selectTutorKeywordsForSentence(enText, focusMode) || [];
-      for (const lex of lexiconMatches) {
-        if (!lex.meaning || !lex.isCurated) continue;
-        const lowL = lex.lemma.toLowerCase();
-        if (seenLemmas.has(lowL)) continue;
-        const exactWordInEn = findExactSubstringInSentence(enText, lex.word, lex.lemma);
-        if (!exactWordInEn) continue;
-
-        seenLemmas.add(lowL);
-        if (lex.pos === 'phr.') totalPhrases++;
-        else totalVocab++;
-
-        validatedKeywords.push({
-          word: exactWordInEn,
-          lemma: lex.lemma,
-          pos: lex.pos,
-          phonetic: lex.phonetic || `/${lex.lemma}/`,
-          meaning: lex.meaning,
-          level: lex.level || defaultBadge,
-          exampleEn: lex.exampleEn || enText,
-          exampleZh: lex.exampleZh || zhText
-        });
-        if (validatedKeywords.length >= 2) break;
-      }
-    }
-
-    // 4. Sentence-specific tutor note (`grammarNote`)
-    const geminiNote = (s.note || s.grammarNote || '').trim();
-    const grammarNote =
-      geminiNote.length >= 8
-        ? geminiNote
-        : buildTutorGrammarNote(enText, zhText, validatedKeywords);
-
-    return {
-      id: idx + 1,
-      start: Number(start.toFixed(1)),
-      end: Number(end.toFixed(1)),
-      en: enText,
-      zh: zhText,
-      grammarNote,
-      keywords: validatedKeywords
-    };
-  });
-
+function generateQuizFromSubtitles(enrichedSubtitles: SubtitleItem[]): QuizQuestion[] {
   const subsWithKw = enrichedSubtitles.filter((s) => s.keywords && s.keywords.length > 0);
   const allUniqueWords = Array.from(
     new Set(subsWithKw.flatMap((s) => s.keywords.map((k) => k.word)))
@@ -579,6 +545,163 @@ export function enrichSubtitlesWithTutorEngine(
     });
   }
 
+  return quiz;
+}
+
+/**
+ * Enrich & strictly validate subtitles locally with the curated Online English Tutor Engine.
+ */
+export function enrichSubtitlesWithTutorEngine(
+  rawSubtitles: RawGeminiSubtitleItem[],
+  videoTitle: string,
+  focusMode: FocusMode
+): {
+  subtitles: SubtitleItem[];
+  quiz: QuizQuestion[];
+  summary: VideoLesson['summary'];
+} {
+  let totalPhrases = 0;
+  let totalVocab = 0;
+
+  const defaultBadge =
+    focusMode === 'tech-interview'
+      ? 'B2/C1 職場專業'
+      : focusMode === 'toeic-business'
+        ? 'TOEIC 金色高頻'
+        : focusMode === 'daily-idioms'
+          ? '母語道地片語'
+          : 'TED 學術精選';
+
+  // Normalize timestamps without cascading drift across subsequent sentences
+  const normalized = rawSubtitles
+    .map((s) => {
+      const enText = (s.en || '').trim();
+      const zhText = (s.zh || s.en || '').trim();
+      const start = parseTimestampToSeconds(s.startTime ?? s.start, 0);
+      const wordCount = Math.max(1, enText.split(/\s+/).length);
+      const estDur = Math.max(2.0, Math.min(8.5, Number((wordCount * 0.4).toFixed(1))));
+      let end = parseTimestampToSeconds(s.endTime ?? s.end, start + estDur);
+      if (end <= start) end = Number((start + estDur).toFixed(1));
+      return { raw: s, enText, zhText, start, end };
+    })
+    .filter((item) => item.enText.length > 0)
+    .sort((a, b) => a.start - b.start);
+
+  for (let i = 0; i < normalized.length; i++) {
+    if (i > 0 && normalized[i].start < normalized[i - 1].start + 0.2) {
+      normalized[i].start = Number((normalized[i - 1].start + 0.2).toFixed(1));
+    }
+    if (normalized[i].end <= normalized[i].start + 0.2) {
+      normalized[i].end = Number((normalized[i].start + 0.6).toFixed(1));
+    }
+  }
+  for (let i = 0; i < normalized.length - 1; i++) {
+    if (normalized[i].end > normalized[i + 1].start) {
+      normalized[i].end = Number(
+        Math.max(normalized[i].start + 0.2, normalized[i + 1].start).toFixed(1)
+      );
+    }
+  }
+
+  const enrichedSubtitles: SubtitleItem[] = normalized.map((item, idx) => {
+    const { raw: s, enText, zhText, start, end } = item;
+
+    const rawWords = Array.isArray(s.words)
+      ? s.words
+      : Array.isArray(s.keywords)
+        ? s.keywords
+        : [];
+
+    const validatedKeywords: KeywordItem[] = [];
+    const seenLemmas = new Set<string>();
+
+    for (const rw of rawWords) {
+      const rawW = (rw.w || rw.word || '').trim();
+      const rawL = (rw.l || rw.lemma || rawW).trim().toLowerCase();
+      const rawMeaning = (rw.m || rw.meaning || '').trim();
+
+      if (!rawW || !rawMeaning) continue;
+      if (rawMeaning === zhText || rawMeaning.includes('原句語境：')) continue;
+
+      const exactWordInEn = findExactSubstringInSentence(enText, rawW, rawL);
+      if (!exactWordInEn) continue;
+      if (seenLemmas.has(rawL)) continue;
+      seenLemmas.add(rawL);
+
+      const rawPos = (rw.p || rw.pos || (exactWordInEn.includes(' ') ? 'phr.' : 'n./v.')).trim();
+      const isPhrase = rawPos === 'phr.' || exactWordInEn.includes(' ');
+      const finalPos = isPhrase ? 'phr.' : rawPos;
+
+      if (isPhrase) totalPhrases++;
+      else totalVocab++;
+
+      validatedKeywords.push({
+        word: exactWordInEn,
+        lemma: rawL,
+        pos: finalPos,
+        phonetic: (rw.ph || rw.phonetic || `/${rawL}/`).trim(),
+        meaning: rawMeaning,
+        level: isPhrase ? '道地實用片語' : defaultBadge,
+        collocation: rw.collocation,
+        exampleEn: (rw.exEn || rw.exampleEn || '').trim() || enText,
+        exampleZh: (rw.exZh || rw.exampleZh || '').trim() || zhText
+      });
+
+      if (validatedKeywords.length >= 2) break;
+    }
+
+    if (validatedKeywords.length < 2) {
+      const lexiconMatches = selectTutorKeywordsForSentence(enText, focusMode) || [];
+      for (const lex of lexiconMatches) {
+        if (!lex.meaning || !lex.isCurated) continue;
+        const lowL = lex.lemma.toLowerCase();
+        if (seenLemmas.has(lowL)) continue;
+        const exactWordInEn = findExactSubstringInSentence(enText, lex.word, lex.lemma);
+        if (!exactWordInEn) continue;
+
+        seenLemmas.add(lowL);
+        if (lex.pos === 'phr.') totalPhrases++;
+        else totalVocab++;
+
+        validatedKeywords.push({
+          word: exactWordInEn,
+          lemma: lex.lemma,
+          pos: lex.pos,
+          phonetic: lex.phonetic || `/${lex.lemma}/`,
+          meaning: lex.meaning,
+          level: lex.level || defaultBadge,
+          exampleEn: lex.exampleEn || enText,
+          exampleZh: lex.exampleZh || zhText
+        });
+        if (validatedKeywords.length >= 2) break;
+      }
+    }
+
+    const rawNote = (s.note || s.grammarNote || '').trim();
+    const isGenericBoilerplate =
+      rawNote.includes('簡潔有力的短句更能創造演講節奏感') ||
+      rawNote.includes('朗讀時請將介系詞與冠詞（to, of, the, in）');
+    const grammarNote =
+      rawNote.length >= 8 && !isGenericBoilerplate
+        ? rawNote
+        : buildTutorGrammarNote(enText, zhText, validatedKeywords);
+
+    return {
+      id: idx + 1,
+      start,
+      end,
+      en: enText,
+      zh: zhText,
+      grammarNote,
+      keywords: validatedKeywords
+    };
+  });
+
+  const quiz = generateQuizFromSubtitles(enrichedSubtitles);
+  const uniqueWordCount = new Set(
+    enrichedSubtitles.flatMap((s) => (s.keywords || []).map((k) => k.word.toLowerCase()))
+  ).size;
+
   const totalDurMin = Math.max(
     1,
     Math.round((enrichedSubtitles[enrichedSubtitles.length - 1]?.end || 60) / 60)
@@ -594,11 +717,11 @@ export function enrichSubtitlesWithTutorEngine(
     subtitles: enrichedSubtitles,
     quiz,
     summary: {
-      overviewZh: `已完整解析「${videoTitle}」（片長約 ${totalDurMin} 分鐘，共 ${enrichedSubtitles.length} 個完整語句、${allUniqueWords.length} 個精選字詞與片語）。脈絡從「${introZh.slice(0, 45)}⋯」展開，中段探討「${midZh.slice(0, 45)}⋯」，最終收斂於「${endZh.slice(0, 45)}」。`,
+      overviewZh: `已解析「${videoTitle}」（目前涵蓋約 ${totalDurMin} 分鐘、共 ${enrichedSubtitles.length} 個完整語句、${uniqueWordCount} 個家教精選單字與片語）。脈絡從「${introZh.slice(0, 45)}⋯」展開，中段探討「${midZh.slice(0, 45)}⋯」，接著談到「${endZh.slice(0, 45)}」。`,
       keyTakeaways: [
-        `全片雙語時間軸同步：共 ${enrichedSubtitles.length} 句中英對照字幕（${enrichedSubtitles[0]?.start || 0}s 至 ${enrichedSubtitles[enrichedSubtitles.length - 1]?.end || 0}s）`,
-        `真人感家教精選：標記 ${totalPhrases} 處道地片語（Phrasal Verbs / Idioms）與 ${totalVocab} 個 B2–C2 專業字彙，100% 對應原句語境`,
-        `每句皆附專屬「家教隨堂導讀（句型解析 × 母語語感 × 連音技巧）」與 ${quiz.length} 題時間軸實戰測驗`
+        `雙語時間軸精準對齊：共 ${enrichedSubtitles.length} 句中英對照字幕（${enrichedSubtitles[0]?.start || 0}s 至 ${enrichedSubtitles[enrichedSubtitles.length - 1]?.end || 0}s）`,
+        `真人級家教標記：精選 ${totalPhrases} 處道地片語與 ${totalVocab} 個 B2–C2 專業字彙，自動排除簡單基礎字`,
+        `精煉隨堂導讀（句型結構 × 母語連音 IPA）與 ${quiz.length} 題時間軸實戰測驗`
       ],
       difficultyLevel: 'B2–C1 線上家教精講版',
       topicTags: ['線上家教導讀', `共 ${enrichedSubtitles.length} 句`, '道地片語＋進階字彙']
@@ -606,13 +729,14 @@ export function enrichSubtitlesWithTutorEngine(
   };
 }
 
-/**
- * Schema with `subtitles` FIRST (so Gemini transcribes chronologically from 00:00 before summarizing),
- * native "MM:SS" timestamp strings, and compact per-sentence tutor note + words!
- */
-const GEMINI_TUTOR_VIDEO_SCHEMA = {
+// Stage 1 ultra-lightweight transcription schema (focuses 100% of Gemini's multimodal budget on verbatim audio-to-timestamp fidelity!)
+const STAGE1_WINDOW_SCHEMA = {
   type: Type.OBJECT,
   properties: {
+    reachedVideoEnd: {
+      type: Type.BOOLEAN,
+      description: 'true if the speaker has reached the actual end of the video within this clip window'
+    },
     subtitles: {
       type: Type.ARRAY,
       items: {
@@ -620,92 +744,321 @@ const GEMINI_TUTOR_VIDEO_SCHEMA = {
         properties: {
           startTime: {
             type: Type.STRING,
-            description: 'Timestamp when speaker starts this sentence in MM:SS format, e.g. "00:04" or "01:25"'
+            description: 'Timestamp when the speaker starts this sentence in MM:SS or HH:MM:SS format'
           },
           endTime: {
             type: Type.STRING,
-            description: 'Timestamp when speaker finishes this sentence in MM:SS format, e.g. "00:08" or "01:30"'
+            description: 'Timestamp when the speaker finishes this sentence in MM:SS or HH:MM:SS format'
           },
           en: {
             type: Type.STRING,
-            description: 'Exact verbatim English sentence spoken in the video'
+            description: 'Exact verbatim English sentence spoken in the video audio'
           },
           zh: {
             type: Type.STRING,
-            description: 'Accurate Traditional Chinese translation of this exact English sentence'
-          },
+            description: 'Natural Traditional Chinese translation of this exact sentence'
+          }
+        },
+        required: ['startTime', 'endTime', 'en', 'zh']
+      }
+    }
+  },
+  required: ['reachedVideoEnd', 'subtitles']
+};
+
+// Stage 2 text-only Senior English Tutor schema
+const STAGE2_TUTOR_BATCH_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    items: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          id: { type: Type.INTEGER },
+          zh: { type: Type.STRING },
           note: {
             type: Type.STRING,
-            description: 'Online English tutor breakdown of THIS sentence (grammar structure, phrase nuance, or native pronunciation linking tip in Traditional Chinese)'
+            description: 'Specific syntax/idiom/linking note quoting this sentence, or empty string "" if trivial filler'
           },
           words: {
             type: Type.ARRAY,
-            description: '0 to 2 key phrasal verbs/idioms or B2-C2 vocabulary words that literally appear inside `en`',
             items: {
               type: Type.OBJECT,
               properties: {
-                w: {
-                  type: Type.STRING,
-                  description: 'Exact word or phrase substring as it appears in `en`'
-                },
-                l: {
-                  type: Type.STRING,
-                  description: 'Dictionary base lemma of `w`'
-                },
-                p: {
-                  type: Type.STRING,
-                  description: 'Part of speech: "phr." for phrases/idioms, or "n.", "v.", "adj.", "adv."'
-                },
-                ph: {
-                  type: Type.STRING,
-                  description: 'KK or IPA phonetic transcription, e.g. "/ˈɑrkəˌtɛktʃɚ/"'
-                },
-                m: {
-                  type: Type.STRING,
-                  description: 'Precise Traditional Chinese meaning of this word/phrase in context + usage/collocation tip (do NOT repeat the full sentence translation)'
-                },
-                exEn: {
-                  type: Type.STRING,
-                  description: 'Practical English example sentence using this word/phrase'
-                },
-                exZh: {
-                  type: Type.STRING,
-                  description: 'Traditional Chinese translation of exEn'
-                }
+                w: { type: Type.STRING },
+                l: { type: Type.STRING },
+                p: { type: Type.STRING },
+                ph: { type: Type.STRING },
+                m: { type: Type.STRING },
+                exEn: { type: Type.STRING },
+                exZh: { type: Type.STRING }
               },
               required: ['w', 'l', 'p', 'ph', 'm', 'exEn', 'exZh']
             }
           }
         },
-        required: ['startTime', 'endTime', 'en', 'zh', 'note', 'words']
+        required: ['id', 'zh', 'note', 'words']
       }
-    },
-    summary: {
-      type: Type.OBJECT,
-      properties: {
-        overviewZh: { type: Type.STRING },
-        keyTakeaways: { type: Type.ARRAY, items: { type: Type.STRING } },
-        difficultyLevel: { type: Type.STRING },
-        topicTags: { type: Type.ARRAY, items: { type: Type.STRING } }
-      },
-      required: ['overviewZh', 'keyTakeaways', 'difficultyLevel', 'topicTags']
     }
   },
-  required: ['subtitles', 'summary']
+  required: ['items']
 };
+
+function fmtMmSs(sec: number): string {
+  const t = Math.max(0, Math.floor(sec));
+  const m = Math.floor(t / 60);
+  const s = t % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+async function transcribeYoutubeWindowWithGemini({
+  ai,
+  videoId,
+  videoTitle,
+  winStart,
+  winEnd
+}: {
+  ai: GoogleGenAI;
+  videoId: string;
+  videoTitle: string;
+  winStart: number;
+  winEnd: number;
+}): Promise<{
+  reachedVideoEnd: boolean;
+  subtitles: RawGeminiSubtitleItem[];
+}> {
+  const prompt = `請仔細聆聽這段 YouTube 影片「${videoTitle}」從 ${fmtMmSs(winStart)} 到 ${fmtMmSs(winEnd)} 的「真實語音音軌」，逐字聽譯出這段時間內講者實際說出的每一句完整英文原句 (en) 與繁體中文翻譯 (zh)。
+【絕對要求】：
+1. 逐字忠實聽寫：en 必須是影片中講者實際開口說出的英文原話（可對照畫面文字，但絕不可自行改寫、濃縮或憑標題幻想未說過的內容）。
+2. 真實絕對時間戳：startTime 與 endTime 請填寫相對於「整部原片從 00:00 開始」的 MM:SS（若影片超過一小時請用 HH:MM:SS）時間戳，每句約 3～8 秒自然斷句。
+3. 若本時段內講者已說完全部影片內容結束，reachedVideoEnd 請設為 true，否則設為 false。`;
+
+  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  let lastError: any = null;
+
+  for (const model of models) {
+    try {
+      const videoPart: any = {
+        fileData: {
+          fileUri: `https://www.youtube.com/watch?v=${videoId}`,
+          mimeType: 'video/mp4'
+        },
+        videoMetadata: {
+          startOffset: `${winStart}s`,
+          endOffset: `${winEnd}s`,
+          fps: 0.5
+        }
+      };
+
+      const config: any = {
+        responseMimeType: 'application/json',
+        responseSchema: STAGE1_WINDOW_SCHEMA,
+        temperature: 0.1,
+        maxOutputTokens: 32768,
+        mediaResolution: 'MEDIA_RESOLUTION_LOW'
+      };
+      if (model.startsWith('gemini-2.5')) {
+        config.thinkingConfig = { thinkingBudget: 0 };
+      }
+
+      const response = await ai.models.generateContent({
+        model,
+        contents: [videoPart, { text: prompt }],
+        config
+      });
+
+      const parsed = parseGeminiJsonSafely(response.text || '');
+      const rawSubs = parsed.subtitles || [];
+      if (rawSubs.length === 0) {
+        return { reachedVideoEnd: true, subtitles: [] };
+      }
+
+      // Normalize timestamps per window: if Gemini returned clip-relative timestamps starting near 0 for winStart >= 60, shift by +winStart!
+      const rawStarts = rawSubs.map((s) => parseTimestampToSeconds(s.startTime ?? s.start, -1));
+      const validFirst = rawStarts.find((t) => t >= 0) ?? 0;
+      const maxRawStart = Math.max(...rawStarts);
+      const isRelativeToClip =
+        winStart >= 60 && validFirst < winStart - 45 && maxRawStart <= winEnd - winStart + 35;
+
+      const normalizedWindow: RawGeminiSubtitleItem[] = rawSubs.map((s) => {
+        let st = parseTimestampToSeconds(s.startTime ?? s.start, winStart);
+        let enTs = parseTimestampToSeconds(s.endTime ?? s.end, st + 3.5);
+        if (isRelativeToClip) {
+          st = Number((st + winStart).toFixed(1));
+          enTs = Number((enTs + winStart).toFixed(1));
+        }
+        if (enTs <= st) enTs = Number((st + 3.0).toFixed(1));
+        return {
+          start: st,
+          end: enTs,
+          en: (s.en || '').trim(),
+          zh: (s.zh || s.en || '').trim()
+        };
+      });
+
+      const lastEnd = Number(normalizedWindow[normalizedWindow.length - 1]?.end ?? 0);
+      const reachedEnd =
+        Boolean(parsed.reachedVideoEnd) || (lastEnd > winStart && lastEnd < winEnd - 18);
+
+      return { reachedVideoEnd: reachedEnd, subtitles: normalizedWindow };
+    } catch (err: any) {
+      lastError = err;
+      const msg = String(err?.message || err || '');
+      if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid')) {
+        throw new Error(
+          'GEMINI_KEY_INVALID: 您輸入的 Gemini API Key 無效，請檢查是否複製完整（應以 AIzaSy 開頭）。'
+        );
+      }
+    }
+  }
+
+  throw lastError || new Error('WINDOW_TRANSCRIPTION_FAILED');
+}
+
+function deduplicateAndClampRawSubtitles(rawSubs: RawGeminiSubtitleItem[]): RawGeminiSubtitleItem[] {
+  const sorted = [...rawSubs]
+    .filter((s) => (s.en || '').trim().length > 0)
+    .sort((a, b) => Number(a.start || 0) - Number(b.start || 0));
+
+  const deduped: RawGeminiSubtitleItem[] = [];
+  for (const cur of sorted) {
+    const prev = deduped[deduped.length - 1];
+    if (prev) {
+      const timeDiff = Math.abs(Number(cur.start || 0) - Number(prev.start || 0));
+      const aNorm = prev.en.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 28);
+      const bNorm = cur.en.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 28);
+      if (timeDiff < 1.2 && aNorm && aNorm === bNorm) {
+        continue;
+      }
+    }
+    deduped.push({ ...cur });
+  }
+
+  for (let i = 0; i < deduped.length; i++) {
+    let st = Number(deduped[i].start || 0);
+    let en = Number(deduped[i].end || st + 3.0);
+    if (i > 0 && st < Number(deduped[i - 1].start || 0) + 0.2) {
+      st = Number((Number(deduped[i - 1].start || 0) + 0.2).toFixed(1));
+    }
+    if (en <= st + 0.2) en = Number((st + 1.5).toFixed(1));
+    deduped[i].start = Number(st.toFixed(1));
+    deduped[i].end = Number(en.toFixed(1));
+  }
+  for (let i = 0; i < deduped.length - 1; i++) {
+    const curEnd = Number(deduped[i].end || 0);
+    const nextStart = Number(deduped[i + 1].start || 0);
+    if (curEnd > nextStart) {
+      deduped[i].end = Number(Math.max(Number(deduped[i].start || 0) + 0.2, nextStart).toFixed(1));
+    }
+  }
+
+  return deduped.map((s, idx) => ({ ...s, id: idx + 1 }));
+}
+
+async function enrichSentencesWithGeminiTutor({
+  ai,
+  sentences,
+  videoTitle,
+  focusMode
+}: {
+  ai: GoogleGenAI;
+  sentences: RawGeminiSubtitleItem[];
+  videoTitle: string;
+  focusMode: FocusMode;
+}): Promise<RawGeminiSubtitleItem[]> {
+  if (sentences.length === 0) return [];
+  const focusInstruction = FOCUS_PROMPTS[focusMode] || FOCUS_PROMPTS['tech-interview'];
+  const BATCH_SIZE = 30;
+  const batches: RawGeminiSubtitleItem[][] = [];
+  for (let i = 0; i < sentences.length; i += BATCH_SIZE) {
+    batches.push(sentences.slice(i, i + BATCH_SIZE));
+  }
+
+  const runBatch = async (batch: RawGeminiSubtitleItem[]): Promise<RawGeminiSubtitleItem[]> => {
+    const minimalInput = batch.map((b, idx) => ({
+      id: b.id ?? idx + 1,
+      en: b.en,
+      zh: b.zh
+    }));
+
+    const prompt = `你是一位資深線上真人英文家教（帶領台灣學習者精讀 YouTube 影片「${videoTitle}」）。
+【專項領域】：${focusInstruction}
+請針對以下 ${minimalInput.length} 個英文句子，保留原本 id 並回傳高品質的家教解析 items：
+1. zh：潤飾為自然道地的台灣繁體中文（AI/科技語境中 token 請譯為「詞元 (Token)」而非代幣）。
+2. words（0～2 個）：只挑選真正值得這句話學習的「道地片語／慣用語 (p 標為 "phr.")」、「一詞多義陷阱字」或「B2–C2 進階專業詞彙」。
+   - w 必須一字不差出現於該句 en 中！
+   - 國中基礎字（hello, thank, people, year, world, good, think 等）嚴禁列入；極短寒暄句直接給空陣列 []。
+   - m 必須清楚說明「該單字／片語在本句語境下的精準意思＋搭配詞或字根拆解」，絕不可複製整句翻譯！
+3. note：只針對這一句真正值得學的句型文法、母語語氣或具體連音（例：want to -> wanna）寫一句精煉繁中導讀；若本句只是簡單過場寒暄（如 Thank you / All right），note 請直接回傳空字串 ""，嚴禁任何空泛套話！
+
+輸入句子 JSON：
+${JSON.stringify(minimalInput)}`;
+
+    try {
+      const res = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: STAGE2_TUTOR_BATCH_SCHEMA,
+          temperature: 0.15,
+          maxOutputTokens: 32768,
+          thinkingConfig: { thinkingBudget: 0 }
+        }
+      });
+
+      const parsed = JSON.parse(
+        (res.text || '{}').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+      );
+      const items: Array<{
+        id: number;
+        zh?: string;
+        note?: string;
+        words?: RawGeminiWordItem[];
+      }> = Array.isArray(parsed.items) ? parsed.items : [];
+
+      return batch.map((orig, idx) => {
+        const oid = orig.id ?? idx + 1;
+        const matched = items.find((it) => it.id === oid) || items[idx];
+        return {
+          ...orig,
+          zh: (matched?.zh || orig.zh || orig.en).trim(),
+          note: (matched?.note || '').trim(),
+          words: Array.isArray(matched?.words) ? matched.words : []
+        };
+      });
+    } catch {
+      // Gracefully fall back to local tutor lexicon enrichment for this batch
+      return batch;
+    }
+  };
+
+  // Run batches with concurrency = 2 to respect Free Tier RPM limits
+  const enrichedBatches: RawGeminiSubtitleItem[] = [];
+  for (let i = 0; i < batches.length; i += 2) {
+    const pair = batches.slice(i, i + 2);
+    const pairOut = await Promise.all(pair.map((b) => runBatch(b)));
+    pairOut.forEach((arr) => enrichedBatches.push(...arr));
+  }
+
+  return enrichedBatches;
+}
 
 export async function analyzeYoutubeInBrowser({
   urlOrId,
   focusMode = 'tech-interview',
   apiKey,
   customTranscript,
-  customTitle
+  customTitle,
+  onProgress
 }: {
   urlOrId: string;
   focusMode: FocusMode;
   apiKey: string;
   customTranscript?: string;
   customTitle?: string;
+  onProgress?: (status: { step: number; label: string }) => void;
 }): Promise<VideoLesson> {
   const videoId = extractVideoIdClient(urlOrId) || 'custom_video';
   const cleanKey = sanitizeApiKey(apiKey);
@@ -740,144 +1093,108 @@ export async function analyzeYoutubeInBrowser({
   const meta = await fetchVideoMetadataClient(videoId);
   const finalTitle = customTitle?.trim() || meta.title;
 
-  // 2. If user provided a Gemini API Key, run Gemini directly in the browser with Verbatim Audio-Visual Alignment + Sentence-Matched Tutor Explanations!
+  // 2. If user provided a Gemini API Key, run 2-Stage Windowed Precision Pipeline
   if (cleanKey) {
     const ai = new GoogleGenAI({ apiKey: cleanKey });
-    const focusInstruction = FOCUS_PROMPTS[focusMode] || FOCUS_PROMPTS['tech-interview'];
+    let rawSentences: RawGeminiSubtitleItem[] = [];
+    let analyzedUntilSec: number | undefined;
+    let hasMoreWindows = false;
 
-    const promptText = customTranscript?.trim()
-      ? `你是一位頂尖的線上真人英文家教。請將以下影片「${finalTitle}」的英文字幕整理為自然完整的英文句子 (en)、對應的 "MM:SS" 時間戳 (startTime, endTime)、流暢道地的繁體中文翻譯 (zh)、針對該句的「隨堂家教導讀 (note)」，以及該句中出現的 0～2 個道地片語或進階單字 (words)。
-【專項模式】：${focusInstruction}
-【嚴格規定】：
-1. 每句的 words 陣列中，w 必須是該句 en 中實際出現的完整子字串！m 必須是該單字或片語本身的精確中文意思與用法說明，絕不可直接複製整句翻譯。
-2. 每句的 note 必須針對該句本身的句型結構、片語語感或母語連音技巧提供具體講解。
-【字幕內容】：
-${customTranscript}`
-      : `你是一位頂尖的線上真人英文家教。請直接聆聽並觀看這支 YouTube 影片的真實音軌與畫面，從頭依時間軸順序列出影片中講者實際說出的每一句完整英文原句 (en)。
-【專項模式】：${focusInstruction}
-【絕對嚴格規定】：
-1. 逐字聽譯原音：en 必須 100% 忠實呈現影片中講者實際開口說的英文原話（若畫面有內嵌字幕亦可參考對照），嚴禁只看標題自行編造、改寫或濃縮摘要！
-2. 精準時間軸同步：startTime 與 endTime 請使用影片真實時間軸的 "MM:SS" 格式（例如 "00:03"、"01:24"），每一句長度控制在 1～2 句自然話語（約 3～8 秒），確保與講者開口聲音完全同步。
-3. 本句專屬家教導讀 (note)：請針對「該句本身」的句型結構、語氣轉折或連音（Linking）技巧撰寫繁體中文導讀，確保字幕與解說 100% 對應。
-4. 本句精選單字與片語 (words)：每句挑選 0～2 個「真正出現在該句 en 中的實用片語 (p 標為 "phr.") 或 B2–C2 進階單字」。
-   - w 必須是該句 en 中實際出現的完整英文字詞子字串！
-   - m 必須解釋「該單字／片語本身的精準中文意思＋搭配用法或字根記憶法」，絕不可直接複製整句中文字幕！
-   - 若該句極短或全為國小國中基礎字（如 Hello everyone / Let's get started），只標記實用片語或給空陣列 []，絕不亂標簡單字。`;
-
-    // Low media resolution (saves 65% tokens so 15-50 min videos fit safely inside Free Tier 250k TPM!)
-    const attempts: Array<{
-      model: string;
-      lowRes: boolean;
-      useClipWindow: boolean;
-    }> = [
-      { model: 'gemini-2.5-flash', lowRes: true, useClipWindow: false },
-      { model: 'gemini-2.5-flash', lowRes: true, useClipWindow: true },
-      { model: 'gemini-2.5-flash-lite', lowRes: true, useClipWindow: true },
-      { model: 'gemini-2.0-flash', lowRes: true, useClipWindow: true }
-    ];
-
-    let lastError: any = null;
-
-    for (const attempt of attempts) {
-      try {
-        const videoPart: any = {
-          fileData: {
-            fileUri: `https://www.youtube.com/watch?v=${videoId}`,
-            mimeType: 'video/mp4'
-          }
-        };
-        if (attempt.useClipWindow) {
-          videoPart.videoMetadata = {
-            startOffset: '0s',
-            endOffset: '900s'
-          };
-        }
-
-        const contents = customTranscript?.trim()
-          ? [{ text: promptText }]
-          : [videoPart, { text: promptText }];
-
-        const config: any = {
-          responseMimeType: 'application/json',
-          responseSchema: GEMINI_TUTOR_VIDEO_SCHEMA,
-          temperature: 0.15,
-          maxOutputTokens: 65536
-        };
-        if (attempt.lowRes) {
-          config.mediaResolution = 'MEDIA_RESOLUTION_LOW';
-        }
-        if (attempt.model.startsWith('gemini-2.5')) {
-          config.thinkingConfig = { thinkingBudget: 1024 };
-        }
-
-        const response = await ai.models.generateContent({
-          model: attempt.model,
-          contents,
-          config
+    if (customTranscript?.trim()) {
+      onProgress?.({ step: 1, label: '正在智慧斷句並校對時間軸' });
+      const parsedItems = parseCustomTranscriptClient(customTranscript);
+      rawSentences = parsedItems.map((it, idx) => ({
+        id: idx + 1,
+        start: it.start,
+        end: it.end,
+        en: it.en,
+        zh: it.en
+      }));
+    } else {
+      // Stage 1: Windowed verbatim audio transcription (3 min per window, up to 3 windows = 9 mins)
+      for (let w = 0; w < MAX_INITIAL_WINDOWS; w++) {
+        const winStart = w * INITIAL_WINDOW_SECONDS;
+        const winEnd = (w + 1) * INITIAL_WINDOW_SECONDS;
+        onProgress?.({
+          step: Math.min(2, w + 1),
+          label: `正在聽譯影片原音 ${fmtMmSs(winStart)}–${fmtMmSs(winEnd)}`
         });
 
-        const parsed = parseGeminiJsonSafely(response.text || '');
-        if (parsed.subtitles && parsed.subtitles.length > 0) {
-          const enriched = enrichSubtitlesWithTutorEngine(
-            parsed.subtitles,
-            finalTitle,
-            focusMode
-          );
-          const duration = Math.ceil(
-            enriched.subtitles[enriched.subtitles.length - 1]?.end || 180
-          );
-
-          return {
-            id: `yt_${videoId}`,
+        try {
+          const winRes = await transcribeYoutubeWindowWithGemini({
+            ai,
             videoId,
-            title: finalTitle,
-            channel: meta.channel,
-            duration,
-            thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-            focusMode,
-            summary: parsed.summary?.overviewZh
-              ? {
-                  overviewZh: parsed.summary.overviewZh,
-                  keyTakeaways:
-                    parsed.summary.keyTakeaways && parsed.summary.keyTakeaways.length > 0
-                      ? parsed.summary.keyTakeaways
-                      : enriched.summary.keyTakeaways,
-                  difficultyLevel:
-                    parsed.summary.difficultyLevel || enriched.summary.difficultyLevel,
-                  topicTags:
-                    parsed.summary.topicTags && parsed.summary.topicTags.length > 0
-                      ? parsed.summary.topicTags
-                      : enriched.summary.topicTags
-                }
-              : enriched.summary,
-            subtitles: enriched.subtitles,
-            quiz: enriched.quiz
-          };
-        }
-      } catch (err: any) {
-        lastError = err;
-        const msg = String(err?.message || err || '');
-        if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid')) {
-          throw new Error(
-            'GEMINI_KEY_INVALID: 您輸入的 Gemini API Key 無效，請檢查是否複製完整（應以 AIzaSy 開頭）。'
-          );
+            videoTitle: finalTitle,
+            winStart,
+            winEnd
+          });
+
+          if (winRes.subtitles.length > 0) {
+            rawSentences.push(...winRes.subtitles);
+          }
+
+          if (winRes.reachedVideoEnd || winRes.subtitles.length === 0) {
+            hasMoreWindows = false;
+            analyzedUntilSec = undefined;
+            break;
+          }
+
+          analyzedUntilSec = winEnd;
+          hasMoreWindows = w === MAX_INITIAL_WINDOWS - 1;
+        } catch (winErr: any) {
+          const msg = String(winErr?.message || winErr || '');
+          if (msg.includes('GEMINI_KEY_INVALID') || rawSentences.length === 0) {
+            throw winErr;
+          }
+          // Quota limit hit on window 2+: gracefully return already-transcribed windows with "continue" option!
+          analyzedUntilSec = winStart;
+          hasMoreWindows = true;
+          break;
         }
       }
     }
 
-    const errMsg = String(lastError?.message || lastError || '');
-    if (errMsg.includes('429') || errMsg.includes('RESOURCE_EXHAUSTED') || errMsg.includes('quota')) {
+    const cleanedRaw = deduplicateAndClampRawSubtitles(rawSentences);
+    if (cleanedRaw.length === 0) {
       throw new Error(
-        'GEMINI_QUOTA_EXCEEDED: 您的 Gemini API Key 目前達到每分鐘免費額度上限（429 Quota Exceeded），請稍候約 30～60 秒再試，或於設定中貼上字幕文字直接解析！'
+        'GEMINI_CALL_FAILED: 無法從這支影片擷取到英文語音句子，請確認影片有英文旁白或手動貼上字幕。'
       );
     }
-    throw new Error(
-      `GEMINI_CALL_FAILED: Gemini 影片解析失敗（${errMsg.slice(0, 100)}）。請確認該 YouTube 影片為公開影片，或於設定視窗貼上字幕文字解析。`
+
+    // Stage 2: Online English Tutor enrichment
+    onProgress?.({ step: 3, label: '英文家教正在精選重點單字、片語與文法導讀' });
+    const tutorEnrichedRaw = await enrichSentencesWithGeminiTutor({
+      ai,
+      sentences: cleanedRaw,
+      videoTitle: finalTitle,
+      focusMode
+    });
+
+    onProgress?.({ step: 4, label: '正在生成隨堂測驗與學習摘要' });
+    const enriched = enrichSubtitlesWithTutorEngine(tutorEnrichedRaw, finalTitle, focusMode);
+    const duration = Math.ceil(
+      Math.max(analyzedUntilSec || 0, enriched.subtitles[enriched.subtitles.length - 1]?.end || 180)
     );
+
+    return {
+      id: `yt_${videoId}`,
+      videoId,
+      title: finalTitle,
+      channel: meta.channel,
+      duration,
+      thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      focusMode,
+      analyzedUntilSec,
+      hasMoreWindows,
+      summary: enriched.summary,
+      subtitles: enriched.subtitles,
+      quiz: enriched.quiz
+    };
   }
 
-  // 3. If customTranscript is provided without API key on GitHub Pages, translate via MyMemory CORS API + Tutor Engine!
+  // 3. Zero-Key customTranscript fallback via MyMemory CORS API + Curated Tutor Engine
   if (customTranscript && customTranscript.trim()) {
+    onProgress?.({ step: 2, label: '正在翻譯自訂字幕並建立互動字卡' });
     const rawItems = parseCustomTranscriptClient(customTranscript);
     const translatedRaw: RawGeminiSubtitleItem[] = await Promise.all(
       rawItems.slice(0, 120).map(async (item) => {
@@ -921,6 +1238,227 @@ ${customTranscript}`
   }
 
   throw new Error('STATIC_HOST_NEEDS_API_KEY');
+}
+
+/**
+ * Seamlessly extend a previously windowed YouTube analysis by +3 minutes.
+ */
+export async function extendYoutubeAnalysisWindow({
+  lesson,
+  apiKey,
+  onProgress
+}: {
+  lesson: VideoLesson;
+  apiKey: string;
+  onProgress?: (status: { step: number; label: string }) => void;
+}): Promise<VideoLesson> {
+  const cleanKey = sanitizeApiKey(apiKey);
+  if (!cleanKey) throw new Error('STATIC_HOST_NEEDS_API_KEY');
+  const winStart = lesson.analyzedUntilSec ?? Math.floor(lesson.subtitles[lesson.subtitles.length - 1]?.end || 0);
+  const winEnd = winStart + INITIAL_WINDOW_SECONDS;
+
+  const ai = new GoogleGenAI({ apiKey: cleanKey });
+  onProgress?.({
+    step: 2,
+    label: `正在接續聽譯影片 ${fmtMmSs(winStart)}–${fmtMmSs(winEnd)}`
+  });
+
+  const winRes = await transcribeYoutubeWindowWithGemini({
+    ai,
+    videoId: lesson.videoId,
+    videoTitle: lesson.title,
+    winStart,
+    winEnd
+  });
+
+  if (winRes.subtitles.length === 0) {
+    return {
+      ...lesson,
+      hasMoreWindows: false,
+      analyzedUntilSec: undefined
+    };
+  }
+
+  const existingRaw: RawGeminiSubtitleItem[] = lesson.subtitles.map((s) => ({
+    start: s.start,
+    end: s.end,
+    en: s.en,
+    zh: s.zh,
+    note: s.grammarNote,
+    words: s.keywords
+  }));
+
+  onProgress?.({ step: 3, label: '英文家教正在精選新增片段的重點單字與導讀' });
+  const enrichedNewRaw = await enrichSentencesWithGeminiTutor({
+    ai,
+    sentences: deduplicateAndClampRawSubtitles(winRes.subtitles),
+    videoTitle: lesson.title,
+    focusMode: lesson.focusMode
+  });
+
+  const combinedRaw = deduplicateAndClampRawSubtitles([...existingRaw, ...enrichedNewRaw]);
+  const enriched = enrichSubtitlesWithTutorEngine(combinedRaw, lesson.title, lesson.focusMode);
+
+  // Preserve original lesson's already-generated keywords & notes where available
+  const finalSubtitles: SubtitleItem[] = enriched.subtitles.map((sub) => {
+    const existing = lesson.subtitles.find(
+      (old) => Math.abs(old.start - sub.start) < 0.8 && old.en === sub.en
+    );
+    return existing ? { ...existing, id: sub.id } : sub;
+  });
+
+  return {
+    ...lesson,
+    duration: Math.ceil(
+      Math.max(winRes.reachedVideoEnd ? 0 : winEnd, finalSubtitles[finalSubtitles.length - 1]?.end || lesson.duration)
+    ),
+    analyzedUntilSec: winRes.reachedVideoEnd ? undefined : winEnd,
+    hasMoreWindows: !winRes.reachedVideoEnd,
+    summary: enriched.summary,
+    subtitles: finalSubtitles,
+    quiz: generateQuizFromSubtitles(finalSubtitles)
+  };
+}
+
+// In-memory cache for click-any-word instant dictionary lookups
+const WORD_LOOKUP_CACHE = new Map<string, KeywordItem>();
+
+/**
+ * Look up ANY English word clicked inside a subtitle in its exact sentence context.
+ */
+export async function lookupWordInContext({
+  word,
+  sentenceEn,
+  sentenceZh,
+  apiKey
+}: {
+  word: string;
+  sentenceEn: string;
+  sentenceZh: string;
+  apiKey: string;
+}): Promise<KeywordItem> {
+  const cleanWord = word.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, '').trim();
+  const cacheKey = `${cleanWord.toLowerCase()}::${sentenceEn.slice(0, 48)}`;
+  const cached = WORD_LOOKUP_CACHE.get(cacheKey);
+  if (cached) return cached;
+
+  const cleanKey = sanitizeApiKey(apiKey);
+  if (cleanKey && cleanWord) {
+    try {
+      const ai = new GoogleGenAI({ apiKey: cleanKey });
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          lemma: { type: Type.STRING },
+          pos: { type: Type.STRING },
+          phonetic: { type: Type.STRING },
+          level: { type: Type.STRING },
+          meaning: { type: Type.STRING },
+          collocation: { type: Type.STRING },
+          exampleEn: { type: Type.STRING },
+          exampleZh: { type: Type.STRING }
+        },
+        required: ['lemma', 'pos', 'phonetic', 'level', 'meaning', 'exampleEn', 'exampleZh']
+      };
+      const res = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: `你是一位專業親切的線上英文家教。學生在觀看影片時點擊了單字「${cleanWord}」。
+原句英文：「${sentenceEn}」
+原句中文：「${sentenceZh}」
+請精準說明「${cleanWord}」在「這一句話中的詞義與用法」（含 KK/IPA 音標、常見搭配詞與一句實用英文例句及繁中翻譯）。`,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: schema,
+          temperature: 0.2,
+          maxOutputTokens: 512,
+          thinkingConfig: { thinkingBudget: 0 }
+        }
+      });
+      if (res.text) {
+        const parsed = JSON.parse(res.text);
+        const result: KeywordItem = {
+          word: cleanWord,
+          lemma: parsed.lemma || cleanWord.toLowerCase(),
+          pos: parsed.pos || 'n./v.',
+          phonetic: parsed.phonetic || `/${cleanWord.toLowerCase()}/`,
+          level: parsed.level || '語境即時查詞',
+          collocation: parsed.collocation || undefined,
+          meaning: parsed.meaning || cleanWord,
+          exampleEn: parsed.exampleEn || sentenceEn,
+          exampleZh: parsed.exampleZh || sentenceZh
+        };
+        WORD_LOOKUP_CACHE.set(cacheKey, result);
+        return result;
+      }
+    } catch {
+      // Fall back to Free Dictionary API + MyMemory
+    }
+  }
+
+  // Zero-Key fallback: Free Dictionary API + MyMemory CORS translation
+  const lowClean = cleanWord.toLowerCase();
+  let phonetic = `/${lowClean}/`;
+  let pos = 'n./v.';
+  let defEn = '';
+  let exampleEn = sentenceEn;
+
+  try {
+    const dictRes = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lowClean)}`
+    );
+    if (dictRes.ok) {
+      const data = await dictRes.json();
+      const entry = data?.[0];
+      if (entry) {
+        phonetic =
+          entry.phonetic || entry.phonetics?.find((p: any) => p.text)?.text || phonetic;
+        const firstM = entry.meanings?.[0];
+        if (firstM?.partOfSpeech) {
+          const mapPos: Record<string, string> = {
+            noun: 'n.',
+            verb: 'v.',
+            adjective: 'adj.',
+            adverb: 'adv.',
+            preposition: 'prep.',
+            conjunction: 'conj.'
+          };
+          pos = mapPos[firstM.partOfSpeech] || firstM.partOfSpeech;
+        }
+        defEn = firstM?.definitions?.[0]?.definition || '';
+        exampleEn = firstM?.definitions?.[0]?.example || sentenceEn;
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  let zhGloss = cleanWord;
+  try {
+    const trRes = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(lowClean)}&langpair=en|zh-TW`
+    );
+    if (trRes.ok) {
+      const trData = await trRes.json();
+      if (trData?.responseData?.translatedText) {
+        zhGloss = trData.responseData.translatedText;
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  const fallbackResult: KeywordItem = {
+    word: cleanWord,
+    lemma: lowClean,
+    pos,
+    phonetic,
+    level: '即時查詞',
+    meaning: defEn ? `${zhGloss}（${defEn}）` : zhGloss,
+    exampleEn,
+    exampleZh: exampleEn === sentenceEn ? sentenceZh : ''
+  };
+  WORD_LOOKUP_CACHE.set(cacheKey, fallbackResult);
+  return fallbackResult;
 }
 
 export async function askSentenceTutorClientFallback({
