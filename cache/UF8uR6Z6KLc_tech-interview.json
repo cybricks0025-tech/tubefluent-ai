@@ -8,55 +8,57 @@
   "focusMode": "tech-interview",
   "transcriptSource": "youtube-innertube-android",
   "analysisSource": "cloud-bilingual-engine",
-  "cached": false,
-  "cachedAt": "2026-11-09T02:47:22.695Z",
+  "cached": true,
+  "cachedAt": "2026-12-01T09:00:23.554Z",
   "summary": {
-    "overviewZh": "已完整解析全片「Steve Jobs' 2005 Stanford Commencement Address」（片長約 15 分鐘，共 186 個完整語句、264 個不重複核心字彙）。全片脈絡從「該程式由史丹佛大學為您提供。 本節目由史丹佛大學提供。歡迎造訪 stanford.edu。⋯」展開，中段探討「成功的沉重被再次成為初學者的輕鬆所取代，對一切都不太確定。⋯」，最終收斂於「本節目由史丹佛大學提供。歡迎造訪 stanford.edu。」。",
+    "overviewZh": "已完整解析全片「Steve Jobs' 2005 Stanford Commencement Address」（片長約 15 分鐘，共 186 個完整語句、49 個精選字詞與片語）。全片脈絡從「本節目由史丹佛大學提供。 歡迎造訪 stanford.edu。⋯」展開，中段探討「成功的沉重被再次成為初學者的輕鬆所取代，對一切都不太確定。⋯」，最終收斂於「本節目由史丹佛大學提供。歡迎造訪 stanford.edu。」。",
     "keyTakeaways": [
-      "全片 100% 雙語時間軸同步：共 186 句中英對照字幕（7.5s 至 903.8s）",
-      "真人感家教精選：標記 24 處道地片語（Phrasal Verbs / Idioms）與 114 個 B2–C2 專業字彙，自動過濾簡單基礎字",
-      "每句皆附「家教隨堂導讀（句型解析 × 母語語感 × 連音技巧）」與 5 題時間軸實戰測驗"
+      "全片雙語時間軸精準同步：共 186 句中英對照字幕（7.5s 至 903.8s），其中 186 句對齊官方繁中譯文",
+      "線上家教精準標記：挑選 30 處道地片語／搭配詞與 36 個 B2–C2 核心專業字彙，自動排除簡單基礎字",
+      "精煉隨堂導讀（實際句型結構 × 母語連音 IPA）與 5 題時間軸實戰測驗"
     ],
-    "difficultyLevel": "B2 中高級 (全片完整版)",
+    "difficultyLevel": "B2–C1 線上家教精講版",
     "topicTags": [
-      "全片完整解析",
+      "線上家教導讀",
       "共 186 句",
-      "雙語時間軸同步"
+      "道地片語＋進階字彙"
     ]
   },
   "subtitles": [
     {
+      "id": 1,
       "start": 7.5,
       "end": 10.4,
       "en": "This program is brought to you by Stanford University.",
       "zh": "本節目由史丹佛大學提供。",
-      "keywords": [],
-      "id": 1,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 2,
       "start": 10.5,
       "end": 14.4,
       "en": "Please visit us at stanford.edu.",
       "zh": "歡迎造訪 stanford.edu。",
-      "keywords": [],
-      "id": 2,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 3,
       "start": 22.5,
       "end": 23.7,
       "en": "Thank You.",
       "zh": "謝謝。",
-      "keywords": [],
-      "id": 3,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 4,
       "start": 23.7,
       "end": 30,
       "en": "I am honored to be with you today at your commencement.",
       "zh": "我很榮幸今天能和你們一起參加你們的畢業典禮。",
+      "grammarNote": "💡 核心用字：「honored」（honored adj.）在此表達「深感榮幸的」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "honored",
@@ -73,36 +75,36 @@
           "lemma": "commencement",
           "pos": "n.",
           "phonetic": "/kəˈmɛnsmənt/",
-          "meaning": "畢業典禮（源自法語動詞 commence「開始」，英美大學稱畢業典禮為 commencement，寓意畢業不是結束，而是人生新篇章的「起點」）",
+          "meaning": "畢業典禮；人生新開端（源自法語動詞 commence「開始」，寓意畢業不是結束，而是人生新篇章的起點）",
           "level": "C1 學術演講字彙",
           "exampleEn": "At the Stanford commencement address, Steve Jobs shared three defining stories from his life.",
           "exampleZh": "在史丹佛大學畢業典禮演講中，賈伯斯分享了他人生中三個關鍵的故事。"
         }
-      ],
-      "id": 4,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「honored (adj. 深感榮幸的)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 5,
       "start": 30,
       "end": 32.7,
       "en": "From one of the finest universities in the world.",
       "zh": "來自世界上最好的大學之一。",
-      "keywords": [],
-      "id": 5,
-      "grammarNote": "🔊 連音跟讀：注意句中「one of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「one of」尾音 /n/ 直接滑接母音，連讀為 /ˈwʌnəv/",
+      "keywords": []
     },
     {
+      "id": 6,
       "start": 35.6,
       "end": 41.6,
       "en": "Truth be told I never graduated from college.",
       "zh": "說實話，我從未大學畢業。",
+      "grammarNote": "🎯 片語搭配：「Truth be told」意為「說實話、坦白說」，建議整組打包記憶套用 ｜ 💬 口語轉折：句首「Truth be told」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
       "keywords": [
         {
           "word": "Truth be told",
           "lemma": "truth be told",
           "pos": "phr.",
           "phonetic": "/truθ bi toʊld/",
-          "meaning": "說實話、坦白說（母語者在演講或分享個人故事時的經典破題轉折，語氣比 honestly 更真誠有戲劇張力）",
+          "meaning": "說實話、坦白說（母語者在演講或分享個人故事時的經典破題轉折，語氣真誠有張力）",
           "level": "演講高頻片語",
           "exampleEn": "Truth be told, our initial prototype failed three times before we found the right architecture.",
           "exampleZh": "說實話，我們的初代原型失敗了三次，才找到正確的系統架構。"
@@ -112,47 +114,58 @@
           "lemma": "graduate",
           "pos": "v./n.",
           "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
+          "meaning": "畢業；大學畢業生（作動詞唸 /-eɪt/ 且必配 graduate from + 學校；作名詞唸 /-ət/）",
           "level": "B2 核心學術字彙",
           "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
           "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
         }
-      ],
-      "id": 6,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「truth be told」（說實話、坦白說），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 7,
       "start": 41.6,
       "end": 45.9,
       "en": "And this is the closest I've ever gotten to a college graduation.",
       "zh": "這是我離大學畢業最近的一次。",
-      "keywords": [],
-      "id": 7,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🎯 片語搭配：「the closest I've ever gotten to」意為「這輩子距離⋯最近的一次」，建議整組打包記憶套用 ｜ 📐 句型結構：「the closest I've ever gotten」以最高級搭配現在完成式＋ever，用來生動強調「有史以來最⋯的一次」",
+      "keywords": [
+        {
+          "word": "the closest I've ever gotten to",
+          "lemma": "the closest ... ever gotten to",
+          "pos": "phr.",
+          "phonetic": "/ðə ˈkloʊsəst ... ˈɡɑtən tu/",
+          "meaning": "這輩子距離⋯最近的一次（以最高級＋現在完成式＋ever＋get to 生動強調「史上最接近但未真正發生」）",
+          "level": "高分口語句塊",
+          "exampleEn": "Speaking at the graduation ceremony was the closest I have ever gotten to earning a college degree.",
+          "exampleZh": "在畢業典禮上致詞，是我這輩子距離獲得大學學位最近的一次。"
+        }
+      ]
     },
     {
+      "id": 8,
       "start": 48,
       "end": 51.4,
       "en": "Today I want to tell you three stories from my life.",
       "zh": "今天我想告訴你們我一生中的三個故事。",
-      "keywords": [],
-      "id": 8,
-      "grammarNote": "🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 9,
       "start": 51.4,
       "end": 52,
       "en": "That's it.",
       "zh": "就是這樣。",
-      "keywords": [],
-      "id": 9,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 10,
       "start": 52,
       "end": 53.1,
       "en": "No big deal.",
       "zh": "沒什麼大不了的。",
+      "grammarNote": "🎯 片語搭配：「No big deal」意為「沒什麼大不了、小事一樁」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "No big deal",
@@ -164,44 +177,44 @@
           "exampleEn": "Mistakes during rehearsals are no big deal as long as we learn from them.",
           "exampleZh": "彩排時出錯沒什麼大不了，只要我們能從中汲取經驗。"
         }
-      ],
-      "id": 10,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「no big deal」（沒什麼大不了、小事一樁），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 11,
       "start": 53.1,
       "end": 54.9,
       "en": "Just three stories.",
       "zh": "只有三個故事。",
-      "keywords": [],
-      "id": 11,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 12,
       "start": 55.9,
       "end": 59.6,
       "en": "The first story is about connecting the dots.",
-      "zh": "第一個故事是關於連結點。",
+      "zh": "第一個故事是關於把人生的點滴串連起來。",
+      "grammarNote": "🎯 片語搭配：「connecting the dots」意為「把過往的點滴串連起來、融會貫通」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "connecting the dots",
           "lemma": "connect the dots",
           "pos": "phr.",
           "phonetic": "/kəˈnɛkt ðə dɑts/",
-          "meaning": "把過往的點滴串連起來、融會貫通（Steve Jobs 最著名的演講隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
+          "meaning": "把過往的點滴串連起來、融會貫通（經典隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
           "level": "核心慣用語",
           "exampleEn": "You cannot connect the dots looking forward; you can only connect them looking backward.",
           "exampleZh": "你無法預先把未來的點滴串連起來，唯有回首過往時才能看清脈絡。"
         }
-      ],
-      "id": 12,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「connect the dots」（把過往的點滴串連起來、融會貫通），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 13,
       "start": 61,
       "end": 65.8,
       "en": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in.",
       "zh": "前 6 個月後，我從里德學院退學，但後來留了下來。",
+      "grammarNote": "🎯 片語搭配：「dropped out of」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「out of」在美式口語中常拍音連讀作 /ˈaʊɾəv/",
       "keywords": [
         {
           "word": "dropped out of",
@@ -223,24 +236,24 @@
           "exampleEn": "Once I dropped out, I could drop in on the calligraphy classes that truly fascinated me.",
           "exampleZh": "退學之後，我反而能去旁聽那些真正令我著迷的書法課。"
         }
-      ],
-      "id": 13,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「dropped out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 14,
       "start": 65.8,
       "end": 68.7,
       "en": "For another 18 months or so before I really quit.",
       "zh": "又過了18個月左右，我才真正戒菸。",
-      "keywords": [],
-      "id": 14,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 15,
       "start": 69.4,
       "end": 71.1,
       "en": "So why did I drop out?",
       "zh": "那我為什麼退學呢？",
+      "grammarNote": "🎯 片語搭配：「drop out」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「drop out」p 音直接滑向元音，自然連讀作 /drɑp‿aʊt/",
       "keywords": [
         {
           "word": "drop out",
@@ -252,221 +265,306 @@
           "exampleEn": "He decided to drop out of graduate school to launch an AI startup.",
           "exampleZh": "他決定從研究所休學，創辦一家人工智慧新創公司。"
         }
-      ],
-      "id": 15,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「drop out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 16,
       "start": 72.2,
       "end": 74.4,
       "en": "It started before I was born.",
       "zh": "這在我出生前就開始了。",
-      "keywords": [],
-      "id": 16,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 17,
       "start": 75.3,
       "end": 81.3,
       "en": "My biological mother was a young, unwed graduate student, and she decided to put me up for adoption.",
       "zh": "我的親生母親是一位年輕的未婚研究生，她決定將我送養。",
+      "grammarNote": "🎯 片語搭配：「put me up for adoption」意為「送養、將交由他人領養」，建議整組打包記憶套用",
       "keywords": [
         {
-          "word": "graduate",
-          "lemma": "graduate",
-          "pos": "v./n.",
-          "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
-          "level": "B2 核心學術字彙",
-          "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
-          "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
+          "word": "put me up for adoption",
+          "lemma": "put up for adoption",
+          "pos": "phr.",
+          "phonetic": "/pʊt ʌp fɔr əˈdɑpʃən/",
+          "meaning": "送養、將（嬰兒）交由他人領養（標準美語法律與生活搭配詞，動詞必配 put up for）",
+          "level": "C1 敘事搭配詞",
+          "exampleEn": "She decided to put her newborn baby up for adoption so the child could receive a college education.",
+          "exampleZh": "她決定將剛出生的嬰兒交由他人領養，好讓孩子能獲得大學教育。"
+        },
+        {
+          "word": "biological mother",
+          "lemma": "biological mother",
+          "pos": "phr.",
+          "phonetic": "/ˌbaɪəˈlɑdʒɪkəl ˈmʌðɚ/",
+          "meaning": "生母、血緣上的母親（對應 adoptive mother「養母」或 biological parents「生父母」）",
+          "level": "B2 精準生活詞組",
+          "exampleEn": "His biological mother insisted that his adoptive parents promise to send him to college.",
+          "exampleZh": "他的生母堅持養父母必須承諾未來讓他上大學。"
         }
-      ],
-      "id": 17,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「graduate (v./n. 畢業)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 18,
       "start": 82.4,
       "end": 88.6,
       "en": "She felt very strongly that I should be adopted by college graduates, so everything was all set for me to.",
       "zh": "她非常強烈地認為我應該被大學畢業生收養，所以一切都為我準備好了。",
+      "grammarNote": "💡 核心用字：「adopted」（adopt v.）在此表達「採納、採用」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
+        {
+          "word": "adopted",
+          "lemma": "adopt",
+          "pos": "v.",
+          "phonetic": "/əˈdɑpt/",
+          "meaning": "採納、採用（新技術／制度）；領養（孩子）（注意勿與 adapt「適應、改編」混淆！）",
+          "level": "B2 商務與生活雙棲",
+          "exampleEn": "Enterprise teams quickly adopted the new inference stack once latency dropped below ten milliseconds.",
+          "exampleZh": "一旦延遲降到十毫秒以下，企業團隊便迅速「採用」了這套新推論架構。"
+        },
         {
           "word": "graduates",
           "lemma": "graduate",
           "pos": "v./n.",
           "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
+          "meaning": "畢業；大學畢業生（作動詞唸 /-eɪt/ 且必配 graduate from + 學校；作名詞唸 /-ət/）",
           "level": "B2 核心學術字彙",
           "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
           "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
         }
-      ],
-      "id": 18,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「graduate (v./n. 畢業)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 19,
       "start": 88.6,
       "end": 91.1,
       "en": "Be adopted at birth by a lawyer and his wife.",
       "zh": "出生時被律師及其妻子收養。",
-      "keywords": [],
-      "id": 19,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「adopted」（adopt v.）在此表達「採納、採用」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "adopted",
+          "lemma": "adopt",
+          "pos": "v.",
+          "phonetic": "/əˈdɑpt/",
+          "meaning": "採納、採用（新技術／制度）；領養（孩子）（注意勿與 adapt「適應、改編」混淆！）",
+          "level": "B2 商務與生活雙棲",
+          "exampleEn": "Enterprise teams quickly adopted the new inference stack once latency dropped below ten milliseconds.",
+          "exampleZh": "一旦延遲降到十毫秒以下，企業團隊便迅速「採用」了這套新推論架構。"
+        }
+      ]
     },
     {
+      "id": 20,
       "start": 91.7,
       "end": 97.5,
       "en": "Except that when I popped out they decided at the last minute that they really wanted a girl.",
       "zh": "只是當我突然出現時，他們在最後一刻決定他們真的想要一個女孩。",
-      "keywords": [],
-      "id": 20,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 21,
       "start": 97.9,
       "end": 104.5,
       "en": "So my parents, who were on a waiting list, got a call in the middle of the night asking: \"We have an unexpected.",
       "zh": "因此，我的父母在候補名單上，半夜接到電話詢問：「我們遇到了意外情況。",
-      "keywords": [],
-      "id": 21,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 22,
       "start": 104.5,
       "end": 106.9,
       "en": "Baby boy; do you want him?\"",
       "zh": "男嬰；你想要他嗎？ 」",
-      "keywords": [],
-      "id": 22,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 23,
       "start": 107.4,
       "end": 109.5,
       "en": "They said: \"Of course.\"",
       "zh": "他們說：「當然。 」",
-      "keywords": [],
-      "id": 23,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 24,
       "start": 109.5,
       "end": 115.3,
       "en": "My biological mother later found out that my mother had never graduated from college.",
       "zh": "我的親生母親後來發現我的母親從未大學畢業。",
+      "grammarNote": "🎯 片語搭配：「biological mother」意為「生母、血緣上的母親」，建議整組打包記憶套用",
       "keywords": [
+        {
+          "word": "biological mother",
+          "lemma": "biological mother",
+          "pos": "phr.",
+          "phonetic": "/ˌbaɪəˈlɑdʒɪkəl ˈmʌðɚ/",
+          "meaning": "生母、血緣上的母親（對應 adoptive mother「養母」或 biological parents「生父母」）",
+          "level": "B2 精準生活詞組",
+          "exampleEn": "His biological mother insisted that his adoptive parents promise to send him to college.",
+          "exampleZh": "他的生母堅持養父母必須承諾未來讓他上大學。"
+        },
         {
           "word": "graduated",
           "lemma": "graduate",
           "pos": "v./n.",
           "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
+          "meaning": "畢業；大學畢業生（作動詞唸 /-eɪt/ 且必配 graduate from + 學校；作名詞唸 /-ət/）",
           "level": "B2 核心學術字彙",
           "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
           "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
         }
-      ],
-      "id": 24,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「graduate (v./n. 畢業)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 25,
       "start": 115.3,
       "end": 118.5,
       "en": "And that my father had never graduated from high school.",
       "zh": "而我父親從未高中畢業。",
+      "grammarNote": "💡 核心用字：「graduated」（graduate v./n.）在此表達「畢業」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "graduated",
           "lemma": "graduate",
           "pos": "v./n.",
           "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
+          "meaning": "畢業；大學畢業生（作動詞唸 /-eɪt/ 且必配 graduate from + 學校；作名詞唸 /-ət/）",
           "level": "B2 核心學術字彙",
           "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
           "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
         }
-      ],
-      "id": 25,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「graduate (v./n. 畢業)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 26,
       "start": 119.2,
       "end": 122.5,
       "en": "She refused to sign the final adoption papers.",
       "zh": "她拒絕簽署最終的收養文件。",
-      "keywords": [],
-      "id": 26,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「adoption」（adoption n.）在此表達「普及採納率」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "adoption",
+          "lemma": "adoption",
+          "pos": "n.",
+          "phonetic": "/əˈdɑpʃən/",
+          "meaning": "（技術）普及採納率；收養／領養（如 cloud adoption「雲端普及」與 put up for adoption「送養」）",
+          "level": "B2 商務與法律核心字",
+          "exampleEn": "Rapid industry adoption turned accelerated computing from a niche tool into global infrastructure.",
+          "exampleZh": "快速的產業「普及採納」讓加速運算從小眾工具躍升為全球基礎設施。"
+        }
+      ]
     },
     {
+      "id": 27,
       "start": 123.4,
       "end": 129.7,
       "en": "She only relented a few months later when my parents promised that I would go to college.",
       "zh": "幾個月後，當我父母答應我要上大學時，她才態度軟化。",
-      "keywords": [],
-      "id": 27,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「relented」（relent v.）在此表達「軟化讓步、終於改變初衷答應」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "relented",
+          "lemma": "relent",
+          "pos": "v.",
+          "phonetic": "/rɪˈlɛnt/",
+          "meaning": "軟化讓步、終於改變初衷答應（在歷經長期堅持或拒絕後態度放軟，形容詞 relentless 表「堅持不懈的」）",
+          "level": "C1 進階敘事動詞",
+          "exampleEn": "She only relented months later when his adoptive parents solemnly promised he would go to college.",
+          "exampleZh": "直到幾個月後養父母鄭重承諾未來一定讓他上大學，她才「軟化讓步」。"
+        }
+      ]
     },
     {
+      "id": 28,
       "start": 129.7,
       "end": 132.5,
       "en": "This was the start in my life.",
       "zh": "這是我人生的開始。",
-      "keywords": [],
-      "id": 28,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 29,
       "start": 132.5,
       "end": 136.4,
       "en": "And 17 years later I did go to college.",
       "zh": "17年後我上了大學。",
-      "keywords": [],
-      "id": 29,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 30,
       "start": 136.4,
       "end": 144.3,
       "en": "But I naively chose a college that was almost as expensive as Stanford, and all of my working-class parents'.",
       "zh": "但我天真地選擇了一所幾乎與史丹佛大學和我所有工薪階層父母的大學一樣昂貴的大學。",
-      "keywords": [],
-      "id": 30,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": [
+        {
+          "word": "naively",
+          "lemma": "naive",
+          "pos": "adj.",
+          "phonetic": "/naɪˈiv/",
+          "meaning": "天真稚氣的、過於簡化缺乏歷練的（兩音節唸 /naɪˈiv/，也可形容演算法「樸素的基礎假設」）",
+          "level": "B2 思辨高頻形容詞",
+          "exampleEn": "You have to trust that curiosity matters, even when the idea looks completely naive at the start.",
+          "exampleZh": "你必須相信好奇心的價值，即使一開始看來有些「天真不切實際」。"
+        }
+      ]
     },
     {
+      "id": 31,
       "start": 144.3,
       "end": 146.8,
       "en": "Savings were being spent on my college tuition.",
       "zh": "積蓄都花在我的大學學費上了。",
-      "keywords": [],
-      "id": 31,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「tuition」（tuition n.）在此表達「大學學費、授課教學指導費」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "tuition",
+          "lemma": "tuition",
+          "pos": "n.",
+          "phonetic": "/tuˈɪʃən/",
+          "meaning": "大學學費、授課教學指導費（注意：英語談大學學費專指 tuition / tuition fees，而非 fee 單用）",
+          "level": "B2 校園與海外留學必備",
+          "exampleEn": "Reed College was almost as expensive as Stanford, consuming all of his working-class parents' savings for tuition.",
+          "exampleZh": "里德學院幾乎和史丹佛一樣昂貴，為了支付「學費」，他藍領父母的積蓄幾乎花光。"
+        }
+      ]
     },
     {
+      "id": 32,
       "start": 147.6,
       "end": 150.4,
       "en": "After six months, I couldn't see the value in it.",
       "zh": "六個月後，我看不到它的價值。",
-      "keywords": [],
-      "id": 32,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 33,
       "start": 150.7,
       "end": 152.8,
       "en": "I had no idea what I wanted to do with my life.",
       "zh": "我不知道我這一生想做什麼。",
-      "keywords": [],
-      "id": 33,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 34,
       "start": 152.8,
       "end": 156.4,
       "en": "And no idea how college was going to help me figure it out.",
       "zh": "也不知道大學將如何幫助我解決這個問題。",
+      "grammarNote": "🎯 片語搭配：「figure it out」意為「想出解決辦法、弄明白、搞懂」，建議整組打包記憶套用 ｜ 🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
       "keywords": [
         {
           "word": "figure it out",
@@ -478,24 +576,24 @@
           "exampleEn": "Give me twenty minutes to inspect the logs and figure out why the latency spiked.",
           "exampleZh": "給我二十分鐘檢查系統日誌，找出延遲飆升的原因。"
         }
-      ],
-      "id": 34,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「figure out」（想出解決辦法、弄明白、搞懂），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 35,
       "start": 156.8,
       "end": 160.9,
       "en": "And here I was spending all of the money my parents had saved their entire life.",
       "zh": "在這裡，我花掉了我父母一生中所積蓄的所有錢。",
-      "keywords": [],
-      "id": 35,
-      "grammarNote": "🔊 連音跟讀：注意句中「all of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「all of」子音尾音直接與弱化的 of (/əv/) 緊密連讀",
+      "keywords": []
     },
     {
+      "id": 36,
       "start": 162.6,
       "end": 166.9,
       "en": "So I decided to drop out and trust that it would all work out OK.",
       "zh": "所以我決定退學並相信一切都會好起來的。",
+      "grammarNote": "🎯 片語搭配：「drop out」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「drop out」p 音直接滑向元音，自然連讀作 /drɑp‿aʊt/",
       "keywords": [
         {
           "word": "drop out",
@@ -506,25 +604,35 @@
           "level": "必學動詞片語",
           "exampleEn": "He decided to drop out of graduate school to launch an AI startup.",
           "exampleZh": "他決定從研究所休學，創辦一家人工智慧新創公司。"
+        },
+        {
+          "word": "work out",
+          "lemma": "work out",
+          "pos": "phr.",
+          "phonetic": "/wɝk‿aʊt/",
+          "meaning": "順利解決、證明有效、最終圓滿（事情發展如願；另亦可指「上健身房運動」或「計算出答案」）",
+          "level": "高頻多義片語",
+          "exampleEn": "Even when your path feels uncertain today, you have to trust that things will work out.",
+          "exampleZh": "即使眼前的道路看似充滿未知，你仍要相信一切終會水到渠成。"
         }
-      ],
-      "id": 36,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「drop out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 37,
       "start": 166.9,
       "end": 172.8,
       "en": "It was pretty scary at the time, but looking back it was one of the best decisions I ever made.",
       "zh": "當時這非常可怕，但現在回想起來，這是我做過的最好的決定之一。",
-      "keywords": [],
-      "id": 37,
-      "grammarNote": "🔊 連音跟讀：注意句中「one of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「one of」尾音 /n/ 直接滑接母音，連讀為 /ˈwʌnəv/",
+      "keywords": []
     },
     {
+      "id": 38,
       "start": 174.1,
       "end": 179.5,
       "en": "The minute I dropped out I could stop taking the required classes that didn't interest me.",
       "zh": "從我退學的那一刻起，我就可以停止參加我不感興趣的必修課程。",
+      "grammarNote": "🎯 片語搭配：「dropped out」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「dropped out」p 音直接滑向元音，自然連讀作 /drɑp‿aʊt/",
       "keywords": [
         {
           "word": "dropped out",
@@ -536,15 +644,15 @@
           "exampleEn": "He decided to drop out of graduate school to launch an AI startup.",
           "exampleZh": "他決定從研究所休學，創辦一家人工智慧新創公司。"
         }
-      ],
-      "id": 38,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「dropped out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 39,
       "start": 179.7,
       "end": 183.6,
       "en": "And begin dropping in on the ones that looked interesting.",
       "zh": "並開始拜訪那些看起來有趣的人。",
+      "grammarNote": "🎯 片語搭配：「dropping in on」意為「旁聽、順道拜訪」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "dropping in on",
@@ -556,60 +664,60 @@
           "exampleEn": "Once I dropped out, I could drop in on the calligraphy classes that truly fascinated me.",
           "exampleZh": "退學之後，我反而能去旁聽那些真正令我著迷的書法課。"
         }
-      ],
-      "id": 39,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop in / drop-in」（旁聽、順道拜訪），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 40,
       "start": 184.8,
       "end": 186.3,
       "en": "It wasn't all romantic.",
       "zh": "這並不全是浪漫的。",
-      "keywords": [],
-      "id": 40,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 41,
       "start": 186.3,
       "end": 190.5,
       "en": "I didn't have a dorm room, so I slept on the floor in friends' rooms.",
       "zh": "我沒有宿舍，所以我睡在朋友房間的地板上。",
-      "keywords": [],
-      "id": 41,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 42,
       "start": 190.6,
       "end": 197.3,
       "en": "I returned coke bottles for the 5 cent deposits to buy food with, and I would walk the 7 miles across town every Sunday.",
       "zh": "我用 5 美分的押金退還了可樂瓶來買食物，每個星期天我都會步行 7 英里穿過城鎮。",
-      "keywords": [],
-      "id": 42,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 43,
       "start": 197.3,
       "end": 201.9,
       "en": "Night to get one good meal a week at the Hare Krishna temple.",
       "zh": "每週晚上在哈瑞奎師那神殿享用一頓美餐。",
-      "keywords": [],
-      "id": 43,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 44,
       "start": 201.9,
       "end": 203.1,
       "en": "I loved it.",
       "zh": "我喜歡它。",
-      "keywords": [],
-      "id": 44,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 45,
       "start": 203.8,
       "end": 209.7,
       "en": "And much of what I stumbled into by following my curiosity and intuition turned out to be priceless later on.",
       "zh": "我跟隨自己的好奇心和直覺而偶然發現的許多東西後來都被證明是無價的。",
+      "grammarNote": "🎯 片語搭配：「turned out to be」意為「結果卻是⋯、後來證明是⋯」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「turned out」鼻音與母音連貫讀作 /tɝn‿aʊt/",
       "keywords": [
         {
           "word": "turned out to be",
@@ -631,44 +739,55 @@
           "exampleEn": "Much of what I stumbled into by following my curiosity proved priceless later on.",
           "exampleZh": "許多我當初跟隨好奇心而誤打誤撞接觸的事物，後來都證明價值連城。"
         }
-      ],
-      "id": 45,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「turn out (to be)」（結果卻是⋯、後來證明是⋯），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「turned out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 46,
       "start": 209.7,
       "end": 218,
       "en": "Let me give you one example: Reed College at that time offered perhaps the best calligraphy instruction in the country.",
       "zh": "讓我舉個例子：里德學院當時提供的書法教學可能是全國最好的。",
+      "grammarNote": "💡 核心用字：「calligraphy」（calligraphy n.）在此表達「書法、優美的手寫字體藝術」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "calligraphy",
           "lemma": "calligraphy",
           "pos": "n.",
           "phonetic": "/kəˈlɪɡrəfi/",
-          "meaning": "書法、優美的手寫字體藝術（字根拆解：希臘文 kalli-「美麗」+ -graphy「書寫、描繪」）",
+          "meaning": "書法、優美的手寫字體藝術（希臘字根 kalli-「美麗」+ -graphy「書寫、描繪」）",
           "level": "C1 藝術與人文",
           "exampleEn": "Reed College offered perhaps the finest calligraphy instruction in the entire country.",
           "exampleZh": "里德學院當時提供了全美最頂尖的書法藝術課程。"
         }
-      ],
-      "id": 46,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「calligraphy (n. 書法、優美的手寫字體藝術)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 47,
       "start": 218.3,
       "end": 225.1,
       "en": "Throughout the campus every poster, every label on every drawer, was beautifully hand calligraphed.",
       "zh": "整個校園的每張海報、每個抽屜上的每個標籤都是精美的手寫體。",
-      "keywords": [],
-      "id": 47,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「calligraphed」（calligraph v.）在此表達「以書法體手寫繪製」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "calligraphed",
+          "lemma": "calligraph",
+          "pos": "v.",
+          "phonetic": "/ˈkælɪˌɡræf/",
+          "meaning": "以書法體手寫繪製（常用過去分詞 hand-calligraphed 形容「手工精繪的書法字標示」）",
+          "level": "C2 進階設計動詞",
+          "exampleEn": "Every poster and drawer label across the campus was beautifully hand-calligraphed.",
+          "exampleZh": "校園裡每張海報和每個抽屜上的標籤，都是極其優美的「手工書寫字體」。"
+        }
+      ]
     },
     {
+      "id": 48,
       "start": 225.4,
       "end": 228.9,
       "en": "Because I had dropped out and didn't have to take the normal classes.",
       "zh": "因為我已經退學了，所以不用上正常的課程。",
+      "grammarNote": "🎯 片語搭配：「dropped out」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 🔊 連音與弱讀：表「必須」時「have to」常清音化連讀為 hafta /ˈhæftə/",
       "keywords": [
         {
           "word": "dropped out",
@@ -680,120 +799,163 @@
           "exampleEn": "He decided to drop out of graduate school to launch an AI startup.",
           "exampleZh": "他決定從研究所休學，創辦一家人工智慧新創公司。"
         }
-      ],
-      "id": 48,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「dropped out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 49,
       "start": 229.7,
       "end": 232.7,
       "en": "I decided to take a calligraphy class to learn how to do this.",
       "zh": "我決定參加書法課來學習如何做到這一點。",
+      "grammarNote": "💡 核心用字：「calligraphy」（calligraphy n.）在此表達「書法、優美的手寫字體藝術」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "calligraphy",
           "lemma": "calligraphy",
           "pos": "n.",
           "phonetic": "/kəˈlɪɡrəfi/",
-          "meaning": "書法、優美的手寫字體藝術（字根拆解：希臘文 kalli-「美麗」+ -graphy「書寫、描繪」）",
+          "meaning": "書法、優美的手寫字體藝術（希臘字根 kalli-「美麗」+ -graphy「書寫、描繪」）",
           "level": "C1 藝術與人文",
           "exampleEn": "Reed College offered perhaps the finest calligraphy instruction in the entire country.",
           "exampleZh": "里德學院當時提供了全美最頂尖的書法藝術課程。"
         }
-      ],
-      "id": 49,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「calligraphy (n. 書法、優美的手寫字體藝術)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 50,
       "start": 233.1,
       "end": 239.7,
       "en": "I learned about serif and san serif typefaces, about varying the amount of space between different letter combinations.",
       "zh": "我了解了襯線和無襯線字體，以及改變不同字母組合之間的空格量。",
-      "keywords": [],
-      "id": 50,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「typefaces」（typeface n.）在此表達「字體家族設計」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "typefaces",
+          "lemma": "typeface",
+          "pos": "n.",
+          "phonetic": "/ˈtaɪpfeɪs/",
+          "meaning": "字體家族設計（如 Serif 襯線體與 Sans-serif 無襯線體的總設計；font 則指具體尺寸字重）",
+          "level": "C1 設計與前端術語",
+          "exampleEn": "Learning about serif and sans-serif typefaces shaped the first Macintosh display.",
+          "exampleZh": "對襯線與無襯線「字體」設計的認識，形塑了第一代麥金塔電腦的螢幕呈現。"
+        }
+      ]
     },
     {
+      "id": 51,
       "start": 239.8,
       "end": 242.4,
       "en": "About what makes great typography great.",
       "zh": "關於什麼讓優秀的排版變得偉大。",
+      "grammarNote": "💡 核心用字：「typography」（typography n.）在此表達「字體排印學、版面字型設計」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "typography",
           "lemma": "typography",
           "pos": "n.",
           "phonetic": "/taɪˈpɑɡrəfi/",
-          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺美感的專業領域，是現代 UI/UX 設計的基石）",
-          "level": "B2 設計與出版專業",
+          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺層次的專業領域，是現代介面設計的基石）",
+          "level": "B2 設計與 UI 核心",
           "exampleEn": "Good typography makes complex digital interfaces feel effortless and pleasurable to read.",
           "exampleZh": "優秀的字體排印設計，能讓複雜的數位介面讀起來毫不費力且賞心悅目。"
         }
-      ],
-      "id": 51,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「typography (n. 字體排印學、版面字型設計)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 52,
       "start": 243.4,
       "end": 251.4,
       "en": "It was beautiful, historical, artistically subtle in a way that science can't capture, and I found it fascinating.",
       "zh": "它美麗、歷史悠久、藝術微妙，是科學無法捕捉的，我發現它很迷人。",
-      "keywords": [],
-      "id": 52,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「subtle」（subtle adj.）在此表達「細微精妙的、不容易察覺但關鍵的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "subtle",
+          "lemma": "subtle",
+          "pos": "adj.",
+          "phonetic": "/ˈsʌtəl/",
+          "meaning": "細微精妙的、不容易察覺但關鍵的（注意 b 不發音，唸 /ˈsʌtəl/！名詞為 subtlety「微妙之處」）",
+          "level": "C1 高頻精準字彙",
+          "exampleEn": "Good visual design often hinges on subtle variations in spacing and alignment.",
+          "exampleZh": "優秀的視覺設計往往取決於間距與對齊上「細微而精妙」的差異。"
+        },
+        {
+          "word": "fascinating",
+          "lemma": "fascinating",
+          "pos": "adj.",
+          "phonetic": "/ˈfæsəˌneɪtɪŋ/",
+          "meaning": "極為迷人的、令人深深著迷的（比 interesting 更有「吸引住目光、令人讚嘆」的張力）",
+          "level": "B2 高雅口語形容詞",
+          "exampleEn": "Typography felt artistically subtle in a way that purely quantitative science cannot capture—I found it fascinating.",
+          "exampleZh": "字體排印那種純粹科學難以捕捉的細膩藝術美感，讓我覺得無比「迷人」。"
+        }
+      ]
     },
     {
+      "id": 53,
       "start": 252.2,
       "end": 256.8,
       "en": "None of this had even a hope of any practical application in my life.",
       "zh": "這些都沒有希望在我的生活中得到任何實際應用。",
-      "keywords": [],
-      "id": 53,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「application」（application n.）在此表達「實際應用場景」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "application",
+          "lemma": "application",
+          "pos": "n.",
+          "phonetic": "/ˌæpləˈkeɪʃən/",
+          "meaning": "實際應用場景；應用程式；申請書（源自 apply，看語境分辨是指落地應用、App 軟體或職缺申請）",
+          "level": "B2 多義核心字",
+          "exampleEn": "Real-world industrial applications demand strict reliability alongside impressive benchmarks.",
+          "exampleZh": "真實工業界的「落地應用」除了亮眼的基準分數外，更要求極致的可靠性。"
+        }
+      ]
     },
     {
+      "id": 54,
       "start": 257.6,
       "end": 263.3,
       "en": "But ten years later, when we were designing the first Macintosh computer, it all came back to me.",
       "zh": "但十年後，當我們設計第一台麥金塔電腦時，這一切又回到了我的腦海中。",
-      "keywords": [],
-      "id": 54,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 55,
       "start": 263.3,
       "end": 265.5,
       "en": "And we designed it all into the Mac.",
       "zh": "我們將其全部設計到 Mac 中。",
-      "keywords": [],
-      "id": 55,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 56,
       "start": 265.5,
       "end": 268.9,
       "en": "It was the first computer with beautiful typography.",
       "zh": "這是第一台具有漂亮排版的計算機。",
+      "grammarNote": "💡 核心用字：「typography」（typography n.）在此表達「字體排印學、版面字型設計」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "typography",
           "lemma": "typography",
           "pos": "n.",
           "phonetic": "/taɪˈpɑɡrəfi/",
-          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺美感的專業領域，是現代 UI/UX 設計的基石）",
-          "level": "B2 設計與出版專業",
+          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺層次的專業領域，是現代介面設計的基石）",
+          "level": "B2 設計與 UI 核心",
           "exampleEn": "Good typography makes complex digital interfaces feel effortless and pleasurable to read.",
           "exampleZh": "優秀的字體排印設計，能讓複雜的數位介面讀起來毫不費力且賞心悅目。"
         }
-      ],
-      "id": 56,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「typography (n. 字體排印學、版面字型設計)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 57,
       "start": 269.5,
       "end": 277.1,
       "en": "If I had never dropped in on that single course in college, the Mac would have never had multiple typefaces or proportionally spaced fonts.",
       "zh": "如果我在大學時從未旁聽過這一門課程，那麼 Mac 就不會擁有多種字體或按比例間隔的字體。",
+      "grammarNote": "🎯 片語搭配：「dropped in on」意為「旁聽、順道拜訪」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "dropped in on",
@@ -806,33 +968,33 @@
           "exampleZh": "退學之後，我反而能去旁聽那些真正令我著迷的書法課。"
         },
         {
-          "word": "proportionally",
-          "lemma": "proportionally",
-          "pos": "adv.",
-          "phonetic": "/prəˈpɔrʃənəli/",
-          "meaning": "成比例地、相應地（形容詞 proportional 常搭配 proportional to，指依字母寬度或數值大小按比例配置）",
-          "level": "B2 學術與工程副詞",
-          "exampleEn": "The Macintosh was the first personal computer with proportionally spaced fonts.",
-          "exampleZh": "麥金塔是史上第一台具備「成比例字距」優美字型的個人電腦。"
+          "word": "typefaces",
+          "lemma": "typeface",
+          "pos": "n.",
+          "phonetic": "/ˈtaɪpfeɪs/",
+          "meaning": "字體家族設計（如 Serif 襯線體與 Sans-serif 無襯線體的總設計；font 則指具體尺寸字重）",
+          "level": "C1 設計與前端術語",
+          "exampleEn": "Learning about serif and sans-serif typefaces shaped the first Macintosh display.",
+          "exampleZh": "對襯線與無襯線「字體」設計的認識，形塑了第一代麥金塔電腦的螢幕呈現。"
         }
-      ],
-      "id": 57,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop in / drop-in」（旁聽、順道拜訪），建議整組打包記憶，口說時直接套用；📐 句型解析：「If + 過去完成式, would have + Vpp」為第三類與過去事實相反的假設語氣，用來回顧人生關鍵轉折"
+      ]
     },
     {
+      "id": 58,
       "start": 277.4,
       "end": 283.5,
       "en": "And since Windows just copied the Mac, it's likely that no personal computer would have them.",
       "zh": "由於 Windows 只是複製了 Mac，因此很可能沒有個人電腦會擁有它們。",
-      "keywords": [],
-      "id": 58,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 59,
       "start": 287.1,
       "end": 294,
       "en": "If I had never dropped out, I would have never dropped in on this calligraphy class.",
       "zh": "如果我沒有退學，我就不會旁聽這個書法課。",
+      "grammarNote": "🎯 片語搭配：「dropped out」意為「休學、退學、中途退出」，建議整組打包記憶套用 ｜ 📐 假設語氣：「If I had never dropped out, I would have...」為與過去事實相反的條件句（Had/past perfect＋would have Vpp），用來回顧關鍵轉折",
       "keywords": [
         {
           "word": "dropped out",
@@ -854,347 +1016,358 @@
           "exampleEn": "Once I dropped out, I could drop in on the calligraphy classes that truly fascinated me.",
           "exampleZh": "退學之後，我反而能去旁聽那些真正令我著迷的書法課。"
         }
-      ],
-      "id": 59,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drop out (of)」（休學、退學、中途退出），建議整組打包記憶，口說時直接套用；📐 句型解析：「If + 過去完成式, would have + Vpp」為第三類與過去事實相反的假設語氣，用來回顧人生關鍵轉折"
+      ]
     },
     {
+      "id": 60,
       "start": 294.1,
       "end": 298,
       "en": "And personal computers might not have the wonderful typography that they do.",
       "zh": "個人電腦可能沒有它們那麼出色的排版。",
+      "grammarNote": "💡 核心用字：「typography」（typography n.）在此表達「字體排印學、版面字型設計」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "typography",
           "lemma": "typography",
           "pos": "n.",
           "phonetic": "/taɪˈpɑɡrəfi/",
-          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺美感的專業領域，是現代 UI/UX 設計的基石）",
-          "level": "B2 設計與出版專業",
+          "meaning": "字體排印學、版面字型設計（研究字距、字重與視覺層次的專業領域，是現代介面設計的基石）",
+          "level": "B2 設計與 UI 核心",
           "exampleEn": "Good typography makes complex digital interfaces feel effortless and pleasurable to read.",
           "exampleZh": "優秀的字體排印設計，能讓複雜的數位介面讀起來毫不費力且賞心悅目。"
         }
-      ],
-      "id": 60,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「typography (n. 字體排印學、版面字型設計)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 61,
       "start": 298,
       "end": 302.4,
       "en": "Of course it was impossible to connect the dots looking forward when I was in college.",
       "zh": "當然，當我上大學時，不可能將未來的點點滴滴連結起來。",
+      "grammarNote": "🎯 片語搭配：「connect the dots」意為「把過往的點滴串連起來、融會貫通」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "connect the dots",
           "lemma": "connect the dots",
           "pos": "phr.",
           "phonetic": "/kəˈnɛkt ðə dɑts/",
-          "meaning": "把過往的點滴串連起來、融會貫通（Steve Jobs 最著名的演講隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
+          "meaning": "把過往的點滴串連起來、融會貫通（經典隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
           "level": "核心慣用語",
           "exampleEn": "You cannot connect the dots looking forward; you can only connect them looking backward.",
           "exampleZh": "你無法預先把未來的點滴串連起來，唯有回首過往時才能看清脈絡。"
         }
-      ],
-      "id": 61,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「connect the dots」（把過往的點滴串連起來、融會貫通），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 62,
       "start": 302.4,
       "end": 306.6,
       "en": "But it was very, very clear looking backwards ten years later.",
       "zh": "但十年後回顧過去，情況就非常非常清楚了。",
-      "keywords": [],
-      "id": 62,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 63,
       "start": 307.1,
       "end": 312.5,
       "en": "Again, you can't connect the dots looking forward; you can only connect them looking backwards.",
       "zh": "再說一次，你無法向前看將這些點連接起來；你只能向後看才能將它們連結起來。",
+      "grammarNote": "🎯 片語搭配：「connect the dots」意為「把過往的點滴串連起來、融會貫通」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "connect the dots",
           "lemma": "connect the dots",
           "pos": "phr.",
           "phonetic": "/kəˈnɛkt ðə dɑts/",
-          "meaning": "把過往的點滴串連起來、融會貫通（Steve Jobs 最著名的演講隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
+          "meaning": "把過往的點滴串連起來、融會貫通（經典隱喻：人生當下看似無關的經歷，回頭看都會串連成有意義的軌跡）",
           "level": "核心慣用語",
           "exampleEn": "You cannot connect the dots looking forward; you can only connect them looking backward.",
           "exampleZh": "你無法預先把未來的點滴串連起來，唯有回首過往時才能看清脈絡。"
         }
-      ],
-      "id": 63,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「connect the dots」（把過往的點滴串連起來、融會貫通），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 64,
       "start": 312.9,
       "end": 316.4,
       "en": "So you have to trust that the dots will somehow connect in your future.",
       "zh": "所以你必須相信這些點會在你的未來以某種方式連結起來。",
-      "keywords": [],
-      "id": 64,
-      "grammarNote": "🔊 連音跟讀：注意句中「have to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「必須」時「have to」常清音化連讀為 hafta /ˈhæftə/",
+      "keywords": []
     },
     {
+      "id": 65,
       "start": 316.7,
       "end": 321.4,
       "en": "You have to trust in something, your gut, destiny, life, karma, whatever.",
       "zh": "你必須相信一些東西，你的直覺、命運、生活、業力，等等。",
-      "keywords": [],
-      "id": 65,
-      "grammarNote": "🔊 連音跟讀：注意句中「have to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「必須」時「have to」常清音化連讀為 hafta /ˈhæftə/",
+      "keywords": []
     },
     {
+      "id": 66,
       "start": 322.4,
       "end": 328.1,
       "en": "Beleiveing that the dots will connect down the road will give you the confidence to follow your heart.",
       "zh": "相信這些點點滴滴會在未來的道路上串聯起來，這會讓你有信心追隨自己的內心。",
-      "keywords": [],
-      "id": 66,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 句型結構：動名詞片語「Beleiveing that the dots」當主詞（視為單數概念），常用於自然談論某項經驗或做法",
+      "keywords": []
     },
     {
+      "id": 67,
       "start": 328.1,
       "end": 333.4,
       "en": "Even when it leads you off the well worn path, and that will make all the difference.",
       "zh": "即使它引導你偏離老路，那也會讓一切變得不同。",
-      "keywords": [],
-      "id": 67,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 68,
       "start": 338.6,
       "end": 342.7,
       "en": "My second story is about love and loss.",
       "zh": "我的第二個故事是關於愛與失去。",
-      "keywords": [],
-      "id": 68,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 69,
       "start": 344,
       "end": 347.9,
       "en": "I was lucky I found what I loved to do early in life.",
       "zh": "我很幸運，我很早就找到了喜歡做的事情。",
-      "keywords": [],
-      "id": 69,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 70,
       "start": 348.3,
       "end": 351.5,
       "en": "Woz and I started Apple in my parents garage when I was 20.",
       "zh": "我 20 歲時，沃茲和我在父母的車庫裡創辦了蘋果公司。",
-      "keywords": [],
-      "id": 70,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 71,
       "start": 351.9,
       "end": 355.3,
       "en": "We worked hard, and in 10 years Apple had grown from just the two of.",
       "zh": "我們努力工作，十年間，蘋果公司從只有兩人發展壯大。",
-      "keywords": [],
-      "id": 71,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 72,
       "start": 355.3,
       "end": 359.6,
       "en": "Us in a garage into a $2 billion company with over 4000 employees.",
       "zh": "我們從一個車庫變成了一家價值 20 億美元、擁有 4000 多名員工的公司。",
-      "keywords": [],
-      "id": 72,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 73,
       "start": 359.7,
       "end": 365.6,
       "en": "We had just released our finest creation the Macintosh a year earlier, and I had just turned 30.",
       "zh": "一年前，我們剛剛發布了我們最好的產品 Macintosh，當時我剛剛滿 30 歲。",
-      "keywords": [],
-      "id": 73,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 74,
       "start": 366.4,
       "end": 367.9,
       "en": "And then I got fired.",
       "zh": "然後我被解雇了。",
-      "keywords": [],
-      "id": 74,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 75,
       "start": 369.1,
       "end": 371.9,
       "en": "How can you get fired from a company you started?",
       "zh": "你怎麼會被自己創辦的公司解僱？",
-      "keywords": [],
-      "id": 75,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 76,
       "start": 372.4,
       "end": 378.5,
       "en": "Well, as Apple grew we hired someone who I thought was very talented to run the company with me.",
       "zh": "嗯，隨著蘋果公司的發展，我們聘請了一位我認為非常有才華的人來與我一起管理公司。",
-      "keywords": [],
-      "id": 76,
-      "grammarNote": "💬 母語語感：句首的語氣轉折詞（Discourse Marker）在演講中並非贅字，而是用來提示聽眾「接下來要切換視角或舉例了」"
+      "grammarNote": "💬 口語轉折：句首「Well」是母語講者用來自然切換視角、預告重點或拉近聽眾距離的語氣路標",
+      "keywords": []
     },
     {
+      "id": 77,
       "start": 378.7,
       "end": 380.5,
       "en": "And for the first year or so things went well.",
       "zh": "在第一年左右的時間裡，一切進展順利。",
-      "keywords": [],
-      "id": 77,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 78,
       "start": 380.5,
       "end": 385.7,
       "en": "But then our visions of the future began to diverge and eventually we had a falling out.",
       "zh": "但後來我們對未來的願景開始出現分歧，最後我們發生了爭吵。",
-      "keywords": [],
-      "id": 78,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 79,
       "start": 385.8,
       "end": 388.7,
       "en": "When we did, our Board of Directors sided with him.",
       "zh": "當我們這樣做時，我們的董事會站在了他一邊。",
-      "keywords": [],
-      "id": 79,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 80,
       "start": 389.1,
       "end": 390.8,
       "en": "So at 30 I was out.",
       "zh": "所以30歲時我就出局了。",
-      "keywords": [],
-      "id": 80,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 81,
       "start": 390.8,
       "end": 392.7,
       "en": "And very publicly out.",
       "zh": "並且非常公開。",
-      "keywords": [],
-      "id": 81,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 82,
       "start": 392.7,
       "end": 397.7,
       "en": "What had been the focus of my entire adult life was gone, and it was devastating.",
       "zh": "我整個成年生活的焦點消失了，這是毀滅性的。",
-      "keywords": [],
-      "id": 82,
-      "grammarNote": "📐 句型解析：以名詞子句「What + S + V」作為主詞的強調句型，母語講者常用來把核心結論推向動詞後方聚焦"
+      "grammarNote": "💡 核心用字：「devastating」（devastating adj.）在此表達「毀滅性的、令人徹底崩潰心碎的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "devastating",
+          "lemma": "devastating",
+          "pos": "adj.",
+          "phonetic": "/ˈdɛvəˌsteɪtɪŋ/",
+          "meaning": "毀滅性的、令人徹底崩潰心碎的（動詞 devastate，語氣遠強於 bad 或 sad）",
+          "level": "B2 強烈情感形容詞",
+          "exampleEn": "Getting publicly fired from the company I started was devastating for a few months.",
+          "exampleZh": "從自己創辦的公司被公開開除，那幾個月令人感到「毀滅性的打擊」。"
+        }
+      ]
     },
     {
+      "id": 83,
       "start": 398.5,
       "end": 400.6,
       "en": "I really didn't know what to do for a few months.",
       "zh": "有幾個月我真的不知道該做什麼。",
-      "keywords": [],
-      "id": 83,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 84,
       "start": 401.1,
       "end": 403.9,
       "en": "I felt that I had let the previous generation of entrepreneurs.",
       "zh": "我覺得我已經讓上一代企業家了。",
+      "grammarNote": "💡 核心用字：「entrepreneurs」（entrepreneur n.）在此表達「創業家、企業家」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "entrepreneurs",
           "lemma": "entrepreneur",
           "pos": "n.",
           "phonetic": "/ˌɑntrəprəˈnɝ/",
-          "meaning": "創業家、企業家（源自法語，注意字尾發音為 /-ˈnɝ/；衍生字 entrepreneurship 指「創業精神」）",
+          "meaning": "創業家、企業家（源自法語，注意字尾重音 /-ˈnɝ/；衍生字 entrepreneurship「創業精神」）",
           "level": "B2 商務與創業必備",
           "exampleEn": "As an entrepreneur, your scarcest resource is always focused, uninterrupted time.",
-          "exampleZh": "身為創業者，你最稀缺的資源永遠是專注且不受打擾的時間。"
+          "exampleZh": "身為「創業家」，你最稀缺的資源永遠是專注且不受打擾的時間。"
         }
-      ],
-      "id": 84,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「entrepreneur (n. 創業家、企業家)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 85,
       "start": 403.9,
       "end": 407.2,
       "en": "Down - that I had dropped the baton as it was being passed to me.",
       "zh": "倒下——當接力棒傳給我時，我把它掉了下來。",
-      "keywords": [],
-      "id": 85,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 86,
       "start": 407.2,
       "end": 413.7,
       "en": "I met with David Packard and Bob Noyce and tried to apologize for screwing up so badly.",
       "zh": "我會見了大衛·帕卡德和鮑勃·諾伊斯，並試圖為搞砸瞭如此嚴重的事情道歉。",
-      "keywords": [],
-      "id": 86,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 87,
       "start": 414.4,
       "end": 418.1,
       "en": "I was a very public failure, and I even thought about running away from the valley.",
       "zh": "我是一個非常公開的失敗者，我甚至想過要逃離山谷。",
-      "keywords": [],
-      "id": 87,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 88,
       "start": 418.6,
       "end": 423.4,
       "en": "But something slowly began to dawn on me I still loved what I did.",
       "zh": "但我慢慢開始明白，我仍然熱愛我所做的事情。",
-      "keywords": [],
-      "id": 88,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 89,
       "start": 423.6,
       "end": 427.8,
       "en": "The turn of events at Apple had not changed that one bit.",
       "zh": "蘋果公司的事態發展並沒有改變這一點。",
-      "keywords": [],
-      "id": 89,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 90,
       "start": 427.8,
       "end": 431,
       "en": "I had been rejected, but I was still in love.",
       "zh": "我被拒絕了，但我仍然愛著。",
-      "keywords": [],
-      "id": 90,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 91,
       "start": 432.1,
       "end": 433.8,
       "en": "And so I decided to start over.",
       "zh": "所以我決定重新開始。",
-      "keywords": [],
-      "id": 91,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 92,
       "start": 434.9,
       "end": 437.9,
       "en": "I didn't see it then, but it turned out that getting fired from.",
       "zh": "當時我沒看到，但後來發現是被解雇了。",
+      "grammarNote": "🎯 片語搭配：「turned out」意為「結果卻是⋯、後來證明是⋯」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「turned out」鼻音與母音連貫讀作 /tɝn‿aʊt/",
       "keywords": [
         {
           "word": "turned out",
@@ -1206,516 +1379,559 @@
           "exampleEn": "What seemed like a detour at the time turned out to be the most valuable experience of my career.",
           "exampleZh": "當時看似繞遠路的經歷，後來卻證明是我職涯中最寶貴的養分。"
         }
-      ],
-      "id": 92,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「turn out (to be)」（結果卻是⋯、後來證明是⋯），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「turned out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 93,
       "start": 437.9,
       "end": 440.3,
       "en": "Apple was the best thing that could have ever happened to me.",
       "zh": "蘋果是我經歷過的最好的事。",
-      "keywords": [],
-      "id": 93,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 句型結構：「the best thing that could have ever happened」以最高級搭配現在完成式＋ever，用來生動強調「有史以來最⋯的一次」",
+      "keywords": []
     },
     {
+      "id": 94,
       "start": 441,
       "end": 447.2,
       "en": "The heaviness of being successful was replaced by the lightness of being a beginner again, less sure about everything.",
       "zh": "成功的沉重被再次成為初學者的輕鬆所取代，對一切都不太確定。",
-      "keywords": [],
-      "id": 94,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 95,
       "start": 447.2,
       "end": 450.9,
       "en": "It freed me to enter one of the most creative periods of my life.",
       "zh": "它讓我自由地進入了我生命中最具創造力的時期之一。",
-      "keywords": [],
-      "id": 95,
-      "grammarNote": "🔊 連音跟讀：注意句中「one of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音技巧：「one of」尾音 /n/ 直接滑接母音，連讀為 /ˈwʌnəv/",
+      "keywords": []
     },
     {
+      "id": 96,
       "start": 451.4,
       "end": 455.9,
       "en": "During the next five years, I started a company named NeXT, another company named Pixar.",
       "zh": "在接下來的五年裡，我創辦了一家名為 NeXT 的公司，另一家公司名為 Pixar。",
-      "keywords": [],
-      "id": 96,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 97,
       "start": 455.9,
       "end": 459.1,
       "en": "And fell in love with an amazing woman who would become my wife.",
       "zh": "並愛上了一位了不起的女人，她後來成為了我的妻子。",
-      "keywords": [],
-      "id": 97,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 98,
       "start": 459.8,
       "end": 464.1,
       "en": "Pixar went on to create the worlds first computer animated feature film, Toy Story.",
       "zh": "皮克斯繼續創作了世界上第一部電腦動畫長片《玩具總動員》。",
-      "keywords": [],
-      "id": 98,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 99,
       "start": 464.4,
       "end": 470,
       "en": "And is now the most successful animation studio in the world.",
       "zh": "現在是世界上最成功的動畫工作室。",
-      "keywords": [],
-      "id": 99,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 100,
       "start": 470,
       "end": 476.7,
       "en": "In a remarkable turn of events, Apple bought NeXT, I returned to Apple, and the technology we developed at.",
       "zh": "在一個引人注目的事件中，蘋果收購了 NeXT，我回到了蘋果，以及我們開發的技術。",
-      "keywords": [],
-      "id": 100,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 101,
       "start": 476.7,
       "end": 479.4,
       "en": "NeXT is at the heart of Apple's current renaissance.",
       "zh": "NeXT 是蘋果當前復興的核心。",
-      "keywords": [],
-      "id": 101,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 102,
       "start": 479.9,
       "end": 482.8,
       "en": "And Laurene and I have a wonderful family together.",
       "zh": "勞倫和我有一個美好的家庭。",
-      "keywords": [],
-      "id": 102,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 103,
       "start": 483.9,
       "end": 487.8,
       "en": "I'm pretty sure none of this would have happened if I hadn't been fired from Apple.",
       "zh": "我很確定，如果我沒有被蘋果公司解僱，這一切都不會發生。",
-      "keywords": [],
-      "id": 103,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 104,
       "start": 488.1,
       "end": 491.9,
       "en": "It was awful tasting medicine, but I guess the patient needed it.",
       "zh": "這藥的味道很糟糕，但我猜病人需要它。",
-      "keywords": [],
-      "id": 104,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 105,
       "start": 492.4,
       "end": 496.5,
       "en": "Sometimes life hits you in the head with a brick.",
       "zh": "有時候，生活會用一塊磚頭打在你的頭上。",
-      "keywords": [],
-      "id": 105,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 106,
       "start": 496.5,
       "end": 497.9,
       "en": "Don't lose faith.",
       "zh": "不要失去信心。",
-      "keywords": [],
-      "id": 106,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 107,
       "start": 498.3,
       "end": 502,
       "en": "I'm convinced that the only thing that kept me going was that I loved what I did.",
       "zh": "我確信唯一讓我堅持下去的就是我熱愛我所做的事情。",
-      "keywords": [],
-      "id": 107,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 108,
       "start": 502,
       "end": 504.3,
       "en": "You've got to find what you love.",
       "zh": "你必須找到你所愛的。",
-      "keywords": [],
-      "id": 108,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 109,
       "start": 504.5,
       "end": 507.5,
       "en": "And that is as true for your work as it is for your lovers.",
       "zh": "這對你的工作和你的愛人都是如此。",
-      "keywords": [],
-      "id": 109,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 110,
       "start": 508.2,
       "end": 512.5,
       "en": "Your work is going to fill a large part of your life, and the only way to be truly satisfied.",
       "zh": "你的工作將佔據你人生的很大一部分，也是獲得真正滿足的唯一途徑。",
-      "keywords": [],
-      "id": 110,
-      "grammarNote": "🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 111,
       "start": 512.5,
       "end": 514.8,
       "en": "Is to do what you believe is great work.",
       "zh": "就是做你認為偉大的工作。",
-      "keywords": [],
-      "id": 111,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 112,
       "start": 515.1,
       "end": 518.5,
       "en": "And the only way to do great work is to love what you do.",
       "zh": "做好工作的唯一方法就是熱愛你所做的事情。",
-      "keywords": [],
-      "id": 112,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 113,
       "start": 518.5,
       "end": 522,
       "en": "If you haven't found it yet, keep looking.",
       "zh": "如果您還沒有找到，請繼續尋找。",
-      "keywords": [],
-      "id": 113,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 114,
       "start": 522,
       "end": 523.1,
       "en": "Don't settle.",
       "zh": "不要安定下來。",
+      "grammarNote": "🎯 片語搭配：「Don't settle」意為「將就、妥協於」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "Don't settle",
           "lemma": "settle (for)",
           "pos": "phr.",
           "phonetic": "/ˈsɛtəl fɔr/",
-          "meaning": "將就、妥協於（次等的事物）；單用 Don't settle 則意為「絕不將就、不要輕易妥協」",
+          "meaning": "將就、妥協於（次等事物）；單用 Don't settle 則意為「絕不將就、不要輕易妥協」",
           "level": "職場與演講高頻",
           "exampleEn": "Keep looking for work you truly love, and never settle for mediocrity.",
           "exampleZh": "持續尋找你真正熱愛的工作，絕不要向平庸妥協。"
         }
-      ],
-      "id": 114,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「settle (for)」（將就、妥協於），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 115,
       "start": 523.7,
       "end": 527.5,
       "en": "As with all matters of the heart, you'll know when you find it.",
       "zh": "就像所有內心的事情一樣，當你找到它時你就會知道。",
-      "keywords": [],
-      "id": 115,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 116,
       "start": 527.5,
       "end": 532,
       "en": "And, like any great relationship, it just gets better and better as the years roll on.",
       "zh": "而且，就像任何偉大的關係一樣，隨著時間的推移，這種關係會變得越來越好。",
-      "keywords": [],
-      "id": 116,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 117,
       "start": 532.3,
       "end": 534.4,
       "en": "So keep looking.",
       "zh": "所以繼續找。",
-      "keywords": [],
-      "id": 117,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 118,
       "start": 534.4,
       "end": 536.1,
       "en": "Don't settle.",
       "zh": "不要安定下來。",
+      "grammarNote": "🎯 片語搭配：「Don't settle」意為「將就、妥協於」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "Don't settle",
           "lemma": "settle (for)",
           "pos": "phr.",
           "phonetic": "/ˈsɛtəl fɔr/",
-          "meaning": "將就、妥協於（次等的事物）；單用 Don't settle 則意為「絕不將就、不要輕易妥協」",
+          "meaning": "將就、妥協於（次等事物）；單用 Don't settle 則意為「絕不將就、不要輕易妥協」",
           "level": "職場與演講高頻",
           "exampleEn": "Keep looking for work you truly love, and never settle for mediocrity.",
           "exampleZh": "持續尋找你真正熱愛的工作，絕不要向平庸妥協。"
         }
-      ],
-      "id": 118,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「settle (for)」（將就、妥協於），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 119,
       "start": 545.3,
       "end": 548.5,
       "en": "My third story is about death.",
       "zh": "我的第三個故事是關於死亡的。",
-      "keywords": [],
-      "id": 119,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 120,
       "start": 549.3,
       "end": 555.8,
       "en": "When I was 17, I read a quote that went something like: \"If you live each day as if it was your last.",
       "zh": "當我 17 歲的時候，我讀到過這樣一句話：「如果你把每一天都當作最後一天來度過，.",
-      "keywords": [],
-      "id": 120,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 121,
       "start": 555.9,
       "end": 558,
       "en": "Someday you'll most certainly be right.\"",
       "zh": "有一天你肯定是對的。 」",
-      "keywords": [],
-      "id": 121,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 122,
       "start": 560.9,
       "end": 567.1,
       "en": "It made an impression on me, and since then, for the past 33 years, I have looked in the mirror every morning.",
       "zh": "這件事給我留下了深刻的印象，從那時起，在過去的33年裡，我每天早上都會照鏡子。",
-      "keywords": [],
-      "id": 122,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 123,
       "start": 567.1,
       "end": 573.7,
       "en": "And asked myself: \"If today were the last day of my life, would I want to do what I am about to do today?\"",
       "zh": "並問自己：“如果今天是我生命的最後一天，我會想做今天要做的事情嗎？”",
-      "keywords": [],
-      "id": 123,
-      "grammarNote": "🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 124,
       "start": 574.3,
       "end": 579.6,
       "en": "And whenever the answer has been \"No\" for too many days in a row, I know I need to change something.",
       "zh": "每當答案連續很多天都是「否」時，我就知道我需要改變一些事情。",
-      "keywords": [],
-      "id": 124,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 125,
       "start": 580.6,
       "end": 587.2,
       "en": "Remembering that I'll be dead soon is the most important tool I've ever encountered to help me make the big choices in life.",
       "zh": "記住我很快就會死去，這是我遇到過的最重要的工具，可以幫助我做出人生中的重大選擇。",
-      "keywords": [],
-      "id": 125,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 句型結構：「the most important tool I've ever encountered」以最高級搭配現在完成式＋ever，用來生動強調「有史以來最⋯的一次」",
+      "keywords": []
     },
     {
+      "id": 126,
       "start": 587.9,
       "end": 594.6,
       "en": "Because almost everything all external expectations, all pride, all fear of embarrassment or failure -.",
       "zh": "因為幾乎所有的事情都是外在的期望，所有的驕傲，所有對尷尬或失敗的恐懼-。",
-      "keywords": [],
-      "id": 126,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 127,
       "start": 594.9,
       "end": 600.3,
       "en": "These things just fall away in the face of death, leaving only what is truly important.",
       "zh": "這些東西在死亡面前都會消失，只留下真正重要的東西。",
-      "keywords": [],
-      "id": 127,
-      "grammarNote": "📐 句型解析：句中運用「, V-ing...」現在分詞構句，不需額外連接詞即可流暢描繪伴隨發生的動作或結果"
+      "grammarNote": "📐 分詞構句：逗號後接「leaving only what is...」，省略連接詞直接帶出伴隨動作或補充結果",
+      "keywords": []
     },
     {
+      "id": 128,
       "start": 600.8,
       "end": 607.7,
       "en": "Remembering that you are going to die is the best way I know to avoid the trap of thinking you have something to lose.",
       "zh": "就我所知，記住你即將死去是避免陷入「失去某些東西」的陷阱的最佳方法。",
-      "keywords": [],
-      "id": 128,
-      "grammarNote": "🔊 連音跟讀：注意句中「going to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "📐 句型結構：動名詞片語「Remembering that you」當主詞（視為單數概念），常用於自然談論某項經驗或做法 ｜ 🔊 連音與弱讀：表「將要」時「going to」母語口語常弱化連讀為 gonna /ˈɡʌnə/",
+      "keywords": []
     },
     {
+      "id": 129,
       "start": 608.2,
       "end": 609.7,
       "en": "You are already naked.",
       "zh": "你已經赤身裸體了。",
-      "keywords": [],
-      "id": 129,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 130,
       "start": 609.7,
       "end": 612.6,
       "en": "There is no reason not to follow your heart.",
       "zh": "沒有理由不追隨自己的心。",
-      "keywords": [],
-      "id": 130,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 131,
       "start": 614,
       "end": 617,
       "en": "About a year ago I was diagnosed with cancer.",
       "zh": "大約一年前，我被診斷出罹患癌症。",
-      "keywords": [],
-      "id": 131,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 132,
       "start": 617,
       "end": 623.1,
       "en": "I had a scan at 7:30 in the morning, and it clearly showed a tumor on my pancreas.",
       "zh": "早上7點30分我做了掃描，清楚顯示我的胰臟上有一個腫瘤。",
-      "keywords": [],
-      "id": 132,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「pancreas」（pancreas n.）在此表達「胰臟」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "pancreas",
+          "lemma": "pancreas",
+          "pos": "n.",
+          "phonetic": "/ˈpæŋkriəs/",
+          "meaning": "胰臟（為單數名詞，詞尾 s 不可去掉；形容詞 pancreatic「胰臟的」）",
+          "level": "C1 醫學解剖專有名詞",
+          "exampleEn": "A routine scan revealed an unexpected tumor on his pancreas.",
+          "exampleZh": "一次例行檢查意外發現了他的「胰臟」有一顆腫瘤。"
+        }
+      ]
     },
     {
+      "id": 133,
       "start": 623.6,
       "end": 625.6,
       "en": "I didn't even know what a pancreas was.",
       "zh": "我甚至不知道胰腺是什麼。",
-      "keywords": [],
-      "id": 133,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「pancreas」（pancreas n.）在此表達「胰臟」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "pancreas",
+          "lemma": "pancreas",
+          "pos": "n.",
+          "phonetic": "/ˈpæŋkriəs/",
+          "meaning": "胰臟（為單數名詞，詞尾 s 不可去掉；形容詞 pancreatic「胰臟的」）",
+          "level": "C1 醫學解剖專有名詞",
+          "exampleEn": "A routine scan revealed an unexpected tumor on his pancreas.",
+          "exampleZh": "一次例行檢查意外發現了他的「胰臟」有一顆腫瘤。"
+        }
+      ]
     },
     {
+      "id": 134,
       "start": 626.3,
       "end": 630.8,
       "en": "The doctors told me this was almost certainly a type of cancer that is incurable.",
       "zh": "醫生告訴我，這幾乎肯定是一種無法治癒的癌症。",
-      "keywords": [],
-      "id": 134,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 135,
       "start": 630.8,
       "end": 635.1,
       "en": "And that I should expect to live no longer than three to six months.",
       "zh": "我的預期壽命不會超過三到六個月。",
-      "keywords": [],
-      "id": 135,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 136,
       "start": 635.8,
       "end": 642.9,
       "en": "My doctor advised me to go home and get my affairs in order, which is doctor's code for prepare to die.",
       "zh": "我的醫生建議我回家處理事情，這是醫生對死亡的守則。",
-      "keywords": [],
-      "id": 136,
-      "grammarNote": "📐 句型解析：逗號後接「which + 動詞」為非限定關係子句，用來順勢補充「前面整句話所帶來的結果」"
+      "grammarNote": "📐 關係子句：「, which is doctor's code for prepare t...」為非限定用法，順勢補充前面整個子句所帶來的結果或評價",
+      "keywords": []
     },
     {
+      "id": 137,
       "start": 642.9,
       "end": 648,
       "en": "It means to try to tell your kids everything you thought.",
       "zh": "這意味著試著告訴你的孩子你所想的一切。",
-      "keywords": [],
-      "id": 137,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 138,
       "start": 648,
       "end": 651.2,
       "en": "You'd have the next 10 years to tell them in just a few months.",
       "zh": "在接下來的 10 年裡，你可以在短短幾個月內告訴他們。",
-      "keywords": [],
-      "id": 138,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 139,
       "start": 651.9,
       "end": 656.7,
       "en": "It means to make sure everything is buttoned up so that it will be as easy as possible for your family.",
       "zh": "這意味著確保一切都搞定，以便您的家人盡可能輕鬆。",
-      "keywords": [],
-      "id": 139,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 140,
       "start": 656.7,
       "end": 659.5,
       "en": "It means to say your goodbyes.",
       "zh": "意思是說再見。",
-      "keywords": [],
-      "id": 140,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 141,
       "start": 661.5,
       "end": 663.6,
       "en": "I lived with that diagnosis all day.",
       "zh": "我一整天都帶著這樣的診斷過日子。",
-      "keywords": [],
-      "id": 141,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 142,
       "start": 664.1,
       "end": 671,
       "en": "Later that evening I had a biopsy, where they stuck an endoscope down my throat, through my stomach and into my intestines.",
       "zh": "那天晚上晚些時候，我進行了活檢，他們將內視鏡插入我的喉嚨，穿過我的胃，進入我的腸道。",
+      "grammarNote": "💡 核心用字：「biopsy」（biopsy n.）在此表達「活體組織切片檢查」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "biopsy",
           "lemma": "biopsy",
           "pos": "n.",
           "phonetic": "/ˈbaɪɑpsi/",
-          "meaning": "活體組織切片檢查（字根 bio-「生命」+ opsis「觀看」，指取出少量組織在顯微鏡下檢驗病變）",
+          "meaning": "活體組織切片檢查（字根 bio-「生命」+ opsis「觀看」，指取出少量組織在顯微鏡下檢驗）",
           "level": "C1 醫療與生醫字彙",
           "exampleEn": "The doctors performed a biopsy and discovered that the tumor was a rare, curable form of cancer.",
           "exampleZh": "醫師進行了「活體組織切片檢查」，發現該腫瘤是一種罕見但可治癒的癌症。"
+        },
+        {
+          "word": "endoscope",
+          "lemma": "endoscope",
+          "pos": "n.",
+          "phonetic": "/ˈɛndəˌskoʊp/",
+          "meaning": "內視鏡（字首 endo-「內部」+ scope「觀察鏡」，用來深入人體內部檢查病灶）",
+          "level": "C2 醫療器械術語",
+          "exampleEn": "During the biopsy, physicians guided a tiny endoscope down the throat to sample cells.",
+          "exampleZh": "切片檢查時，醫師將細小的「內視鏡」經喉嚨伸入採集細胞。"
         }
-      ],
-      "id": 142,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「biopsy (n. 活體組織切片檢查)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 143,
       "start": 671.3,
       "end": 674.5,
       "en": "Put a needle into my pancreas and got a few cells from the tumor.",
       "zh": "將一根針插入我的胰腺，從腫瘤中取出一些細胞。",
-      "keywords": [],
-      "id": 143,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「pancreas」（pancreas n.）在此表達「胰臟」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "pancreas",
+          "lemma": "pancreas",
+          "pos": "n.",
+          "phonetic": "/ˈpæŋkriəs/",
+          "meaning": "胰臟（為單數名詞，詞尾 s 不可去掉；形容詞 pancreatic「胰臟的」）",
+          "level": "C1 醫學解剖專有名詞",
+          "exampleEn": "A routine scan revealed an unexpected tumor on his pancreas.",
+          "exampleZh": "一次例行檢查意外發現了他的「胰臟」有一顆腫瘤。"
+        }
+      ]
     },
     {
+      "id": 144,
       "start": 674.5,
       "end": 681.5,
       "en": "I was sedated, but my wife, who was there, told me that when they viewed the cells under a microscope.",
       "zh": "我被注射了鎮靜劑，但我的妻子在場，當他們在顯微鏡下觀察細胞時告訴我這一點。",
-      "keywords": [],
-      "id": 144,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 145,
       "start": 681.7,
       "end": 688.5,
       "en": "The doctors started crying because it turned out to be a very rare form of pancreatic cancer that is curable with surgery.",
       "zh": "醫生開始哭泣，因為事實證明這是一種非常罕見的胰臟癌，可以透過手術治癒。",
+      "grammarNote": "🎯 片語搭配：「turned out to be」意為「結果卻是⋯、後來證明是⋯」，建議整組打包記憶套用 ｜ 🔊 連音技巧：「turned out」鼻音與母音連貫讀作 /tɝn‿aʊt/",
       "keywords": [
         {
           "word": "turned out to be",
@@ -1726,153 +1942,185 @@
           "level": "高頻口語片語",
           "exampleEn": "What seemed like a detour at the time turned out to be the most valuable experience of my career.",
           "exampleZh": "當時看似繞遠路的經歷，後來卻證明是我職涯中最寶貴的養分。"
+        },
+        {
+          "word": "curable",
+          "lemma": "curable",
+          "pos": "adj.",
+          "phonetic": "/ˈkjʊrəbəl/",
+          "meaning": "可治癒的（與 treatable「可治療控制但未必痊癒」不同，curable 指有機會徹底痊癒）",
+          "level": "B2 醫療字彙（反義 incurable）",
+          "exampleEn": "His wife urged him to cry with relief when tests confirmed the rare variant was surgically curable.",
+          "exampleZh": "當檢驗確認那種罕見病變能透過手術「治癒」時，妻子忍不住叫他喜極而泣。"
         }
-      ],
-      "id": 145,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「turn out (to be)」（結果卻是⋯、後來證明是⋯），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「turned out」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 146,
       "start": 689,
       "end": 693.1,
       "en": "I had the surgery and thankfully I'm fine now.",
       "zh": "我做了手術，謝天謝地我現在很好。",
-      "keywords": [],
-      "id": 146,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 147,
       "start": 700.8,
       "end": 706.4,
       "en": "This was the closest I've been to facing death, and I hope its the closest I get for a few more decades.",
       "zh": "這是我最接近死亡的一次，我希望這也是我幾十年來最接近死亡的一次。",
-      "keywords": [],
-      "id": 147,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "📐 句型結構：「the closest I've been」以最高級搭配現在完成式＋ever，用來生動強調「有史以來最⋯的一次」",
+      "keywords": []
     },
     {
+      "id": 148,
       "start": 706.9,
       "end": 711.3,
       "en": "Having lived through it, I can now say this to you with a bit more certainty than when.",
       "zh": "經歷過這一切之後，我現在可以比以前更確定地對你說這句話。",
-      "keywords": [],
-      "id": 148,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 149,
       "start": 711.3,
       "end": 717.9,
       "en": "Death was a useful but purely intellectual concept: No one wants to die.",
       "zh": "死亡是一個有用但純粹是智力的概念：沒有人想死。",
-      "keywords": [],
-      "id": 149,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「intellectual」（intellectual adj./n.）在此表達「智力的、知性的」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "intellectual",
+          "lemma": "intellectual",
+          "pos": "adj./n.",
+          "phonetic": "/ˌɪntəˈlɛktʃuəl/",
+          "meaning": "智力的、知性的；知識分子（亦常指 smart intellectual work，或 IP 智慧財產權 intellectual property）",
+          "level": "B2 思辨與知識經濟核心",
+          "exampleEn": "The toughest barrier in learning is usually emotional rather than intellectual.",
+          "exampleZh": "學習過程中最大的障礙往往不是「智力（難度）」本身，而是情緒上的挫折感。"
+        }
+      ]
     },
     {
+      "id": 150,
       "start": 718.3,
       "end": 722.4,
       "en": "Even people who want to go to heaven don't want to die to get there.",
       "zh": "即使是想去天堂的人也不想死才能到達那裡。",
-      "keywords": [],
-      "id": 150,
-      "grammarNote": "🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 151,
       "start": 722.4,
       "end": 725.8,
       "en": "And yet death is the destination we all share.",
       "zh": "然而死亡是我們共同的目的地。",
-      "keywords": [],
-      "id": 151,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "💡 核心用字：「destination」（destination n.）在此表達「終點、目的地」，朗讀時可稍微加重語氣突顯語意",
+      "keywords": [
+        {
+          "word": "destination",
+          "lemma": "destination",
+          "pos": "n.",
+          "phonetic": "/ˌdɛstəˈneɪʃən/",
+          "meaning": "終點、目的地；歸宿（演講中常象徵人生旅程最後無可迴避的歸宿）",
+          "level": "B2 高頻喻意名詞",
+          "exampleEn": "Death is very likely the single best invention of life—clear destination driving continuous renewal.",
+          "exampleZh": "死亡或許正是生命最棒的發明——這個必然的「終點」推動著世代更新。"
+        }
+      ]
     },
     {
+      "id": 152,
       "start": 726.2,
       "end": 728.1,
       "en": "No one has ever escaped it.",
       "zh": "沒有人能夠逃脫它。",
-      "keywords": [],
-      "id": 152,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 153,
       "start": 728.1,
       "end": 734.5,
       "en": "And that is as it should be, because Death is very likely the single best invention of Life.",
       "zh": "這本來就是應該的，因為死亡很可能是生命最好的發明。",
-      "keywords": [],
-      "id": 153,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 154,
       "start": 735,
       "end": 736.6,
       "en": "It is Life's change agent.",
       "zh": "它是生活的改變推動者。",
-      "keywords": [],
-      "id": 154,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 155,
       "start": 736.6,
       "end": 739,
       "en": "It clears out the old to make way for the new.",
       "zh": "它清除舊的，為新的讓路。",
-      "keywords": [],
-      "id": 155,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 156,
       "start": 739.9,
       "end": 747.8,
       "en": "Right now the new is you, but someday not too long from now, you will gradually become the old and be cleared away.",
       "zh": "現在的你是新的，但不久之後的某一天，你會逐漸變舊，被清除。",
-      "keywords": [],
-      "id": 156,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 157,
       "start": 748.5,
       "end": 751,
       "en": "Sorry to be so dramatic, but it is quite true.",
       "zh": "抱歉說得這麼戲劇化，但這是千真萬確的。",
-      "keywords": [],
-      "id": 157,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 158,
       "start": 752.1,
       "end": 757.3,
       "en": "Your time is limited, so don't waste it living someone else's life.",
       "zh": "你的時間有限，所以不要把時間浪費在過別人的生活上。",
-      "keywords": [],
-      "id": 158,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 159,
       "start": 758.1,
       "end": 762.6,
       "en": "Don't be trapped by dogma which is living with the results of other people's thinking.",
       "zh": "不要被教條所困，因為教條就是按照別人的思考結果過活。",
+      "grammarNote": "💡 核心用字：「dogma」（dogma n.）在此表達「教條、僵化的成規」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "dogma",
           "lemma": "dogma",
           "pos": "n.",
           "phonetic": "/ˈdɔɡmə/",
-          "meaning": "教條、僵化的信條（指不經獨立思考便盲目接受的既有規矩或他人成見；形容詞為 dogmatic）",
+          "meaning": "教條、僵化的成規（不經獨立思考便盲目接受他人既有框架；形容詞 dogmatic「教條主義的」）",
           "level": "C1 思辨與哲學字彙",
           "exampleEn": "Don't be trapped by dogma—which is living with the results of other people's thinking.",
           "exampleZh": "不要被「教條」所困——那等同於活在別人思考框架的結果之中。"
         }
-      ],
-      "id": 159,
-      "grammarNote": "📐 句型解析：逗號後接「which + 動詞」為非限定關係子句，用來順勢補充「前面整句話所帶來的結果」"
+      ]
     },
     {
+      "id": 160,
       "start": 762.8,
       "end": 767,
       "en": "Don't let the noise of others' opinions drown out your own inner voice.",
       "zh": "不要讓別人意見的喧囂淹沒了你內心的聲音。",
+      "grammarNote": "🎯 片語搭配：「drown out」意為「蓋過、淹沒」，建議整組打包記憶套用",
       "keywords": [
         {
           "word": "drown out",
@@ -1884,343 +2132,352 @@
           "exampleEn": "Don't let the noise of others' opinions drown out your own inner voice.",
           "exampleZh": "別讓他人意見的雜音，蓋過了你內心真正的聲音。"
         }
-      ],
-      "id": 160,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「drown out」（蓋過、淹沒），建議整組打包記憶，口說時直接套用"
+      ]
     },
     {
+      "id": 161,
       "start": 767,
       "end": 771.3,
       "en": "And most important, have the courage to follow your heart and intuition.",
       "zh": "最重要的是，要有勇氣跟隨你的心和直覺。",
+      "grammarNote": "💡 核心用字：「intuition」（intuition n.）在此表達「直覺、直觀理解力」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "intuition",
           "lemma": "intuition",
           "pos": "n.",
           "phonetic": "/ˌɪntuˈɪʃən/",
-          "meaning": "直覺、直觀理解力（不經繁瑣推理就能洞察事物本質的敏銳語感或專業直覺；形容詞為 intuitive）",
+          "meaning": "直覺、直觀理解力（不經繁瑣推理就能洞察事物本質的敏銳語感；形容詞 intuitive「直覺易懂的」）",
           "level": "B2 思維與認知核心",
           "exampleEn": "Building visual intuition for linear algebra makes deep learning much easier to grasp.",
           "exampleZh": "建立對線性代數的「直觀理解」，能讓深度學習變得更容易掌握。"
         }
-      ],
-      "id": 161,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「intuition (n. 直覺、直觀理解力)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 162,
       "start": 771.6,
       "end": 775.4,
       "en": "They somehow already know what you truly want to become.",
       "zh": "他們不知何故已經知道你真正想成為什麼。",
-      "keywords": [],
-      "id": 162,
-      "grammarNote": "🔊 連音跟讀：注意句中「want to」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "🔊 連音與弱讀：口語自然語速中「want to」常連讀縮約為 wanna /ˈwɑnə/",
+      "keywords": []
     },
     {
+      "id": 163,
       "start": 775.9,
       "end": 778.2,
       "en": "Everything else is secondary.",
       "zh": "其他一切都是次要的。",
-      "keywords": [],
-      "id": 163,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "📐 句型結構：動名詞片語「Everything else」當主詞（視為單數概念），常用於自然談論某項經驗或做法",
+      "keywords": []
     },
     {
+      "id": 164,
       "start": 789.7,
       "end": 797.8,
       "en": "When I was young, there was an amazing publication called The Whole Earth Catalog, which was one of the bibles of my generation.",
       "zh": "當我年輕的時候，有一本令人驚嘆的出版物，叫做《整個地球目錄》，它是我們這一代的聖經之一。",
-      "keywords": [],
-      "id": 164,
-      "grammarNote": "📐 句型解析：逗號後接「which + 動詞」為非限定關係子句，用來順勢補充「前面整句話所帶來的結果」；🔊 連音跟讀：注意句中「one of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      "grammarNote": "📐 關係子句：「, which was one of the bibles of my gen...」為非限定用法，順勢補充前面整個子句所帶來的結果或評價 ｜ 🔊 連音技巧：「one of」尾音 /n/ 直接滑接母音，連讀為 /ˈwʌnəv/",
+      "keywords": []
     },
     {
+      "id": 165,
       "start": 798.3,
       "end": 801.8,
       "en": "It was created by a fellow named Stewart Brand not far from here.",
       "zh": "它是由離這裡不遠的一個名叫斯圖爾特·布蘭德的人創建的。",
-      "keywords": [],
-      "id": 165,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 166,
       "start": 801.8,
       "end": 805.5,
       "en": "In Menlo Park, and he brought it to life with his poetic touch.",
       "zh": "在門洛帕克，他用詩意的筆觸將它變成現實。",
-      "keywords": [],
-      "id": 166,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "🎯 片語搭配：「brought it to life」意為「賦予生命力、讓鮮活呈現出來」，建議整組打包記憶套用",
+      "keywords": [
+        {
+          "word": "brought it to life",
+          "lemma": "bring ... to life",
+          "pos": "phr.",
+          "phonetic": "/brɪŋ tə laɪf/",
+          "meaning": "賦予生命力、讓（構想／故事／模型）鮮活呈現出來",
+          "level": "演講感性搭配詞",
+          "exampleEn": "Clean visual animations really bring abstract linear algebra concepts to life.",
+          "exampleZh": "簡潔俐落的視覺動畫，真正讓抽象的線性代數概念鮮活了起來。"
+        }
+      ]
     },
     {
+      "id": 167,
       "start": 805.8,
       "end": 814.3,
       "en": "This was in the late 1960's, before personal computers and desktop publishing, so it was all made with typewriters, scissors, and polaroid cameras.",
       "zh": "那是在 20 世纪 60 年代末，在个人电脑和桌面出版出现之前，所以这一切都是用打字机、剪刀和宝丽莱相机制作的。",
-      "keywords": [],
-      "id": 167,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 168,
       "start": 814.7,
       "end": 821.3,
       "en": "It was sort of like Google in paperback form, 35 years before Google came along: it was idealistic.",
       "zh": "它有點像平裝本形式的 Google，比 Google 早了 35 年：它是理想主義的。",
+      "grammarNote": "🎯 片語搭配：「came along」意為「出現、隨之到來」，建議整組打包記憶套用 ｜ 🔊 連音與弱讀：「sort of」在美式口語常連讀弱化為 sorta /ˈsɔrɾə/",
       "keywords": [
         {
           "word": "came along",
           "lemma": "come along",
           "pos": "phr.",
           "phonetic": "/kʌm əˈlɔŋ/",
-          "meaning": "（機會、挑戰或任務）出現、隨之到來；亦可指「進展順利」或「同行」",
+          "meaning": "出現、隨之到來（機會、挑戰或任務）；亦可指「進展順利」或「同行」",
           "level": "道地口語動詞片語",
           "exampleEn": "Whenever a major project came along, my carefully planned schedule went out the window.",
           "exampleZh": "每當有大型專案出現時，我原本精心規劃的時程表就會瞬間破功。"
         }
-      ],
-      "id": 168,
-      "grammarNote": "🎯 片語亮點：劇中出現道地片語「come along」（），建議整組打包記憶，口說時直接套用；🔊 連音跟讀：注意句中「sort of」在母語自然語速下子音與母音會緊密連讀（Linking），跟讀時切勿逐字斷開"
+      ]
     },
     {
+      "id": 169,
       "start": 821.6,
       "end": 824.5,
       "en": "Overflowing with neat tools, and great notions.",
       "zh": "充滿了簡潔的工具和偉大的想法。",
-      "keywords": [],
-      "id": 169,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 170,
       "start": 825.5,
       "end": 828.5,
       "en": "Stewart and his team put out several issues of The Whole Earth Catalog.",
       "zh": "史都華和他的團隊出版了幾期《全球概覽》。",
-      "keywords": [],
-      "id": 170,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 171,
       "start": 828.5,
       "end": 832.9,
       "en": "And then when it had run its course, they put out a final issue.",
       "zh": "當一切結束後，他們推出了最後一期。",
-      "keywords": [],
-      "id": 171,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 172,
       "start": 833.4,
       "end": 837.1,
       "en": "It was the mid-1970s, and I was your age.",
       "zh": "那是 20 世紀 70 年代中期，我和你同年。",
-      "keywords": [],
-      "id": 172,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 173,
       "start": 838.7,
       "end": 845.3,
       "en": "On the back cover of their final issue was a photograph of an early morning country road, the kind you might find yourself.",
       "zh": "他們最後一期的封底是一張清晨鄉村道路的照片，你可能會發現這種道路。",
-      "keywords": [],
-      "id": 173,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 174,
       "start": 845.3,
       "end": 848.2,
       "en": "Hitchhiking on if you were so adventurous.",
       "zh": "如果你敢於冒險，就搭便車吧。",
-      "keywords": [],
-      "id": 174,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 175,
       "start": 848.9,
       "end": 852,
       "en": "Beneath it were the words: \"Stay Hungry.",
       "zh": "下面寫著：「保持飢餓。",
-      "keywords": [],
-      "id": 175,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 176,
       "start": 852,
       "end": 853.1,
       "en": "Stay Foolish.\"",
       "zh": "保持愚蠢。 」",
-      "keywords": [],
-      "id": 176,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 177,
       "start": 853.1,
       "end": 857.2,
       "en": "It was their farewell message as they signed off.",
       "zh": "這是他們離開時的告別語。",
-      "keywords": [],
-      "id": 177,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 178,
       "start": 857.2,
       "end": 858.2,
       "en": "Stay Hungry.",
       "zh": "保持飢餓。",
-      "keywords": [],
-      "id": 178,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 179,
       "start": 858.6,
       "end": 859.6,
       "en": "Stay Foolish.",
       "zh": "保持愚蠢。",
-      "keywords": [],
-      "id": 179,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 180,
       "start": 859.6,
       "end": 862.7,
       "en": "And I have always wished that for myself.",
       "zh": "我自己也一直希望如此。",
-      "keywords": [],
-      "id": 180,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 181,
       "start": 863.8,
       "end": 868.5,
       "en": "And now, as you graduate to begin anew, I wish that for you.",
       "zh": "現在，當你們畢業重新開始時，我希望你們也能做到這一點。",
+      "grammarNote": "💡 核心用字：「graduate」（graduate v./n.）在此表達「畢業」，朗讀時可稍微加重語氣突顯語意",
       "keywords": [
         {
           "word": "graduate",
           "lemma": "graduate",
           "pos": "v./n.",
           "phonetic": "/ˈɡrædʒuˌeɪt/",
-          "meaning": "畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）",
+          "meaning": "畢業；大學畢業生（作動詞唸 /-eɪt/ 且必配 graduate from + 學校；作名詞唸 /-ət/）",
           "level": "B2 核心學術字彙",
           "exampleEn": "Although he never graduated from college, his curiosity shaped modern personal computing.",
           "exampleZh": "儘管他從未大學畢業，他的好奇心卻形塑了現代個人電腦的樣貌。"
         }
-      ],
-      "id": 181,
-      "grammarNote": "💡 家教導讀：本句精選高階表達「graduate (v./n. 畢業)」，朗讀時請將語調重音落在此核心語塊上"
+      ]
     },
     {
+      "id": 182,
       "start": 868.7,
       "end": 870.1,
       "en": "Stay Hungry.",
       "zh": "保持飢餓。",
-      "keywords": [],
-      "id": 182,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 183,
       "start": 870.1,
       "end": 871.6,
       "en": "Stay Foolish.",
       "zh": "保持愚蠢。",
-      "keywords": [],
-      "id": 183,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 184,
       "start": 871.7,
       "end": 874.9,
       "en": "Thank you all very much.",
       "zh": "非常感謝大家。",
-      "keywords": [],
-      "id": 184,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 185,
       "start": 897.5,
       "end": 900.9,
       "en": "The preceding program is copyrighted by Stanford University.",
-      "zh": "上述程序的版權歸史丹佛大學所有。",
-      "keywords": [],
-      "id": 185,
-      "grammarNote": "🔊 家教導讀：朗讀時請將介系詞與冠詞（to, of, the, in）輕讀弱化為 /ə/，凸顯核心名詞與動詞的重音節奏。"
+      "zh": "以上節目版權歸史丹佛大學所有。",
+      "grammarNote": "",
+      "keywords": []
     },
     {
+      "id": 186,
       "start": 901.1,
       "end": 903.8,
       "en": "Please visit us at stanford.edu.",
       "zh": "本節目由史丹佛大學提供。歡迎造訪 stanford.edu。",
-      "keywords": [],
-      "id": 186,
-      "grammarNote": "💬 家教導讀：簡潔有力的短句更能創造演講節奏感，跟讀時注意句尾語調的自然收束。"
+      "grammarNote": "",
+      "keywords": []
     }
   ],
   "quiz": [
     {
-      "question": "At 82.4s in the video, which expression best completes: \"She felt very strongly that I should be adopted by college ________, so everything was all set for me to.\"?",
-      "questionZh": "在影片 82.4 秒處，講者說：「她非常強烈地認為我應該被大學畢業生收養，所以一切都為我準備好了。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 52.0s in the video, which expression best completes: \"________.\"?",
+      "questionZh": "在影片 52.0 秒處，講者說：「沒什麼大不了的。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "graduates",
-        "Truth be told",
         "No big deal",
-        "drop out"
-      ],
-      "answer": 0,
-      "explanation": "原句為：「She felt very strongly that I should be adopted by college graduates, so everything was all set for me to.」（她非常強烈地認為我應該被大學畢業生收養，所以一切都為我準備好了。）。家教解析：「graduate (v./n.)」意為「畢業（動詞發音為 /-eɪt/，必搭配介系詞 graduate from + 學校；名詞「畢業生」發音則弱化為 /-ət/）」。",
-      "relatedTimestamp": 82.4
-    },
-    {
-      "question": "At 233.1s in the video, which expression best completes: \"I learned about serif and san serif typefaces, about varying the amount of space between different letter ________.\"?",
-      "questionZh": "在影片 233.1 秒處，講者說：「我了解了襯線和無襯線字體，以及改變不同字母組合之間的空格量。」，空格中應填入哪個道地字詞或片語？",
-      "options": [
-        "dropped out of",
-        "combinations",
-        "graduates",
+        "connecting the dots",
+        "biological mother",
         "tuition"
       ],
-      "answer": 1,
-      "explanation": "原句為：「I learned about serif and san serif typefaces, about varying the amount of space between different letter combinations.」（我了解了襯線和無襯線字體，以及改變不同字母組合之間的空格量。）。家教解析：「combination (n.)」意為「組合（字首 co-/con- 表「共同、整合」）」。",
-      "relatedTimestamp": 233.1
+      "answer": 0,
+      "explanation": "原句為：「No big deal.」（沒什麼大不了的。）。家教解析：「no big deal (phr.)」意為「沒什麼大不了、小事一樁（演講中常用來展現幽默自謙，瞬間拉近與聽眾的距離）」。",
+      "relatedTimestamp": 52
     },
     {
-      "question": "At 401.1s in the video, which expression best completes: \"I felt that I had let the previous generation of ________.\"?",
-      "questionZh": "在影片 401.1 秒處，講者說：「我覺得我已經讓上一代企業家了。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 136.4s in the video, which expression best completes: \"But I ________ chose a college that was almost as expensive as Stanford, and all of my working-class parents'.\"?",
+      "questionZh": "在影片 136.4 秒處，講者說：「但我天真地選擇了一所幾乎與史丹佛大學和我所有工薪階層父母的大學一樣昂貴的大學。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "working-class",
-        "graduates",
-        "entrepreneurs",
-        "stumbled into"
+        "tuition",
+        "naively",
+        "turned out to be",
+        "subtle"
+      ],
+      "answer": 1,
+      "explanation": "原句為：「But I naively chose a college that was almost as expensive as Stanford, and all of my working-class parents'.」（但我天真地選擇了一所幾乎與史丹佛大學和我所有工薪階層父母的大學一樣昂貴的大學。）。家教解析：「naive (adj.)」意為「天真稚氣的、過於簡化缺乏歷練的（兩音節唸 /naɪˈiv/，也可形容演算法「樸素的基礎假設」）」。",
+      "relatedTimestamp": 136.4
+    },
+    {
+      "question": "At 243.4s in the video, which expression best completes: \"It was beautiful, historical, artistically ________ in a way that science can't capture, and I found it fascinating.\"?",
+      "questionZh": "在影片 243.4 秒處，講者說：「它美麗、歷史悠久、藝術微妙，是科學無法捕捉的，我發現它很迷人。」，空格中應填入哪個道地字詞或片語？",
+      "options": [
+        "turned out",
+        "application",
+        "subtle",
+        "intellectual"
       ],
       "answer": 2,
-      "explanation": "原句為：「I felt that I had let the previous generation of entrepreneurs.」（我覺得我已經讓上一代企業家了。）。家教解析：「entrepreneur (n.)」意為「創業家、企業家（源自法語，注意字尾發音為 /-ˈnɝ/；衍生字 entrepreneurship 指「創業精神」）」。",
-      "relatedTimestamp": 401.1
+      "explanation": "原句為：「It was beautiful, historical, artistically subtle in a way that science can't capture, and I found it fascinating.」（它美麗、歷史悠久、藝術微妙，是科學無法捕捉的，我發現它很迷人。）。家教解析：「subtle (adj.)」意為「細微精妙的、不容易察覺但關鍵的（注意 b 不發音，唸 /ˈsʌtəl/！名詞為 subtlety「微妙之處」）」。",
+      "relatedTimestamp": 243.4
     },
     {
-      "question": "At 623.6s in the video, which expression best completes: \"I didn't even know what a ________ was.\"?",
-      "questionZh": "在影片 623.6 秒處，講者說：「我甚至不知道胰腺是什麼。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 534.4s in the video, which expression best completes: \"________.\"?",
+      "questionZh": "在影片 534.4 秒處，講者說：「不要安定下來。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "practical",
-        "promised",
-        "interesting",
-        "pancreas"
+        "the closest I've ever gotten to",
+        "destination",
+        "came along",
+        "Don't settle"
       ],
       "answer": 3,
-      "explanation": "原句為：「I didn't even know what a pancreas was.」（我甚至不知道胰腺是什麼。）。家教解析：「pancrea (n./v.)」意為「胰腺」。",
-      "relatedTimestamp": 623.6
+      "explanation": "原句為：「Don't settle.」（不要安定下來。）。家教解析：「settle (for) (phr.)」意為「將就、妥協於（次等事物）；單用 Don't settle 則意為「絕不將就、不要輕易妥協」」。",
+      "relatedTimestamp": 534.4
     },
     {
-      "question": "At 767.0s in the video, which expression best completes: \"And most important, have the courage to follow your heart and ________.\"?",
-      "questionZh": "在影片 767.0 秒處，講者說：「最重要的是，要有勇氣跟隨你的心和直覺。」，空格中應填入哪個道地字詞或片語？",
+      "question": "At 762.8s in the video, which expression best completes: \"Don't let the noise of others' opinions ________ your own inner voice.\"?",
+      "questionZh": "在影片 762.8 秒處，講者說：「不要讓別人意見的喧囂淹沒了你內心的聲音。」，空格中應填入哪個道地字詞或片語？",
       "options": [
-        "intuition",
-        "decisions",
-        "instruction",
-        "difference"
+        "drown out",
+        "Truth be told",
+        "dropped out of",
+        "graduates"
       ],
       "answer": 0,
-      "explanation": "原句為：「And most important, have the courage to follow your heart and intuition.」（最重要的是，要有勇氣跟隨你的心和直覺。）。家教解析：「intuition (n.)」意為「直覺、直觀理解力（不經繁瑣推理就能洞察事物本質的敏銳語感或專業直覺；形容詞為 intuitive）」。",
-      "relatedTimestamp": 767
+      "explanation": "原句為：「Don't let the noise of others' opinions drown out your own inner voice.」（不要讓別人意見的喧囂淹沒了你內心的聲音。）。家教解析：「drown out (phr.)」意為「蓋過、淹沒（聲音或內心的想法，例如別人的雜音蓋過自己內心的聲音）」。",
+      "relatedTimestamp": 762.8
     }
   ]
 }
