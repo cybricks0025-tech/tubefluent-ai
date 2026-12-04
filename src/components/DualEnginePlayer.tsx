@@ -18,7 +18,9 @@ import {
   Rows,
   SlidersHorizontal,
   GraduationCap,
-  ExternalLink
+  ExternalLink,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import {
   KeywordItem,
@@ -61,6 +63,8 @@ interface DualEnginePlayerProps {
   autoPauseOnLookup: boolean;
   subtitleMode: SubtitleDisplayMode;
   subtitleFontScale: 'normal' | 'large' | 'xl';
+  pinPlayerOnMobile?: boolean;
+  onTogglePinPlayerOnMobile?: () => void;
   onCinemaModeChange: (mode: CinemaLayoutMode) => void;
   onToggleSidebarInCinema: () => void;
   onChangeSubtitleOffset: (offset: number) => void;
@@ -100,6 +104,8 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   autoPauseOnLookup,
   subtitleMode,
   subtitleFontScale,
+  pinPlayerOnMobile = true,
+  onTogglePinPlayerOnMobile,
   onCinemaModeChange,
   onToggleSidebarInCinema,
   onChangeSubtitleOffset,
@@ -120,8 +126,13 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
   const [ytReady, setYtReady] = useState(false);
   const [ytDuration, setYtDuration] = useState(0);
   const [ytError, setYtError] = useState<string | null>(null);
+  const [peekBlur, setPeekBlur] = useState(false);
   const lastSpokenSubIdRef = useRef<number | null>(null);
   const syncDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  useEffect(() => {
+    setPeekBlur(false);
+  }, [activeSubtitle?.id, latchedSubtitle?.id, subtitleMode]);
 
   // Sync & anti-drift refs
   const seekGraceRef = useRef<{ target: number; until: number } | null>(null);
@@ -209,10 +220,10 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
         syncDetailsRef.current.open = false;
       }
     };
-    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
   }, []);
@@ -648,13 +659,21 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
     cinemaMode === 'theater-split' || cinemaMode === 'fullscreen-cinema';
 
   const iconBtn =
-    'p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer';
+    'p-2 sm:p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer';
+
+  const cyclePlaybackRate = () => {
+    const idx = SPEED_OPTIONS.indexOf(playbackRate);
+    const next = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+    callbacksRef.current.onPlaybackRateChange(next);
+  };
 
   // Determine what to display in the Cinema Bilingual Subtitle Dock right below the player
   const firstSub = subtitles[0];
   const isBeforeFirstSub =
     Boolean(firstSub) && currentTime + subtitleOffset < firstSub.start - 0.35;
   const dockSub = isBeforeFirstSub ? undefined : activeSubtitle || latchedSubtitle;
+  const isBlurMode = subtitleMode === 'blind-listen' || subtitleMode === 'cloze-blur';
+  const isBlurredHidden = isBlurMode && !peekBlur;
 
   const dockEnClass =
     subtitleFontScale === 'xl'
@@ -668,10 +687,10 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
       : 'text-xs sm:text-sm';
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col shrink-0">
+    <div className="rounded-none sm:rounded-2xl border-y border-x-0 sm:border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col shrink-0">
       {/* Unobstructed Video Stage — zero overlays on top of YouTube video */}
       <div
-        className={`relative w-full bg-black overflow-hidden rounded-t-2xl aspect-video ${
+        className={`relative w-full bg-black overflow-hidden rounded-none sm:rounded-t-2xl aspect-video ${
           cinemaMode === 'fullscreen-cinema'
             ? 'max-h-[70dvh]'
             : cinemaMode === 'standard'
@@ -707,9 +726,9 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
 
       {/* Cinema Bilingual Subtitle Dock — positioned cleanly directly below the video */}
       {showSubtitleDock && subtitles.length > 0 && (
-        <div className="px-4 py-3 bg-slate-950 text-white border-t border-slate-800/90">
+        <div className="px-3 py-2.5 sm:px-4 sm:py-3 bg-slate-950 text-white border-t border-slate-800/90">
           {isBeforeFirstSub && firstSub ? (
-            <div className="flex items-center justify-between gap-3 py-1 text-xs sm:text-sm text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-1 text-xs sm:text-sm text-slate-400">
               <span>
                 ♪ 前奏／開場畫面中 · 首句字幕將於{' '}
                 <strong className="font-mono text-indigo-300">
@@ -727,14 +746,18 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             </div>
           ) : dockSub ? (
             <div className={`space-y-1.5 transition-opacity ${activeSubtitle ? 'opacity-100' : 'opacity-80'}`}>
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-2.5 sm:gap-3">
                 <div
-                  className={`group/dock ${dockEnClass} font-semibold leading-snug text-slate-100 ${
-                    subtitleMode === 'blind-listen'
-                      ? 'blur-md select-none hover:blur-none transition'
-                      : subtitleMode === 'cloze-blur'
-                        ? 'blur-[3px] hover:blur-none transition'
-                        : ''
+                  onClick={() => {
+                    if (isBlurredHidden) setPeekBlur(true);
+                  }}
+                  title={isBlurredHidden ? '點擊偷看字幕' : undefined}
+                  className={`group/dock flex-1 min-w-0 ${dockEnClass} font-semibold leading-snug text-slate-100 ${
+                    isBlurredHidden
+                      ? subtitleMode === 'blind-listen'
+                        ? 'blur-md select-none cursor-pointer sm:hover:blur-none transition [&_*]:pointer-events-none'
+                        : 'blur-[3px] select-none cursor-pointer sm:hover:blur-none transition [&_*]:pointer-events-none'
+                      : ''
                   }`}
                 >
                   <InlineKeywordHighlighter
@@ -745,30 +768,56 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                     darkOverlay
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenTutorDialog(dockSub)}
-                  title="AI 家教深度拆解這句話"
-                  aria-label="AI 拆解當前字幕"
-                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/8 hover:bg-indigo-500/25 text-indigo-300 transition cursor-pointer"
-                >
-                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">拆解</span>
-                </button>
+                <div className="shrink-0 flex items-center gap-1">
+                  {isBlurMode && (
+                    <button
+                      type="button"
+                      onClick={() => setPeekBlur((v) => !v)}
+                      aria-pressed={peekBlur}
+                      aria-label={peekBlur ? '隱藏字幕遮罩' : '偷看字幕'}
+                      title={peekBlur ? '重新遮蔽' : '偷看字幕'}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer"
+                    >
+                      {peekBlur ? (
+                        <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span className="hidden xs:inline sm:inline">
+                        {peekBlur ? '隱藏' : '偷看'}
+                      </span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onOpenTutorDialog(dockSub)}
+                    title="AI 家教深度拆解這句話"
+                    aria-label="AI 拆解當前字幕"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-2 rounded-md text-[11px] font-semibold bg-white/10 hover:bg-indigo-500/25 text-indigo-300 transition cursor-pointer"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">拆解</span>
+                  </button>
+                </div>
               </div>
 
               {(subtitleMode === 'bilingual' || subtitleMode === 'cloze-blur') && (
                 <p
+                  onClick={() => {
+                    if (isBlurredHidden) setPeekBlur(true);
+                  }}
                   className={`${dockZhClass} text-indigo-200/90 leading-snug ${
-                    subtitleMode === 'cloze-blur' ? 'blur-xs hover:blur-none transition' : ''
+                    subtitleMode === 'cloze-blur' && !peekBlur
+                      ? 'blur-xs sm:hover:blur-none transition cursor-pointer'
+                      : ''
                   }`}
                 >
                   {dockSub.zh}
                 </p>
               )}
 
-              {dockSub.grammarNote && subtitleMode !== 'blind-listen' && (
-                <p className="text-[11px] sm:text-xs text-emerald-300/90 leading-snug line-clamp-1">
+              {dockSub.grammarNote && (!isBlurMode || peekBlur) && (
+                <p className="text-[11px] sm:text-xs text-emerald-300/90 leading-snug line-clamp-2 sm:line-clamp-1">
                   {dockSub.grammarNote}
                 </p>
               )}
@@ -778,7 +827,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
       )}
 
       {/* Single compact control bar */}
-      <div className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-b-2xl space-y-2">
+      <div className="px-2.5 sm:px-3 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-none sm:rounded-b-2xl space-y-2">
         {/* Custom scrubber in AI voice simulator mode */}
         {engineMode === 'tts-simulator' && (
           <div className="flex items-center gap-2.5 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -797,13 +846,13 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                 lastSpokenSubIdRef.current = null;
                 window.speechSynthesis?.cancel();
               }}
-              className="flex-1 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full accent-indigo-600 cursor-pointer"
+              className="flex-1 h-2 sm:h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full accent-indigo-600 cursor-pointer"
             />
             <span className="w-11">{formatTime(maxTimeline)}</span>
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           {/* Playback controls */}
           <div className="flex items-center gap-1 flex-wrap">
             <button
@@ -821,7 +870,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
               onClick={togglePlayPause}
               aria-label={isPlaying ? '暫停 (空白鍵)' : '播放 (空白鍵)'}
               title={isPlaying ? '暫停 (Space)' : '播放 (Space)'}
-              className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition cursor-pointer"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition cursor-pointer shrink-0"
             >
               {isPlaying ? (
                 <Pause className="w-4 h-4" aria-hidden="true" />
@@ -855,7 +904,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
               onClick={onToggleSentenceLoop}
               aria-pressed={sentenceLoop}
               title="單句循環 (L)"
-              className={`ml-0.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              className={`ml-0.5 inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                 sentenceLoop
                   ? 'bg-amber-500/15 border-amber-500/50 text-amber-700 dark:text-amber-300'
                   : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -865,7 +914,18 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
               循環
             </button>
 
-            {/* Speed selector */}
+            {/* Mobile compact tap-to-cycle playback rate */}
+            <button
+              type="button"
+              onClick={cyclePlaybackRate}
+              aria-label={`切換播放速度（目前 ${playbackRate}x）`}
+              title="點擊切換播放倍速"
+              className="sm:hidden px-2.5 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold transition cursor-pointer"
+            >
+              {playbackRate}x
+            </button>
+
+            {/* Desktop speed selector */}
             <div className="ml-1 hidden sm:inline-flex items-center gap-0.5 text-xs" role="group" aria-label="播放速度">
               <Gauge className="w-3.5 h-3.5 text-slate-400 mr-0.5" aria-hidden="true" />
               {SPEED_OPTIONS.map((rate) => (
@@ -886,13 +946,13 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             </div>
           </div>
 
-          {/* Right side: Sync <details> menu, Engine switch, Layout modes */}
+          {/* Right side: Sync <details> menu, Engine switch, Desktop layout modes */}
           <div className="flex items-center gap-1 text-xs">
             {/* Compact native <details> sync & preference disclosure (content-first noise reduction) */}
             <details ref={syncDetailsRef} className="relative">
               <summary
                 title="字幕時間軸微調與觀影偏好"
-                className={`list-none inline-flex items-center gap-1 px-2 py-1 rounded-lg font-semibold transition cursor-pointer select-none ${
+                className={`list-none inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-lg font-semibold transition cursor-pointer select-none ${
                   subtitleOffset !== 0
                     ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -905,7 +965,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                     : `${subtitleOffset > 0 ? '+' : ''}${subtitleOffset.toFixed(1)}s`}
                 </span>
               </summary>
-              <div className="absolute right-0 bottom-full mb-2 w-64 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl z-50 space-y-3 text-xs">
+              <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:bottom-full sm:mb-2 sm:w-72 p-3.5 sm:p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl z-50 space-y-3 text-xs">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     <span>字幕時間軸微調</span>
@@ -920,7 +980,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                         key={preset}
                         type="button"
                         onClick={() => onChangeSubtitleOffset(preset)}
-                        className={`py-1 rounded-md font-mono text-[11px] font-semibold transition cursor-pointer ${
+                        className={`py-2 sm:py-1 rounded-md font-mono text-[11px] font-semibold transition cursor-pointer ${
                           Math.abs(subtitleOffset - preset) < 0.05
                             ? 'bg-indigo-600 text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-500/15'
@@ -932,8 +992,31 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                   </div>
                 </div>
 
-                <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <label className="flex items-center justify-between gap-2 cursor-pointer">
+                {/* Mobile quick speed picker */}
+                <div className="sm:hidden space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    播放語速
+                  </span>
+                  <div className="grid grid-cols-4 gap-1">
+                    {SPEED_OPTIONS.map((rate) => (
+                      <button
+                        key={rate}
+                        type="button"
+                        onClick={() => callbacksRef.current.onPlaybackRateChange(rate)}
+                        className={`py-2 rounded-md font-mono text-[11px] font-semibold transition cursor-pointer ${
+                          playbackRate === rate
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {rate}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <label className="flex items-center justify-between gap-2 py-1.5 cursor-pointer">
                     <span className="text-slate-700 dark:text-slate-200 font-medium">
                       點字查詞時自動暫停
                     </span>
@@ -941,10 +1024,10 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                       type="checkbox"
                       checked={autoPauseOnLookup}
                       onChange={onToggleAutoPauseOnLookup}
-                      className="rounded accent-indigo-600 cursor-pointer"
+                      className="w-4 h-4 rounded accent-indigo-600 cursor-pointer"
                     />
                   </label>
-                  <label className="flex items-center justify-between gap-2 cursor-pointer">
+                  <label className="flex items-center justify-between gap-2 py-1.5 cursor-pointer">
                     <span className="text-slate-700 dark:text-slate-200 font-medium">
                       影片下方互動字幕列
                     </span>
@@ -952,9 +1035,22 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                       type="checkbox"
                       checked={showSubtitleDock}
                       onChange={onToggleSubtitleDock}
-                      className="rounded accent-indigo-600 cursor-pointer"
+                      className="w-4 h-4 rounded accent-indigo-600 cursor-pointer"
                     />
                   </label>
+                  {onTogglePinPlayerOnMobile && (
+                    <label className="lg:hidden flex items-center justify-between gap-2 py-1.5 cursor-pointer">
+                      <span className="text-slate-700 dark:text-slate-200 font-medium">
+                        捲動時釘選影片於頂部
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={pinPlayerOnMobile}
+                        onChange={onTogglePinPlayerOnMobile}
+                        className="w-4 h-4 rounded accent-indigo-600 cursor-pointer"
+                      />
+                    </label>
+                  )}
                 </div>
               </div>
             </details>
@@ -991,7 +1087,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
             <div
               role="group"
               aria-label="版面配置"
-              className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-800"
+              className="hidden lg:inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-800"
             >
               {layoutOptions.map((opt) => {
                 const Icon = opt.icon;
@@ -1032,7 +1128,7 @@ export const DualEnginePlayer: React.FC<DualEnginePlayerProps> = ({
                 onClick={onToggleSidebarInCinema}
                 aria-label={showSidebarInCinema ? '收合字幕欄' : '展開字幕欄'}
                 title={showSidebarInCinema ? '收合字幕欄，影片更大' : '展開字幕欄'}
-                className={iconBtn}
+                className={`hidden lg:inline-flex ${iconBtn}`}
               >
                 {showSidebarInCinema ? (
                   <PanelRightClose className="w-4 h-4" aria-hidden="true" />

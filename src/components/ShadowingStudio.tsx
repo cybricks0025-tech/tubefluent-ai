@@ -207,15 +207,15 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 space-y-3">
         {/* Top bar: prev/next sentence & model voice playback */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={currIdx <= 0}
               onClick={() => currIdx > 0 && onSelectSentence(subtitles[currIdx - 1])}
               aria-label="上一句"
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40 cursor-pointer"
+              className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40 cursor-pointer"
             >
-              <SkipBack className="w-3.5 h-3.5" aria-hidden="true" />
+              <SkipBack className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -224,12 +224,12 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
                 currIdx < subtitles.length - 1 && onSelectSentence(subtitles[currIdx + 1])
               }
               aria-label="下一句"
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40 cursor-pointer"
+              className="p-2 sm:p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40 cursor-pointer"
             >
-              <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />
+              <SkipForward className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
             </button>
             <span className="ml-1 text-xs text-slate-500">
-              亦可直接點擊右側字幕切換句子
+              亦可點擊字幕清單切換句子
             </span>
           </div>
 
@@ -237,7 +237,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
             <button
               type="button"
               onClick={() => speakSentence(1.0)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition cursor-pointer"
             >
               <Volume2 className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
               原速 1.0x
@@ -245,7 +245,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
             <button
               type="button"
               onClick={() => speakSentence(0.75)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition cursor-pointer"
             >
               <Volume2 className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
               慢速 0.75x
@@ -270,7 +270,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
               <button
                 type="button"
                 onClick={startRecordingAndRecognition}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs shadow-xs transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs shadow-xs transition cursor-pointer"
               >
                 <Mic className="w-3.5 h-3.5" aria-hidden="true" />
                 開始跟讀
@@ -279,7 +279,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
               <button
                 type="button"
                 onClick={stopRecording}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs animate-pulse cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs animate-pulse cursor-pointer"
               >
                 <MicOff className="w-3.5 h-3.5 text-rose-500" aria-hidden="true" />
                 停止並計分
@@ -289,7 +289,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
             <button
               type="button"
               onClick={runSimulatedShadowing}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 text-xs font-medium transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 text-xs font-medium transition cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
               模擬評測
@@ -302,7 +302,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
                   const audio = new Audio(recordedAudioUrl);
                   audio.play();
                 }}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2.5 sm:py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" aria-hidden="true" />
                 播放錄音
@@ -348,7 +348,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
                       window.speechSynthesis.speak(u);
                     }
                   }}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                     item.matched
                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
                       : 'bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300'

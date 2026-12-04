@@ -50,12 +50,13 @@ export const InlineKeywordHighlighter: React.FC<InlineKeywordHighlighterProps> =
             <button
               key={`${keyPrefix}-w${tIdx}`}
               type="button"
+              data-inline-word="true"
               title={`點擊即時查詢「${tok}」在本句的意思`}
               onClick={(e) => {
                 e.stopPropagation();
                 onLookupAnyWord(tok, sentence);
               }}
-              className={`inline p-0 m-0 font-inherit bg-transparent border-0 rounded-xs transition cursor-pointer ${
+              className={`inline p-0 m-0 bg-transparent border-0 rounded-xs transition cursor-pointer ${
                 darkOverlay
                   ? 'hover:underline hover:decoration-dotted hover:decoration-indigo-300/80 hover:text-indigo-200'
                   : 'hover:underline hover:decoration-dotted hover:decoration-indigo-400/70 hover:text-indigo-600 dark:hover:text-indigo-300'
@@ -95,12 +96,13 @@ export const InlineKeywordHighlighter: React.FC<InlineKeywordHighlighterProps> =
           <button
             key={idx}
             type="button"
+            data-inline-word="true"
             title={`${matchedKw.lemma} (${isPhrase ? '道地片語' : matchedKw.pos}) — ${shortMeaning}`}
             onClick={(e) => {
               e.stopPropagation();
               onSelectKeyword(matchedKw, sentence);
             }}
-            className={`inline-flex items-baseline gap-0.5 font-semibold underline decoration-2 underline-offset-4 rounded px-1 -mx-0.5 transition cursor-pointer ${
+            className={`inline-flex items-baseline gap-0.5 font-semibold underline decoration-2 underline-offset-4 rounded px-1 py-0.5 -mx-0.5 transition cursor-pointer ${
               isSaved
                 ? darkOverlay
                   ? 'decoration-amber-400 text-amber-300 bg-amber-500/20 hover:bg-amber-500/30'

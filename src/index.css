@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *, :root:has(> head > meta[name="color-scheme"][content="dark"]), :root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
 :root {
   --brand-accent-light: #4f46e5;
   --brand-accent-dark: #818cf8;
@@ -35,11 +46,22 @@
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
   }
 
-  /* MANDATORY: Automatically adapt native UI to user system preferences */
+  /* MANDATORY: Automatically adapt native UI to user system preferences and reflect meta override */
   color-scheme: light dark;
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
   accent-color: var(--accent-color);
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html {
+  scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 html[data-theme="dark"] {
@@ -63,7 +85,31 @@ html[data-theme="light"] {
 body {
   background-color: var(--surface-bg);
   color: var(--surface-text);
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Comfortable touch targets on coarse-pointer screens while keeping inline sentence words compact */
+@media (pointer: coarse) {
+  :where(button:not([data-inline-word]), select, summary) {
+    min-block-size: 40px;
+  }
 }
 
 /* Ensure replaced elements like iframe and video use block display to avoid inline baseline gaps */
@@ -96,6 +142,9 @@ dialog::backdrop {
 }
 
 @supports not (scrollbar-color: auto) {
+  .custom-scroller {
+    scrollbar-width: auto;
+  }
   .custom-scroller::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -106,6 +155,24 @@ dialog::backdrop {
   }
   .custom-scroller::-webkit-scrollbar-track {
     background: var(--scrollbar-track);
+  }
+}
+
+/* Hide scrollbar chrome on horizontal swipe strips while preserving touch scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pin mobile video stage when viewport height permits comfortable reading below */
+@media (max-width: 1023px) and (min-height: 560px) {
+  .mobile-sticky-player {
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
 }
 

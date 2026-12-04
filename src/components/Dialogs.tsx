@@ -8,7 +8,10 @@ import {
   KeyRound,
   FileText,
   GraduationCap,
-  Send
+  Send,
+  Sun,
+  Moon,
+  Laptop
 } from 'lucide-react';
 import {
   FocusMode,
@@ -96,24 +99,28 @@ export const NativeModalDialog: React.FC<NativeModalDialogProps> = ({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...({ closedby: 'any' } as any)}
-      className="m-auto w-[92vw] max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl"
+      className="m-auto w-[calc(100vw-1.5rem)] sm:w-[92vw] max-w-lg max-h-[88dvh] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl overflow-hidden"
     >
-      <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-        <h2 id={titleId} className="text-base font-bold flex items-center gap-2">
-          {title}
-        </h2>
-        <form method="dialog">
-          <button
-            type="submit"
-            value="cancel"
-            aria-label="關閉視窗"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </form>
+      <div className="flex flex-col max-h-[88dvh]">
+        <div className="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800">
+          <h2 id={titleId} className="text-base font-bold flex items-center gap-2 min-w-0">
+            {title}
+          </h2>
+          <form method="dialog" className="shrink-0">
+            <button
+              type="submit"
+              value="cancel"
+              aria-label="關閉視窗"
+              className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+        <div className="flex-1 overflow-y-auto custom-scroller p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          {children}
+        </div>
       </div>
-      <div className="p-5">{children}</div>
     </dialog>
   );
 };
@@ -389,7 +396,7 @@ export const SentenceTutorDialog: React.FC<SentenceTutorDialogProps> = ({
             </div>
           ) : (
             breakdown && (
-              <div className="space-y-3 max-h-[52vh] overflow-y-auto custom-scroller pr-1">
+              <div className="space-y-3 max-h-[46dvh] sm:max-h-[52dvh] overflow-y-auto custom-scroller pr-1">
                 <div className="p-3 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/30 space-y-1">
                   <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
                     <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -448,12 +455,12 @@ export const SentenceTutorDialog: React.FC<SentenceTutorDialogProps> = ({
               value={customQuestion}
               onChange={(e) => setCustomQuestion(e.target.value)}
               placeholder="針對這句話追問 AI 助教（例如：為什麼這裡用動名詞？）"
-              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:border-indigo-500"
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs focus:outline-none focus:border-indigo-500"
             />
             <button
               type="submit"
               disabled={loading || !customQuestion.trim()}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-1 px-3 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               提問
@@ -475,6 +482,9 @@ interface SettingsAndCustomTranscriptDialogProps {
   onSaveAndAnalyze?: (cleanKey: string) => void;
   focusMode: FocusMode;
   onChangeFocusMode: (mode: FocusMode) => void;
+  themeOverride?: 'light' | 'dark' | null;
+  systemScheme?: 'light' | 'dark';
+  onSelectTheme?: (mode: 'system' | 'light' | 'dark') => void;
   onSubmitCustomTranscript: (payload: {
     videoUrl: string;
     title: string;
@@ -493,6 +503,9 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
   onSaveAndAnalyze,
   focusMode,
   onChangeFocusMode,
+  themeOverride = null,
+  systemScheme = 'light',
+  onSelectTheme,
   onSubmitCustomTranscript
 }) => {
   const [localKey, setLocalKey] = useState(apiKey);
@@ -554,13 +567,13 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
               value={localKey}
               onChange={(e) => handleKeyInputChange(e.target.value)}
               placeholder="貼上 AIzaSy... 金鑰（自動儲存）"
-              className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono"
+              className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs font-mono"
             />
             <button
               type="button"
               disabled={testingKey || !localKey.trim()}
               onClick={handleTestKey}
-              className="px-3 py-2 rounded-xl border border-indigo-500/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/10 disabled:opacity-40 text-xs font-semibold cursor-pointer"
+              className="px-3 py-2.5 sm:py-2 rounded-xl border border-indigo-500/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/10 disabled:opacity-40 text-xs font-semibold cursor-pointer"
             >
               {testingKey ? '驗證中⋯' : '測試金鑰'}
             </button>
@@ -574,7 +587,7 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
                   onSaveAndAnalyze(clean);
                 }
               }}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
             >
               {pendingVideoUrl?.trim() ? '儲存並立即解析影片' : '儲存並關閉'}
             </button>
@@ -592,12 +605,63 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
           )}
         </div>
 
+        {/* Appearance Theme Selector (3-state: System / Light / Dark) */}
+        {onSelectTheme && (
+          <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <p className="font-bold text-slate-800 dark:text-slate-200">
+              🌗 介面外觀主題
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              {(
+                [
+                  {
+                    id: 'system',
+                    label: `跟隨系統（目前${systemScheme === 'dark' ? '深色' : '淺色'}）`,
+                    icon: Laptop,
+                    active: themeOverride === null
+                  },
+                  {
+                    id: 'light',
+                    label: '淺色模式',
+                    icon: Sun,
+                    active: themeOverride === 'light'
+                  },
+                  {
+                    id: 'dark',
+                    label: '深色模式',
+                    icon: Moon,
+                    active: themeOverride === 'dark'
+                  }
+                ] as const
+              ).map((opt) => {
+                const Icon = opt.icon;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={opt.active}
+                    onClick={() => onSelectTheme(opt.id)}
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                      opt.active
+                        ? 'border-indigo-600 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400 font-medium'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="leading-tight">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Focus Persona Mode */}
         <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
           <p className="font-bold text-slate-800 dark:text-slate-200">
             🎯 AI 單字標記與造句專項領域（Focus Mode）
           </p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {[
               { id: 'tech-interview', label: '💻 科技外商與工程面試' },
               { id: 'toeic-business', label: '📈 多益 TOEIC 商務職場' },
@@ -631,21 +695,21 @@ export const SettingsAndCustomTranscriptDialog: React.FC<
             value={customTitle}
             onChange={(e) => setCustomTitle(e.target.value)}
             placeholder="自訂影片標題（選填，例如：OpenAI DevDay Keynote）"
-            className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+            className="w-full px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs"
           />
           <input
             type="text"
             value={customUrl}
             onChange={(e) => setCustomUrl(e.target.value)}
             placeholder="對應 YouTube 網址（選填，留空則使用 AI 語音播講引擎）"
-            className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+            className="w-full px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs"
           />
           <textarea
             rows={4}
             value={customText}
             onChange={(e) => setCustomText(e.target.value)}
             placeholder="支援直接複製貼上 YouTube『顯示轉錄稿』內容（含 0:00 換行時間戳）、SRT/VTT 字幕或任意英文逐字稿，100% 精準時間軸同步！"
-            className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+            className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs"
           />
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
             💡 小撇步：在任意 YouTube 影片下方點擊「⋯更多」→「顯示轉錄稿」，全選複製並貼到此處即可零誤差對齊原音！

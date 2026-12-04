@@ -48,7 +48,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({ quiz, videoId, onJumpToTim
     <div className="space-y-3">
       {/* Score Banner (only shown after submission) */}
       {submitted && (
-        <div className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white flex items-center justify-between text-xs font-bold">
+        <div className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
           <span>
             測驗結果：答對 {correctCount} / {totalQuestions} 題（
             {Math.round((correctCount / Math.max(1, totalQuestions)) * 100)}%）
@@ -137,7 +137,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({ quiz, videoId, onJumpToTim
                           [qIdx]: oIdx
                         }))
                       }
-                      className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}`}
+                      className={`w-full text-left p-3 sm:p-2.5 rounded-xl border text-sm sm:text-xs flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}`}
                     >
                       <span>
                         <strong className="mr-1.5 font-mono">
@@ -187,7 +187,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({ quiz, videoId, onJumpToTim
           type="button"
           disabled={answeredCount === 0}
           onClick={() => setSubmitted(true)}
-          className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+          className="w-full py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm sm:text-xs shadow-xs transition cursor-pointer"
         >
           交卷對答案 ({answeredCount}/{totalQuestions})
         </button>

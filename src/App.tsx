@@ -20,7 +20,9 @@ import {
   FileText,
   Snail,
   X,
-  Type as TypeIcon
+  Type as TypeIcon,
+  Captions,
+  Plus
 } from 'lucide-react';
 import {
   FocusMode,
@@ -59,6 +61,7 @@ const STORAGE_KEYS = {
 };
 
 type StudioTab = 'sentence' | 'vocabulary' | 'shadowing' | 'quiz' | 'summary';
+type MobilePanelTab = 'subtitles' | StudioTab;
 
 const formatClock = (sec: number) => {
   const total = Math.max(0, Math.floor(sec));
@@ -143,11 +146,25 @@ export function App() {
   const [playbackRate, setPlaybackRate] = useState(1);
   const [seekRequest, setSeekRequest] = useState<{ time: number; seq: number } | null>(null);
 
-  // Layout
+  // Layout & responsive viewport breakpoint
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1024px)').matches
+  );
   const [cinemaMode, setCinemaMode] = useState<CinemaLayoutMode>('standard');
   const [showSidebarInCinema, setShowSidebarInCinema] = useState(true);
   const [subtitleFontScale, setSubtitleFontScale] = useState<'normal' | 'large' | 'xl'>('large');
   const [studioTab, setStudioTab] = useState<StudioTab>('sentence');
+  const [mobilePanelTab, setMobilePanelTab] = useState<MobilePanelTab>('subtitles');
+  const [mobileUrlBarOpen, setMobileUrlBarOpen] = useState(false);
+  const [pinPlayerOnMobile, setPinPlayerOnMobile] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onResize = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onResize);
+    return () => mq.removeEventListener('change', onResize);
+  }, []);
 
   // Subtitle list
   const [subtitleMode, setSubtitleMode] = useState<SubtitleDisplayMode>('bilingual');
@@ -199,9 +216,24 @@ export function App() {
   const [tutorSentence, setTutorSentence] = useState<SubtitleItem | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const [theme, setTheme] = useState<'system' | 'light' | 'dark'>(() => {
-    return (localStorage.getItem(STORAGE_KEYS.THEME) as any) || 'dark';
+  // Theme state machine: follows system preference by default; persists only explicit light/dark overrides
+  const [systemScheme, setSystemScheme] = useState<'light' | 'dark'>(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
+  );
+
+  const [themeOverride, setThemeOverride] = useState<'light' | 'dark' | null>(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.THEME);
+      return stored === 'dark' || stored === 'light' ? stored : null;
+    } catch {
+      return null;
+    }
   });
+
+  const effectiveTheme: 'light' | 'dark' = themeOverride ?? systemScheme;
 
   useEffect(() => {
     try {
@@ -212,18 +244,57 @@ export function App() {
   }, [subtitleOffsets]);
 
   useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange = (e: MediaQueryListEvent) => {
+      setSystemScheme(e.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onSystemChange);
+    return () => mq.removeEventListener('change', onSystemChange);
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      root.classList.add('dark');
-    } else if (theme === 'light') {
-      root.setAttribute('data-theme', 'light');
-      root.classList.remove('dark');
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (themeOverride === 'dark' || themeOverride === 'light') {
+      root.setAttribute('data-theme', themeOverride);
+      root.classList.toggle('dark', themeOverride === 'dark');
+      if (meta) meta.setAttribute('content', themeOverride);
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, themeOverride);
+      } catch {
+        // ignore
+      }
     } else {
       root.removeAttribute('data-theme');
+      root.classList.toggle('dark', systemScheme === 'dark');
+      if (meta) meta.setAttribute('content', 'light dark');
+      try {
+        localStorage.removeItem(STORAGE_KEYS.THEME);
+      } catch {
+        // ignore
+      }
     }
-    localStorage.setItem(STORAGE_KEYS.THEME, theme);
-  }, [theme]);
+  }, [themeOverride, systemScheme]);
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEYS.THEME) return;
+      setThemeOverride(
+        e.newValue === 'dark' || e.newValue === 'light' ? e.newValue : null
+      );
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const handleToggleTheme = () => {
+    const target = effectiveTheme === 'dark' ? 'light' : 'dark';
+    setThemeOverride(target === systemScheme ? null : target);
+  };
+
+  const handleSelectTheme = (mode: 'system' | 'light' | 'dark') => {
+    setThemeOverride(mode === 'system' ? null : mode);
+  };
 
   useEffect(() => {
     try {
@@ -386,19 +457,20 @@ export function App() {
   const isFullscreenCinema = cinemaMode === 'fullscreen-cinema';
   const isSidebarVisible =
     cinemaMode === 'standard' || isTheaterBottom || showSidebarInCinema;
+  const isSubtitleListVisible = isDesktop ? isSidebarVisible : mobilePanelTab === 'subtitles';
 
   // Smooth auto-scroll of the subtitle list
   const subtitleListRef = useRef<HTMLDivElement | null>(null);
   const subtitleItemRefs = useRef<Record<number, HTMLDivElement | null>>({});
   useEffect(() => {
-    if (!autoScroll || !isSidebarVisible || !activeSubtitle) return;
+    if (!autoScroll || !isSubtitleListVisible || !activeSubtitle) return;
     const node = subtitleItemRefs.current[activeSubtitle.id];
     const list = subtitleListRef.current;
     if (node && list) {
       const top = node.offsetTop - list.clientHeight / 2 + node.clientHeight / 2;
       list.scrollTo({ top, behavior: 'smooth' });
     }
-  }, [activeSubtitle?.id, autoScroll, isSidebarVisible]);
+  }, [activeSubtitle?.id, autoScroll, isSubtitleListVisible]);
 
   const triggerSeek = (subtitleSeconds: number) => {
     const videoTarget = Math.max(0, Number((subtitleSeconds - currentOffset).toFixed(2)));
@@ -599,6 +671,7 @@ export function App() {
 
     const startSec = extractStartTimeClient(targetUrl);
 
+    setMobileUrlBarOpen(false);
     setAnalyzing(true);
     setAnalyzeStep(1);
     setAnalyzeProgressLabel('正在擷取影片資訊與字幕');
@@ -787,49 +860,12 @@ export function App() {
   const panelCard =
     'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm';
 
-  /* ---------------- Under-video study panel ---------------- */
-  const renderStudyPanel = () => (
-    <section aria-label="學習面板" className={`${panelCard} overflow-hidden flex flex-col`}>
-      <nav
-        aria-label="學習功能"
-        className="px-2 pt-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 overflow-x-auto custom-scroller"
-      >
-        {(
-          [
-            { id: 'sentence', label: '本句解析', icon: Sparkles },
-            { id: 'vocabulary', label: '單字庫', icon: BookOpen, count: totalVideoKeywords },
-            { id: 'shadowing', label: '跟讀', icon: Mic },
-            { id: 'quiz', label: '測驗', icon: HelpCircle, count: currentLesson.quiz.length },
-            { id: 'summary', label: '摘要', icon: FileText }
-          ] as Array<{ id: StudioTab; label: string; icon: any; count?: number }>
-        ).map((t) => {
-          const Icon = t.icon;
-          const selected = studioTab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setStudioTab(t.id)}
-              aria-pressed={selected}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 -mb-px transition cursor-pointer ${
-                selected
-                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-              {t.label}
-              {typeof t.count === 'number' && t.count > 0 && (
-                <span className="text-[10px] font-semibold text-slate-400">{t.count}</span>
-              )}
-            </button>
-          );
-        })}
-      </nav>
-
-      {studioTab === 'sentence' &&
+  /* ---------------- Shared study panel body (desktop + mobile) ---------------- */
+  const renderStudyTabBody = (activeTab: StudioTab, constrainedHeight: boolean) => (
+    <>
+      {activeTab === 'sentence' &&
         (latchedSubtitle ? (
-          <div className="p-4 space-y-3.5">
+          <div className="p-3.5 sm:p-4 space-y-3.5">
             {/* Compact header when Cinema Subtitle Dock already shows the active sentence above */}
             {showSubtitleDock ? (
               <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
@@ -838,7 +874,7 @@ export function App() {
                     {formatClock(latchedSubtitle.start)}
                   </span>
                   <span>·</span>
-                  <span>點擊字幕任意英文單字即可即時查詞</span>
+                  <span>點擊字幕英文單字即可即時查詞</span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
@@ -846,7 +882,7 @@ export function App() {
                     onClick={() => speak(latchedSubtitle.en, 0.8)}
                     aria-label="慢速朗讀本句"
                     title="慢速朗讀 (0.8x)"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Snail className="w-3.5 h-3.5" aria-hidden="true" />
                     慢速
@@ -854,7 +890,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => handleOpenTutorSentence(latchedSubtitle)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
                   >
                     <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
                     AI 拆解
@@ -878,7 +914,7 @@ export function App() {
                       onClick={() => speak(latchedSubtitle.en, 0.8)}
                       aria-label="慢速朗讀本句"
                       title="慢速朗讀 (0.8x)"
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                      className="p-2 sm:p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                     >
                       <Snail className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -932,7 +968,7 @@ export function App() {
                         onClick={() => handleSelectKeyword(kw, sentence)}
                         className="block w-full text-left cursor-pointer space-y-1"
                       >
-                        <span className="flex flex-wrap items-baseline gap-x-1.5 pr-14">
+                        <span className="flex flex-wrap items-baseline gap-x-1.5 pr-16 sm:pr-14">
                           <span
                             className={`text-sm font-extrabold ${
                               isPhrase
@@ -962,28 +998,28 @@ export function App() {
                           </span>
                         )}
                       </button>
-                      <div className="absolute top-2 right-2 flex items-center">
+                      <div className="absolute top-1.5 right-1.5 flex items-center">
                         <button
                           type="button"
                           onClick={() => speak(kw.lemma)}
                           aria-label={`發音 ${kw.lemma}`}
-                          className="p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
+                          className="p-2 sm:p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
                         >
-                          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleToggleSaveWord(kw, sentence)}
                           aria-label={isSaved ? `取消收藏 ${kw.lemma}` : `收藏 ${kw.lemma}`}
                           aria-pressed={isSaved}
-                          className={`p-1 rounded-md cursor-pointer ${
+                          className={`p-2 sm:p-1 rounded-md cursor-pointer ${
                             isSaved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'
                           }`}
                         >
                           {isSaved ? (
-                            <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                            <BookmarkCheck className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                           ) : (
-                            <BookmarkPlus className="w-3.5 h-3.5" aria-hidden="true" />
+                            <BookmarkPlus className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                           )}
                         </button>
                       </div>
@@ -1003,8 +1039,8 @@ export function App() {
           <p className="p-6 text-center text-sm text-slate-500">這部影片還沒有字幕資料。</p>
         ))}
 
-      {studioTab === 'vocabulary' && (
-        <div className="p-4 max-h-[480px] custom-scroller">
+      {activeTab === 'vocabulary' && (
+        <div className={constrainedHeight ? 'p-4 max-h-[480px] custom-scroller' : 'p-3.5 sm:p-4'}>
           <VocabularyVault
             subtitles={currentLesson.subtitles}
             savedWords={savedWords}
@@ -1018,8 +1054,8 @@ export function App() {
         </div>
       )}
 
-      {studioTab === 'shadowing' && (
-        <div className="p-4 max-h-[480px] custom-scroller">
+      {activeTab === 'shadowing' && (
+        <div className={constrainedHeight ? 'p-4 max-h-[480px] custom-scroller' : 'p-3.5 sm:p-4'}>
           <ShadowingStudio
             subtitles={currentLesson.subtitles}
             activeSubtitle={latchedSubtitle}
@@ -1031,8 +1067,8 @@ export function App() {
         </div>
       )}
 
-      {studioTab === 'quiz' && (
-        <div className="p-4 max-h-[480px] custom-scroller">
+      {activeTab === 'quiz' && (
+        <div className={constrainedHeight ? 'p-4 max-h-[480px] custom-scroller' : 'p-3.5 sm:p-4'}>
           <QuizArena
             quiz={currentLesson.quiz}
             videoId={currentLesson.id}
@@ -1044,8 +1080,8 @@ export function App() {
         </div>
       )}
 
-      {studioTab === 'summary' && (
-        <div className="p-4 space-y-3 text-sm">
+      {activeTab === 'summary' && (
+        <div className="p-3.5 sm:p-4 space-y-3 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
               {currentLesson.summary.difficultyLevel}
@@ -1076,28 +1112,14 @@ export function App() {
           </button>
         </div>
       )}
-    </section>
+    </>
   );
 
-  /* ---------------- Subtitle list sidebar ---------------- */
-  const sidebarHeightClass = isFullscreenCinema
-    ? 'h-dvh'
-    : isTheaterBottom
-      ? 'h-[560px]'
-      : 'h-[520px] lg:h-[calc(100dvh-7.5rem)]';
-
-  const renderSubtitleSidebar = () => (
-    <aside
-      aria-label="雙語字幕"
-      className={`${sidebarHeightClass} flex flex-col overflow-hidden ${
-        isFullscreenCinema
-          ? 'border-l border-slate-800 bg-slate-900'
-          : `${panelCard} ${isTheaterBottom ? '' : 'lg:sticky lg:top-16'}`
-      }`}
-    >
-      {/* Toolbar */}
+  /* ---------------- Shared subtitle toolbar + scrollable list ---------------- */
+  const renderSubtitleControlsAndList = (mobileCompact: boolean) => (
+    <>
       <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 space-y-2 shrink-0">
-        <div className="flex items-center justify-between gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
           <div
             role="group"
             aria-label="字幕顯示模式 (M)"
@@ -1114,7 +1136,7 @@ export function App() {
                 type="button"
                 aria-pressed={subtitleMode === m.id}
                 onClick={() => setSubtitleMode(m.id as SubtitleDisplayMode)}
-                className={`px-2 py-1 rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-md transition cursor-pointer ${
                   subtitleMode === m.id
                     ? 'bg-white dark:bg-slate-950 text-indigo-600 dark:text-indigo-400 shadow-2xs'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -1135,7 +1157,7 @@ export function App() {
               }
               aria-label="切換字級"
               title={`字級：${subtitleFontScale === 'normal' ? '標準' : subtitleFontScale === 'large' ? '大' : '特大'}`}
-              className="inline-flex items-center gap-0.5 p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-0.5 px-2 py-1.5 sm:p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               <TypeIcon className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="text-[10px] font-bold">
@@ -1147,7 +1169,7 @@ export function App() {
               onClick={() => setAutoScroll((prev) => !prev)}
               aria-pressed={autoScroll}
               title="字幕自動跟隨播放位置"
-              className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+              className={`px-2.5 py-1.5 sm:px-2 sm:py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                 autoScroll
                   ? 'text-indigo-600 dark:text-indigo-300 bg-indigo-500/10'
                   : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1169,13 +1191,17 @@ export function App() {
             onChange={(e) => setSubtitleSearch(e.target.value)}
             placeholder={`搜尋 ${currentLesson.subtitles.length} 句字幕或單字`}
             aria-label="搜尋字幕"
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-indigo-500"
+            className="w-full pl-8 pr-3 py-2 sm:py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base sm:text-xs focus:outline-none focus:border-indigo-500"
           />
         </div>
       </div>
 
-      {/* List */}
-      <div ref={subtitleListRef} className="relative flex-1 custom-scroller p-2 space-y-1">
+      <div
+        ref={subtitleListRef}
+        className={`relative custom-scroller p-2 space-y-1 ${
+          mobileCompact ? 'h-[calc(100dvh-23.5rem)] min-h-[280px] max-h-[60dvh]' : 'flex-1'
+        }`}
+      >
         {filteredSubtitles.length === 0 && (
           <p className="p-6 text-center text-xs text-slate-500">找不到符合「{subtitleSearch}」的字幕</p>
         )}
@@ -1200,7 +1226,7 @@ export function App() {
                   setIsPlaying(true);
                 }
               }}
-              className={`group relative pl-3 pr-2 py-2.5 rounded-xl border-l-[3px] transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+              className={`group relative pl-3 pr-2 py-3 sm:py-2.5 rounded-xl border-l-[3px] transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 isActive
                   ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50'
                   : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -1218,7 +1244,7 @@ export function App() {
                   className={`flex items-center gap-0.5 transition ${
                     isActive
                       ? 'opacity-100'
-                      : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+                      : 'opacity-85 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100'
                   }`}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -1226,17 +1252,17 @@ export function App() {
                     type="button"
                     onClick={() => speak(sub.en)}
                     aria-label="朗讀此句"
-                    className="p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
+                    className="p-2 sm:p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
                   >
-                    <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOpenTutorSentence(sub)}
                     aria-label="AI 拆解此句"
-                    className="p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
+                    className="p-2 sm:p-1 rounded-md text-slate-400 hover:text-indigo-500 cursor-pointer"
                   >
-                    <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                    <GraduationCap className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1292,6 +1318,119 @@ export function App() {
           </div>
         )}
       </div>
+    </>
+  );
+
+  /* ---------------- Desktop under-video study panel ---------------- */
+  const renderStudyPanel = () => (
+    <section aria-label="學習面板" className={`${panelCard} overflow-hidden flex flex-col`}>
+      <nav
+        aria-label="學習功能"
+        className="px-2 pt-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 overflow-x-auto no-scrollbar"
+      >
+        {(
+          [
+            { id: 'sentence', label: '本句解析', icon: Sparkles },
+            { id: 'vocabulary', label: '單字庫', icon: BookOpen, count: totalVideoKeywords },
+            { id: 'shadowing', label: '跟讀', icon: Mic },
+            { id: 'quiz', label: '測驗', icon: HelpCircle, count: currentLesson.quiz.length },
+            { id: 'summary', label: '摘要', icon: FileText }
+          ] as Array<{ id: StudioTab; label: string; icon: any; count?: number }>
+        ).map((t) => {
+          const Icon = t.icon;
+          const selected = studioTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setStudioTab(t.id)}
+              aria-pressed={selected}
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 -mb-px transition cursor-pointer ${
+                selected
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+              {t.label}
+              {typeof t.count === 'number' && t.count > 0 && (
+                <span className="text-[10px] font-semibold text-slate-400">{t.count}</span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+      {renderStudyTabBody(studioTab, true)}
+    </section>
+  );
+
+  /* ---------------- Mobile unified 6-tab workspace ---------------- */
+  const renderMobileWorkspace = () => (
+    <section aria-label="手機學習工作區" className={`${panelCard} overflow-hidden flex flex-col`}>
+      <nav
+        aria-label="手機版學習功能"
+        className="px-2 pt-1.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 overflow-x-auto no-scrollbar"
+      >
+        {(
+          [
+            { id: 'subtitles', label: '字幕', icon: Captions, count: currentLesson.subtitles.length },
+            { id: 'sentence', label: '本句解析', icon: Sparkles },
+            { id: 'vocabulary', label: '單字庫', icon: BookOpen, count: totalVideoKeywords },
+            { id: 'shadowing', label: '跟讀', icon: Mic },
+            { id: 'quiz', label: '測驗', icon: HelpCircle, count: currentLesson.quiz.length },
+            { id: 'summary', label: '摘要', icon: FileText }
+          ] as Array<{ id: MobilePanelTab; label: string; icon: any; count?: number }>
+        ).map((t) => {
+          const Icon = t.icon;
+          const selected = mobilePanelTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setMobilePanelTab(t.id)}
+              aria-pressed={selected}
+              className={`shrink-0 min-h-11 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 -mb-px transition cursor-pointer ${
+                selected
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+              {t.label}
+              {typeof t.count === 'number' && t.count > 0 && (
+                <span className="text-[10px] font-semibold text-slate-400">{t.count}</span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+      {mobilePanelTab === 'subtitles' ? (
+        renderSubtitleControlsAndList(true)
+      ) : (
+        <div className="pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          {renderStudyTabBody(mobilePanelTab, false)}
+        </div>
+      )}
+    </section>
+  );
+
+  /* ---------------- Desktop subtitle list sidebar ---------------- */
+  const sidebarHeightClass = isFullscreenCinema
+    ? 'h-dvh'
+    : isTheaterBottom
+      ? 'h-[560px]'
+      : 'h-[520px] lg:h-[calc(100dvh-7.5rem)]';
+
+  const renderSubtitleSidebar = () => (
+    <aside
+      aria-label="雙語字幕"
+      className={`${sidebarHeightClass} flex flex-col overflow-hidden ${
+        isFullscreenCinema
+          ? 'border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+          : `${panelCard} ${isTheaterBottom ? '' : 'lg:sticky lg:top-16'}`
+      }`}
+    >
+      {renderSubtitleControlsAndList(false)}
     </aside>
   );
 
@@ -1299,18 +1438,18 @@ export function App() {
   const showStudyUnderVideo = !isTheaterBottom && (!isFullscreenCinema || showSidebarInCinema);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50 dark:bg-[#070a12] text-slate-900 dark:text-slate-100">
+    <div className="min-h-dvh flex flex-col bg-slate-50 dark:bg-[#070a12] text-slate-900 dark:text-slate-100 pb-[env(safe-area-inset-bottom,0px)]">
       {!isFullscreenCinema && (
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
-          <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 h-13 flex items-center gap-3">
+        <header className="lg:sticky lg:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
+          <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 h-14 sm:h-13 flex items-center justify-between md:justify-start gap-2.5 sm:gap-3">
             <div className="flex items-center gap-2 shrink-0">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white">
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
               </div>
-              <h1 className="hidden sm:block text-sm font-extrabold tracking-tight">TubeFluent AI</h1>
+              <h1 className="text-sm font-extrabold tracking-tight">TubeFluent AI</h1>
             </div>
 
-            <search className="flex-1 max-w-2xl mx-auto min-w-0">
+            <search className="hidden md:block flex-1 max-w-2xl mx-auto min-w-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -1330,7 +1469,7 @@ export function App() {
                     onChange={(e) => setYoutubeUrlInput(e.target.value)}
                     placeholder="貼上 YouTube 網址或影片 ID，AI 產生雙語字幕"
                     aria-label="YouTube 影片網址或 ID"
-                    className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-sm focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-sm focus:outline-none focus:border-indigo-500"
                   />
                 </div>
                 <select
@@ -1338,7 +1477,7 @@ export function App() {
                   onChange={(e) => setFocusMode(e.target.value as FocusMode)}
                   aria-label="單字挑選方向"
                   title="單字挑選方向"
-                  className="hidden lg:block px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-xs cursor-pointer"
+                  className="hidden lg:block px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs cursor-pointer"
                 >
                   <option value="tech-interview">科技職場</option>
                   <option value="toeic-business">多益商務</option>
@@ -1355,18 +1494,37 @@ export function App() {
                   ) : (
                     <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
-                  <span className="hidden sm:inline">{analyzing ? '解析中' : '分析'}</span>
+                  <span>{analyzing ? '解析中' : '分析'}</span>
                 </button>
               </form>
             </search>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1 shrink-0 md:ml-auto">
+              <button
+                type="button"
+                onClick={() => setMobileUrlBarOpen((prev) => !prev)}
+                aria-expanded={mobileUrlBarOpen}
+                aria-label={mobileUrlBarOpen ? '收合分析影片輸入欄' : '匯入並分析新 YouTube 影片'}
+                className={`md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  mobileUrlBarOpen
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300'
+                }`}
+              >
+                {mobileUrlBarOpen ? (
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                分析新片
+              </button>
+
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
                 aria-label="設定"
                 title={apiKey ? '設定（已設定 API Key）' : '設定'}
-                className="relative p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="relative p-2.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <Settings className="w-4 h-4" aria-hidden="true" />
                 {apiKey && (
@@ -1375,11 +1533,22 @@ export function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-                aria-label="切換深淺色"
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                onClick={handleToggleTheme}
+                aria-label={
+                  effectiveTheme === 'dark' ? '切換為淺色模式' : '切換為深色模式'
+                }
+                title={
+                  effectiveTheme === 'dark'
+                    ? themeOverride === 'dark'
+                      ? '目前：深色模式（點擊切換淺色）'
+                      : '目前：跟隨系統深色（點擊切換淺色）'
+                    : themeOverride === 'light'
+                      ? '目前：淺色模式（點擊切換深色）'
+                      : '目前：跟隨系統淺色（點擊切換深色）'
+                }
+                className="p-2.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
-                {theme === 'dark' ? (
+                {effectiveTheme === 'dark' ? (
                   <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 ) : (
                   <Moon className="w-4 h-4" aria-hidden="true" />
@@ -1387,6 +1556,62 @@ export function App() {
               </button>
             </div>
           </div>
+
+          {/* Mobile collapsible YouTube URL bar */}
+          {mobileUrlBarOpen && (
+            <div className="md:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-900/90 px-3 py-2.5">
+              <search>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleAnalyzeYoutube();
+                  }}
+                  className="space-y-2"
+                >
+                  <div className="relative">
+                    <Video
+                      className="w-4 h-4 text-rose-500 absolute left-3 top-1/2 -translate-y-1/2"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="text"
+                      inputMode="url"
+                      value={youtubeUrlInput}
+                      onChange={(e) => setYoutubeUrlInput(e.target.value)}
+                      placeholder="貼上 YouTube 網址或影片 ID"
+                      aria-label="YouTube 影片網址或 ID"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-base focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={focusMode}
+                      onChange={(e) => setFocusMode(e.target.value as FocusMode)}
+                      aria-label="單字挑選方向"
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 text-sm cursor-pointer"
+                    >
+                      <option value="tech-interview">💻 科技職場</option>
+                      <option value="toeic-business">📈 多益商務</option>
+                      <option value="daily-idioms">🗣️ 日常口語</option>
+                      <option value="academic-ted">🎓 TED 學術</option>
+                    </select>
+                    <button
+                      type="submit"
+                      disabled={analyzing || !youtubeUrlInput.trim()}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-xs transition cursor-pointer shrink-0"
+                    >
+                      {analyzing ? (
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      {analyzing ? '解析中' : '開始分析'}
+                    </button>
+                  </div>
+                </form>
+              </search>
+            </div>
+          )}
         </header>
       )}
 
@@ -1396,7 +1621,7 @@ export function App() {
           aria-label="影片清單"
           className="border-b border-slate-200/80 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/40"
         >
-          <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-1.5 overflow-x-auto custom-scroller">
+          <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 py-2 sm:py-1.5 flex items-center gap-2 sm:gap-1.5 overflow-x-auto no-scrollbar snap-x">
             {allLessons.map((lesson) => {
               const isSelected = lesson.videoId === currentLesson.videoId;
               const isUserLesson =
@@ -1405,7 +1630,7 @@ export function App() {
               return (
                 <div
                   key={lesson.videoId}
-                  className={`shrink-0 inline-flex items-center rounded-full border text-xs transition ${
+                  className={`shrink-0 snap-start inline-flex items-center rounded-full border text-xs transition ${
                     isSelected
                       ? 'bg-indigo-600 text-white border-indigo-600'
                       : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
@@ -1416,7 +1641,7 @@ export function App() {
                     onClick={() => selectLesson(lesson.videoId)}
                     aria-pressed={isSelected}
                     title={lesson.title}
-                    className="pl-3 pr-3 py-1 font-medium cursor-pointer max-w-[260px] truncate"
+                    className="pl-3.5 pr-3.5 py-2 sm:pl-3 sm:pr-3 sm:py-1 font-medium cursor-pointer max-w-[220px] sm:max-w-[260px] truncate"
                   >
                     {lesson.title}
                   </button>
@@ -1431,9 +1656,9 @@ export function App() {
                         }
                       }}
                       aria-label={`移除 ${lesson.title}`}
-                      className="pr-2 -ml-1 opacity-60 hover:opacity-100 cursor-pointer"
+                      className="pr-2.5 sm:pr-2 -ml-1 opacity-70 hover:opacity-100 cursor-pointer"
                     >
-                      <Trash2 className="w-3 h-3" aria-hidden="true" />
+                      <Trash2 className="w-3.5 h-3.5 sm:w-3 sm:h-3" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -1480,7 +1705,7 @@ export function App() {
               type="button"
               onClick={() => setAnalyzeBanner(null)}
               aria-label="關閉通知"
-              className="p-0.5 rounded opacity-70 hover:opacity-100 cursor-pointer shrink-0"
+              className="p-1.5 sm:p-0.5 rounded opacity-70 hover:opacity-100 cursor-pointer shrink-0"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -1507,69 +1732,83 @@ export function App() {
       <main
         className={
           isFullscreenCinema
-            ? 'fixed inset-0 z-40 w-full h-dvh bg-slate-950 grid grid-cols-1 lg:grid-cols-12 overflow-hidden'
-            : `w-full ${isTheaterAny ? 'max-w-[1920px]' : 'max-w-[1680px]'} mx-auto px-3 sm:px-5 py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start`
+            ? 'fixed inset-0 z-40 w-full h-dvh bg-slate-100 dark:bg-slate-950 grid grid-cols-1 lg:grid-cols-12 overflow-hidden'
+            : `w-full ${isTheaterAny ? 'max-w-[1920px]' : 'max-w-[1680px]'} mx-auto px-3 sm:px-5 py-0 sm:py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start`
         }
       >
         {/* Video column */}
         <div
           className={
             isTheaterBottom
-              ? 'lg:col-span-12 flex flex-col gap-4'
+              ? 'lg:col-span-12 flex flex-col gap-3 sm:gap-4'
               : isFullscreenCinema
                 ? showSidebarInCinema
                   ? 'lg:col-span-8 xl:col-span-9 h-dvh overflow-y-auto custom-scroller p-3 flex flex-col gap-3'
                   : 'lg:col-span-12 h-dvh flex flex-col justify-center p-3'
                 : isTheaterSplit
                   ? showSidebarInCinema
-                    ? 'lg:col-span-8 xl:col-span-9 flex flex-col gap-4'
-                    : 'lg:col-span-12 flex flex-col gap-4'
-                  : 'lg:col-span-7 flex flex-col gap-4'
+                    ? 'lg:col-span-8 xl:col-span-9 flex flex-col gap-3 sm:gap-4'
+                    : 'lg:col-span-12 flex flex-col gap-3 sm:gap-4'
+                  : 'lg:col-span-7 flex flex-col gap-3 sm:gap-4'
           }
         >
-          <DualEnginePlayer
-            videoId={currentLesson.videoId}
-            title={currentLesson.title}
-            duration={currentLesson.duration}
-            subtitles={currentLesson.subtitles}
-            currentTime={currentTime}
-            isPlaying={isPlaying}
-            sentenceLoop={sentenceLoop}
-            engineMode={engineMode}
-            playbackRate={playbackRate}
-            activeSubtitle={activeSubtitle}
-            latchedSubtitle={latchedSubtitle}
-            savedWordSet={savedWordSet}
-            cinemaMode={cinemaMode}
-            showSidebarInCinema={showSidebarInCinema}
-            subtitleOffset={currentOffset}
-            showSubtitleDock={showSubtitleDock}
-            autoPauseOnLookup={autoPauseOnLookup}
-            subtitleMode={subtitleMode}
-            subtitleFontScale={subtitleFontScale}
-            onCinemaModeChange={handleChangeCinemaMode}
-            onToggleSidebarInCinema={() => setShowSidebarInCinema((prev) => !prev)}
-            onChangeSubtitleOffset={handleChangeSubtitleOffset}
-            onToggleSubtitleDock={() => setShowSubtitleDock((prev) => !prev)}
-            onToggleAutoPauseOnLookup={() => setAutoPauseOnLookup((prev) => !prev)}
-            onTimeUpdate={setCurrentTime}
-            onPlayStateChange={setIsPlaying}
-            onToggleSentenceLoop={() => setSentenceLoop((prev) => !prev)}
-            onEngineModeChange={setEngineMode}
-            onPlaybackRateChange={setPlaybackRate}
-            onSelectKeyword={handleSelectKeyword}
-            onLookupAnyWord={handleLookupAnyWord}
-            onOpenTutorDialog={handleOpenTutorSentence}
-            seekRequest={seekRequest}
-          />
+          <div
+            className={
+              !isDesktop
+                ? `${pinPlayerOnMobile && !isFullscreenCinema ? 'mobile-sticky-player' : ''} -mx-3 sm:mx-0`
+                : ''
+            }
+          >
+            <DualEnginePlayer
+              videoId={currentLesson.videoId}
+              title={currentLesson.title}
+              duration={currentLesson.duration}
+              subtitles={currentLesson.subtitles}
+              currentTime={currentTime}
+              isPlaying={isPlaying}
+              sentenceLoop={sentenceLoop}
+              engineMode={engineMode}
+              playbackRate={playbackRate}
+              activeSubtitle={activeSubtitle}
+              latchedSubtitle={latchedSubtitle}
+              savedWordSet={savedWordSet}
+              cinemaMode={cinemaMode}
+              showSidebarInCinema={showSidebarInCinema}
+              subtitleOffset={currentOffset}
+              showSubtitleDock={showSubtitleDock}
+              autoPauseOnLookup={autoPauseOnLookup}
+              subtitleMode={subtitleMode}
+              subtitleFontScale={subtitleFontScale}
+              pinPlayerOnMobile={pinPlayerOnMobile}
+              onTogglePinPlayerOnMobile={() => setPinPlayerOnMobile((p) => !p)}
+              onCinemaModeChange={handleChangeCinemaMode}
+              onToggleSidebarInCinema={() => setShowSidebarInCinema((prev) => !prev)}
+              onChangeSubtitleOffset={handleChangeSubtitleOffset}
+              onToggleSubtitleDock={() => setShowSubtitleDock((prev) => !prev)}
+              onToggleAutoPauseOnLookup={() => setAutoPauseOnLookup((prev) => !prev)}
+              onTimeUpdate={setCurrentTime}
+              onPlayStateChange={setIsPlaying}
+              onToggleSentenceLoop={() => setSentenceLoop((prev) => !prev)}
+              onEngineModeChange={setEngineMode}
+              onPlaybackRateChange={setPlaybackRate}
+              onSelectKeyword={handleSelectKeyword}
+              onLookupAnyWord={handleLookupAnyWord}
+              onOpenTutorDialog={handleOpenTutorSentence}
+              seekRequest={seekRequest}
+            />
+          </div>
 
-          {showStudyUnderVideo && renderStudyPanel()}
+          {isDesktop && showStudyUnderVideo && renderStudyPanel()}
+          {!isDesktop && renderMobileWorkspace()}
         </div>
 
-        {/* Theater-bottom: study panel + subtitle list side by side under the video */}
-        {isTheaterBottom && <div className="lg:col-span-7">{renderStudyPanel()}</div>}
+        {/* Desktop theater-bottom: study panel */}
+        {isDesktop && isTheaterBottom && (
+          <div className="lg:col-span-7">{renderStudyPanel()}</div>
+        )}
 
-        {isSidebarVisible && (
+        {/* Desktop subtitle sidebar */}
+        {isDesktop && isSidebarVisible && (
           <div
             className={
               isTheaterBottom
@@ -1623,6 +1862,9 @@ export function App() {
         }}
         focusMode={focusMode}
         onChangeFocusMode={setFocusMode}
+        themeOverride={themeOverride}
+        systemScheme={systemScheme}
+        onSelectTheme={handleSelectTheme}
         onSubmitCustomTranscript={({ videoUrl, title, transcript }) => {
           handleAnalyzeYoutube({
             customUrl: videoUrl,

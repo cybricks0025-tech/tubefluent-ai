@@ -154,7 +154,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('video-words')}
-            className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+            className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-md font-semibold transition cursor-pointer ${
               subTab === 'video-words'
                 ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs'
                 : 'text-slate-600 dark:text-slate-400'
@@ -165,7 +165,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('personal-book')}
-            className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+            className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-md font-semibold transition cursor-pointer ${
               subTab === 'personal-book'
                 ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs'
                 : 'text-slate-600 dark:text-slate-400'
@@ -180,7 +180,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
               setIsFlipped(false);
               setSubTab('flashcards');
             }}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-md font-semibold transition cursor-pointer ${
               subTab === 'flashcards'
                 ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs'
                 : 'text-slate-600 dark:text-slate-400'
@@ -195,7 +195,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
           <button
             type="button"
             onClick={() => exportVocabulary('anki-tsv')}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             Anki
@@ -203,7 +203,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
           <button
             type="button"
             onClick={() => exportVocabulary('csv')}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             CSV
@@ -234,7 +234,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                       type="button"
                       onClick={() => speakWord(item.lemma)}
                       aria-label={`發音 ${item.lemma}`}
-                      className="p-0.5 rounded text-slate-400 hover:text-indigo-500 cursor-pointer"
+                      className="p-1.5 sm:p-0.5 rounded text-slate-400 hover:text-indigo-500 cursor-pointer"
                     >
                       <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -244,7 +244,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                     <button
                       type="button"
                       onClick={() => onJumpToTime(item.sentence.start)}
-                      className="inline-flex items-center gap-0.5 text-[11px] font-mono text-slate-400 hover:text-indigo-500 cursor-pointer"
+                      className="inline-flex items-center gap-0.5 px-1.5 py-1 sm:p-0 text-[11px] font-mono text-slate-400 hover:text-indigo-500 cursor-pointer"
                     >
                       {fmtClock(item.sentence.start)}
                       <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
@@ -253,16 +253,16 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                       type="button"
                       onClick={() => onToggleSaveWord(item, item.sentence)}
                       aria-label={isSaved ? '取消收藏' : '加入收藏'}
-                      className={`p-1 rounded-md transition cursor-pointer ${
+                      className={`p-2 sm:p-1 rounded-md transition cursor-pointer ${
                         isSaved
                           ? 'text-amber-500'
                           : 'text-slate-400 hover:text-amber-500'
                       }`}
                     >
                       {isSaved ? (
-                        <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        <BookmarkCheck className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                       ) : (
-                        <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Bookmark className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                       )}
                     </button>
                   </div>
@@ -312,7 +312,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                       <button
                         type="button"
                         onClick={() => speakWord(item.lemma)}
-                        className="p-0.5 text-slate-400 hover:text-indigo-500 cursor-pointer"
+                        className="p-1.5 sm:p-0.5 text-slate-400 hover:text-indigo-500 cursor-pointer"
                         aria-label={`發音 ${item.lemma}`}
                       >
                         <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -322,9 +322,9 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                       type="button"
                       onClick={() => onRemoveSavedWord(item.lemma)}
                       aria-label="移除收藏"
-                      className="p-1 rounded-md text-slate-400 hover:text-rose-500 cursor-pointer"
+                      className="p-2 sm:p-1 rounded-md text-slate-400 hover:text-rose-500 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                   <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -365,7 +365,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                     e.stopPropagation();
                     speakWord(activeFlashcard.lemma);
                   }}
-                  className="mt-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-xs font-medium cursor-pointer"
+                  className="mt-1 inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-xs font-medium cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                   發音
@@ -386,7 +386,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => {
@@ -395,7 +395,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                   (prev) => (prev - 1 + flashcardDeck.length) % flashcardDeck.length
                 );
               }}
-              className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="px-4 py-2.5 sm:px-3.5 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               ← 上一張
             </button>
@@ -403,7 +403,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
             <button
               type="button"
               onClick={() => setIsFlipped(!isFlipped)}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-4 py-2.5 sm:px-3.5 sm:py-1.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-xs font-semibold cursor-pointer"
             >
               <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
               翻面
@@ -415,7 +415,7 @@ export const VocabularyVault: React.FC<VocabularyVaultProps> = ({
                 setIsFlipped(false);
                 setCardIndex((prev) => (prev + 1) % flashcardDeck.length);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer hover:bg-indigo-500"
+              className="px-4 py-2.5 sm:px-3.5 sm:py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer hover:bg-indigo-500"
             >
               下一張 →
             </button>
